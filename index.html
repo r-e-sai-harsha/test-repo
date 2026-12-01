@@ -58,6 +58,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #brand{position:absolute;left:128px;top:48px;width:30px;color:var(--ink);pointer-events:auto}
 #meta{position:absolute;right:128px;top:56px;text-align:right}
 #hint{position:absolute;right:128px;bottom:62px;transition:opacity .6s}
+#brand,#meta{transition:opacity .5s}
 #sole{position:absolute;left:128px;bottom:52px;width:520px;height:34px;pointer-events:auto;cursor:pointer;transition:opacity .5s}
 #sole-label{transition:opacity .5s}
 #sole-label{position:absolute;left:672px;bottom:62px}
@@ -65,7 +66,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* film */
 .film{position:absolute;inset:0;background:#000}
-.film img,.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .film video{opacity:0;transition:opacity .8s var(--ease)}
 .film.playing video{opacity:1}
 .film.playing .poster-ui{opacity:0;pointer-events:none}
@@ -214,6 +215,128 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
 .src-list a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
 .src-list a:hover{color:var(--signal);border-color:var(--signal)}
 
+
+/* v3 additions */
+.hl{background-image:linear-gradient(var(--signal),var(--signal));background-repeat:no-repeat;background-position:0 96%;background-size:0% .075em;padding-bottom:.04em;transition:background-size 1s var(--ease) .7s}
+.slide.on .hl{background-size:100% .075em}
+.d1 .hl,.d2 .hl{background-size:0% .06em}.slide.on .d1 .hl,.slide.on .d2 .hl{background-size:100% .06em}
+.notes{display:none}
+#notesp{position:absolute;left:128px;right:128px;bottom:110px;z-index:60;background:rgba(10,10,10,.94);border:1px solid var(--line);border-left:3px solid var(--signal);padding:26px 32px;font-size:24px;line-height:1.5;color:#E6E5E0;display:none;max-height:520px;overflow:auto;backdrop-filter:blur(8px)}
+#notesp.show{display:block}
+#notesp .mono{display:block;margin-bottom:10px}
+.half{position:absolute;top:0;bottom:0;width:50%;overflow:hidden}
+.half video{width:100%;height:100%;object-fit:cover}
+.halfshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.6),rgba(5,5,5,0) 32%,rgba(5,5,5,0) 55%,rgba(5,5,5,.92))}
+.ymwm{position:absolute;top:112px;margin:0}
+.ymp{position:absolute;bottom:150px;width:700px;font-size:26px}
+.gstats{display:grid;grid-template-columns:1fr 1fr;gap:40px 48px}
+.gs{border-top:1px solid var(--line);padding-top:20px}
+.gs .n{font-size:64px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.gs p{font-size:19px;line-height:1.45;color:#CFCEC9;margin:12px 0 10px}
+.gs .mono{font-size:12px}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.th{background:#0E0E0D;border:1px solid var(--line);padding:30px 32px 30px}
+.th-top{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.th-top i{width:36px;height:8px;display:block}
+.th h3{font-size:22px;font-weight:500;color:var(--mute);letter-spacing:-.01em;margin-bottom:10px}
+.th blockquote{font-size:38px;line-height:1.12;font-weight:700;letter-spacing:-.025em}
+.th blockquote::before{content:"\201C"}.th blockquote::after{content:"\201D"}
+.th .src{margin-top:16px;font-size:12px}
+.th .sub{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.th .sub p{font-size:20px;color:#9F9E99;line-height:1.4;font-style:italic}
+.th .sub .mono{font-size:11px;display:block;margin-top:8px;color:var(--dim)}
+.bright{position:absolute;left:0;right:0;bottom:-10px;display:flex;gap:28px;align-items:baseline;border-left:3px solid var(--signal);padding:14px 24px;background:rgba(0,255,255,.05)}
+.bright p{font-size:24px;color:#DAD9D4}.bright b{color:var(--ink)}
+.segs{position:absolute;left:128px;right:128px;top:400px;bottom:140px;display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:8px}
+.seg{position:relative;overflow:hidden;background:#111}
+.seg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.45) brightness(.8);transition:filter .6s}
+.seg.on img{filter:none}
+.seg .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.88))}
+.seg.on{outline:2px solid var(--signal);outline-offset:-2px}
+.seg .txt{position:absolute;left:30px;right:30px;bottom:28px}
+.seg h4{font-size:38px;font-weight:700;letter-spacing:-.025em;margin-top:10px}
+.seg p{font-size:19px;color:#CFCEC9;margin-top:8px}
+.pill{position:absolute;left:30px;top:26px;background:var(--signal);color:#000;font-family:"Reddit Mono",monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;font-weight:600}
+.sports{position:absolute;left:0;top:330px;width:900px}
+.sp{display:grid;grid-template-columns:220px 1fr auto;align-items:baseline;gap:20px;padding:22px 0;border-top:1px solid var(--line);color:#7A7975}
+.sp:last-child{border-bottom:1px solid var(--line)}
+.sp .nm{font-size:40px;font-weight:700;letter-spacing:-.025em}
+.sp .st{font-size:21px}
+.sp.hot{color:var(--ink)}.sp.hot .nm{font-size:56px}
+.wins{position:absolute;right:0;top:330px;width:680px;display:flex;flex-direction:column;gap:24px}
+.win{border:1px solid var(--line);padding:30px 32px;background:#0E0E0D}
+.win h4{font-size:34px;font-weight:700;letter-spacing:-.02em;margin:12px 0 10px;line-height:1.1}
+.win p{font-size:20px;color:#BDBCB7;line-height:1.45}
+.win:last-child{border-color:rgba(0,255,255,.45)}
+.eqm{display:flex;align-items:flex-start;gap:40px;margin-top:80px}
+.eqm .w{display:block;font-size:84px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.eqm .mono{display:block;margin-top:14px}
+.eqm .op{font-size:72px;font-weight:300;color:var(--dim);line-height:1}
+.phones{position:absolute;left:128px;top:470px;display:flex;gap:26px}
+.ph1{width:230px}
+.ph1 .scr{position:relative;height:430px;border:1.5px solid rgba(244,243,239,.35);border-radius:30px;background:#0D0D0C;overflow:hidden;padding:22px 18px}
+.ph1>p{margin-top:14px;text-align:center}
+.tiny{font-size:11px !important;letter-spacing:.12em}
+.story{background:linear-gradient(180deg,#1A1712,#0B0B0A) !important}
+.minisole{position:absolute;left:50%;top:70px;width:120px;margin-left:-60px}
+.stk{position:absolute;left:18px;right:18px;bottom:74px;background:var(--gold);color:#000;font-size:17px;padding:10px 12px;text-align:center;border-radius:6px}
+.tagline{position:absolute;left:0;right:0;bottom:34px;text-align:center;font-weight:700;font-size:18px}
+.club .msg{background:#1C1C1B;border-radius:14px;padding:10px 12px;font-size:16px;margin-top:14px;max-width:88%;line-height:1.35}
+.club .msg.me{background:#0E3E3E;margin-left:auto}
+.club .tiny{display:block;margin-bottom:6px}
+.board .row{display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
+.board .row i{width:14px;height:14px;border-radius:50%}
+.board .row span{font-family:"Reddit Mono",monospace;font-size:14px;color:var(--mute)}
+.board .tiny{display:block;margin-bottom:8px}
+.loopwrap{transform:scale(.86);transform-origin:right top}
+.scanphone{position:absolute;left:1000px;top:140px;width:380px;height:780px}
+.scanphone .scr{position:absolute;inset:0;border:1.5px solid rgba(244,243,239,.4);border-radius:46px;background:#0B0B0A;overflow:hidden}
+.vf{position:absolute;left:40px;right:40px;top:70px;height:480px}
+.scansole{position:absolute;left:50%;top:20px;height:440px;margin-left:-132px}
+.vf .c{position:absolute;width:40px;height:40px;border-color:var(--signal);border-style:solid;border-width:0}
+.vf .tl{left:0;top:0;border-left-width:3px;border-top-width:3px}.vf .tr{right:0;top:0;border-right-width:3px;border-top-width:3px}
+.vf .bl{left:0;bottom:0;border-left-width:3px;border-bottom-width:3px}.vf .br{right:0;bottom:0;border-right-width:3px;border-bottom-width:3px}
+.beam{position:absolute;left:0;right:0;height:2px;background:var(--signal);box-shadow:0 0 18px var(--signal);top:0;animation:scan 2.6s ease-in-out infinite alternate}
+@keyframes scan{to{top:100%}}
+@media (prefers-reduced-motion:reduce){.beam{animation:none;top:50%}}
+.res{position:absolute;left:28px;right:28px;bottom:40px;border-top:1px solid var(--line);padding-top:20px}
+.res b{display:block;font-size:34px;font-weight:700;letter-spacing:-.02em;margin:6px 0;color:var(--gold)}
+.tiers{position:absolute;left:1460px;right:128px;top:300px}
+.tier{display:grid;grid-template-columns:10px 1fr;gap:20px;padding:24px 0;border-top:1px solid var(--line)}
+.tier:last-child{border-bottom:1px solid var(--line)}
+.tier i{width:10px;height:100%;display:block}
+.tier h5{font-size:26px;font-weight:700;letter-spacing:-.02em;margin-top:6px;line-height:1.15}
+.eps{position:absolute;left:128px;right:128px;top:480px;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.ep .eth{position:relative;height:300px;overflow:hidden;background:#111}
+.ep .eth img{width:100%;height:100%;object-fit:cover}
+.ep .dur{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.8);color:var(--ink);padding:3px 8px;font-size:13px}
+.ep .pl{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;border:1.5px solid var(--ink);background:rgba(0,0,0,.35)}
+.ep .pl::after{content:"";position:absolute;left:30px;top:23px;border-left:22px solid var(--ink);border-top:15px solid transparent;border-bottom:15px solid transparent}
+.ep>.mono{display:block;margin-top:22px}
+.ep h4{font-size:36px;font-weight:700;letter-spacing:-.025em;margin-top:8px}
+.ep p{font-size:19px;color:#BDBCB7;margin-top:8px}
+.ctab{width:100%;border-collapse:collapse;margin-top:90px}
+.ctab th{font-family:"Reddit Mono",monospace;font-weight:400;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);text-align:left;padding:0 24px 18px 0;border-bottom:1px solid var(--line)}
+.ctab td{font-size:21px;line-height:1.45;color:#CFCEC9;padding:30px 24px 30px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.ctab td b{color:var(--ink);font-weight:700}
+.ctab td:first-child b{display:block;font-size:34px;letter-spacing:-.02em}
+.ctab td:first-child span{font-family:"Reddit Mono",monospace;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.ctab tr.pillar td{background:rgba(0,255,255,.06)}
+.ctab tr.pillar td:first-child{box-shadow:inset 3px 0 0 var(--signal);padding-left:24px}
+.ctab tr.pillar td:first-child span{color:var(--signal)}
+.ctab:not(.mt) td:first-child,.ctab:not(.mt) th:first-child{padding-left:24px}
+.ctab.mt{margin-top:60px}
+.ctab .tg{color:var(--ink);font-weight:600}
+.ns{display:flex;justify-content:space-between;align-items:center;margin-top:70px;border:1px solid rgba(0,255,255,.45);background:rgba(0,255,255,.04);padding:34px 40px}
+.ns h4{font-size:44px;font-weight:700;letter-spacing:-.03em;margin-top:10px}
+.nsd{display:flex;gap:56px;align-items:flex-end}
+.nsd div{text-align:right}
+.nsd b{display:block;font-size:40px;font-weight:600;color:#6F6E6A;margin-top:6px}
+.nsd .t b{font-size:96px;font-weight:700;color:var(--signal);letter-spacing:-.04em;line-height:.9}
+.team{display:flex;gap:26px;align-items:baseline;margin-top:64px;font-size:24px;color:#CFCEC9}
+.team b{font-size:34px;color:var(--ink);font-weight:700}
+.team .sep{width:1px;height:26px;background:var(--line);align-self:center}
+
 /* click zones */
 #zones{position:absolute;inset:0;z-index:30;display:grid;grid-template-columns:1fr 2fr}
 #zones div{cursor:w-resize}
@@ -226,20 +349,18 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
 
 <div id="zones" aria-hidden="true"><div data-go="-1"></div><div data-go="1"></div></div>
 
-<!-- 01 FILM -->
-<section class="slide" data-name="Film" data-chrome="min">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<clipPath id="msclip"><path d="M60 6 C88 6 104 30 104 62 C104 92 92 104 92 128 C92 160 82 194 58 194 C36 194 26 168 28 140 C30 112 16 96 16 62 C16 30 32 6 60 6 Z"/></clipPath>
+<symbol id="ms-shape" viewBox="0 0 120 200"><g clip-path="url(#msclip)"><rect width="120" height="200" fill="#E8DFCB"/><path d="M0 0h120v200H0z" fill="none"/><ellipse cx="62" cy="58" rx="34" ry="26" fill="#D9A13B"/><ellipse cx="62" cy="58" rx="18" ry="13" fill="#2B3B86"/><ellipse cx="58" cy="168" rx="22" ry="14" fill="#D9A13B"/><g stroke="rgba(0,0,0,.12)" stroke-width="3"><path d="M10 100h100M10 112h100M10 124h100M10 88h100"/></g></g><path d="M60 6 C88 6 104 30 104 62 C104 92 92 104 92 128 C92 160 82 194 58 194 C36 194 26 168 28 140 C30 112 16 96 16 62 C16 30 32 6 60 6 Z" fill="none" stroke="rgba(244,243,239,.6)" stroke-width="2"/></symbol>
+</defs></svg>
+<!-- 01 FILM · HOOK -->
+<section class="slide" data-name="The Film" data-chrome="none">
   <div class="film" id="film">
-    <img src="img/thumb.jpg" alt="Campaign film poster: a boy watches a squash champion dive on TV.">
     <video id="filmv" src="media/film.mp4" preload="metadata" playsinline controls></video>
     <div class="poster-ui">
-      <div class="scrim-t"></div><div class="scrim-b"></div>
       <button class="play interactive" id="playbtn" aria-label="Play the campaign film">
         <svg width="176" height="176" viewBox="0 0 176 176"><circle class="ring" cx="88" cy="88" r="86" fill="none" stroke-width="1.5"/><path class="tri" d="M74 60 L120 88 L74 116 Z"/></svg>
       </button>
-      <div class="film-cap">
-        <span class="mono"><b>Campaign film</b> · The Loop · 1:50</span>
-        <a class="mono interactive" href="https://drive.google.com/file/d/1ekSWlKM8vYSkKcYVHG2nSo844TmctkK3/view?usp=sharing" target="_blank" rel="noopener">Open in Drive ↗</a>
-      </div>
     </div>
   </div>
 </section>
@@ -247,158 +368,184 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
 <!-- 02 INSIGHT -->
 <section class="slide" data-name="Insight">
   <div class="pad">
-    <h1 class="d1" data-in style="max-width:19ch;font-size:132px">Every move you make shapes who you become.</h1>
+    <h1 class="d1" data-in style="max-width:19ch;font-size:132px">Every move you make shapes <span class="hl">who you become.</span></h1>
   </div>
   <div class="strip">
     <div class="frame" data-in style="--d:2"><img src="img/kid.jpg" alt="Aarav at 12, watching a world final"><span class="age">12</span><span class="tag mono">The first look</span></div>
     <div class="frame" data-in style="--d:3"><img src="img/alley.jpg" alt="Aarav training against a wall in the rain"><span class="age">15</span><span class="tag mono">The first wall</span></div>
-    <div class="frame" data-in style="--d:4"><img src="img/room18.jpg" alt="Aarav at 18, up before the 5 a.m. alarm"><span class="age">18</span><span class="tag mono">5:00 a.m.</span></div>
-    <div class="frame" data-in style="--d:5"><img src="img/floor.jpg" alt="Aarav at 32, lying on court after winning the final"><span class="age">32</span><span class="tag mono">World champion</span></div>
+    <div class="frame" data-in style="--d:4"><img src="img/sleep18.jpg" alt="Aarav at 18, asleep on his bed after training, racquet still in hand" style="object-position:30% 50%"><span class="age">18</span><span class="tag mono">Too tired to undress</span></div>
+    <div class="frame" data-in style="--d:5"><img src="img/walk32.jpg" alt="Aarav at 32 walking down the tunnel towards the championship court"><span class="age">32</span><span class="tag mono">The walk to the final</span></div>
     <div class="frame next" data-in style="--d:6"><img src="img/girl.jpg" alt="Maya, 9, watching Aarav win on TV"><span class="age sig">9</span><span class="tag mono" style="color:var(--signal)">The next first look</span></div>
   </div>
+  <aside class="notes">This is the central thesis of the story. Your first lap teaches you courage. Choosing the stairs over the lift teaches you discipline. Deciding whether to take the plunge teaches you decision-making. Every move shapes who you become.</aside>
 </section>
 
-<!-- 03 TRENDS -->
-<section class="slide" data-name="Search">
+<!-- 03 SEARCH · INDIA -->
+<section class="slide" data-name="Search · India">
   <div class="pad">
-    <h2 class="d2" data-in style="max-width:14ch">Searched as a shoe. Remembered as Virat’s.</h2>
+    <h2 class="d2" data-in style="max-width:26ch;font-size:96px">Searched as <span class="hl">a shoe.</span> Remembered as <span class="hl">Virat’s.</span></h2>
     <div data-in style="position:absolute;left:0;top:300px;width:960px;--d:2">
       <svg class="chart" id="trend" width="960" height="430" viewBox="0 0 960 430" aria-label="Google Trends interest over time for one8 in India"></svg>
       <p class="mono" style="margin-top:8px">Google Trends · “one8” · India · 30 Nov 2025 – 29 Nov 2026 · weekly, 100 = peak</p>
     </div>
     <div data-in style="position:absolute;right:0;top:292px;width:640px;--d:3">
-      <div class="mono" style="margin-bottom:14px"><b>Top related searches</b> · same period</div>
+      <div class="mono" style="margin-bottom:14px"><b>Top related searches</b> · India</div>
       <div id="queries"></div>
       <div class="key mono" style="margin-top:22px;font-size:13px"><span><i style="background:var(--ink)"></i>Virat</span><span><i style="background:#7E7D79"></i>Shoe / price</span><span><i style="border:1px solid #7E7D79"></i>Restaurant · Puma</span></div>
     </div>
-    <p class="lead" style="position:absolute;left:0;bottom:-10px;max-width:none;font-size:26px" data-in>None of the top 25 related searches mention a sport, training or performance.</p>
+    <p class="lead" style="position:absolute;left:0;bottom:-10px;max-width:none;font-size:26px" data-in>None of the top 25 related searches mention <span style="color:var(--ink)">a sport, training or performance.</span></p>
   </div>
 </section>
 
-<!-- 04 SOCIAL -->
-<section class="slide" data-name="Listening">
+<!-- 04 SEARCH · GLOBAL -->
+<section class="slide" data-name="Search · Global">
   <div class="pad">
-    <h2 class="d2" data-in style="max-width:16ch">The founder brings them in. The product has to keep them.</h2>
-    <div class="quotes" style="position:absolute;left:0;right:0;top:330px">
-      <div class="qt" data-in style="--d:2">
-        <div class="theme-head"><span class="d4" style="font-size:26px">It’s Virat’s brand</span><span class="mono">Celebrity</span></div>
-        <blockquote>Virat Kohli is not a footwear designer.</blockquote>
+    <h2 class="d2" data-in style="max-width:17ch">Abroad, it’s still <span class="hl">Virat’s Indian shoe.</span></h2>
+    <div data-in style="position:absolute;left:0;top:330px;width:820px;--d:2">
+      <div class="mono" style="margin-bottom:14px"><b>Top related searches</b> · United States · past 12 months</div>
+      <div id="queriesUS"></div>
+      <p class="body" style="margin-top:26px;max-width:46ch">In the US, “Virat Kohli” and “India” rank higher than at home. The searchers are the diaspora, not new movers.</p>
+    </div>
+    <div class="gstats" data-in style="position:absolute;right:0;top:330px;width:700px;--d:3">
+      <div class="gs"><div class="n">50+</div><p>countries could buy one8 online from its July 2026 relaunch</p><span class="mono">Storyboard18 · Jul 2026</span></div>
+      <div class="gs"><div class="n">4</div><p>early growth markets outside India: US, UK, Canada, Australia</p><span class="mono">one8 via Entrepreneur · Jul 2026</span></div>
+      <div class="gs"><div class="n">100 → 8</div><p>US search interest at the June premiere, then five weeks later. Same spike and fade as India.</p><span class="mono">Google Trends · US</span></div>
+      <div class="gs"><div class="n">$130</div><p>Seam XVIII Signature on one8.com. Premium abroad, priced on a Test-runs story.</p><span class="mono">one8.com</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 SOCIAL LISTENING -->
+<section class="slide" data-name="Social Listening">
+  <div class="pad">
+    <h2 class="d2" data-in style="max-width:24ch;font-size:96px">The founder brings them in. The product has to <span class="hl">keep them.</span></h2>
+    <div class="themes" style="position:absolute;left:0;right:0;top:400px">
+      <div class="th" data-in style="--d:2">
+        <div class="th-top"><i style="background:var(--bone)"></i><span class="mono"><b>Celebrity</b></span></div>
+        <h3>“It’s Virat’s brand.”</h3>
+        <blockquote>Virat Kohli is <span class="hl">not a footwear designer.</span></blockquote>
         <p class="src mono">LinkedIn post · Aug 2026 · 75 reactions</p>
-        <blockquote style="margin-top:34px;font-size:26px;font-weight:500;color:#CFCEC9">Whether the product would survive if the celebrity’s name was removed.</blockquote>
-        <p class="src mono">Comment on the same thread</p>
+        <div class="sub"><p>“Would the product survive if the celebrity’s name was removed?”</p><span class="mono">Comment, same thread</span></div>
       </div>
-      <div class="qt" data-in style="--d:3">
-        <div class="theme-head"><span class="d4" style="font-size:26px">Is it worth it?</span><span class="mono">Price</span></div>
-        <blockquote>Are these prices really justified?</blockquote>
+      <div class="th" data-in style="--d:3">
+        <div class="th-top"><i style="background:var(--gold)"></i><span class="mono"><b>Price</b></span></div>
+        <h3>“Is it worth it?”</h3>
+        <blockquote>Are these prices <span class="hl">really justified?</span></blockquote>
         <p class="src mono">r/IndiaCricketGossips · 2026</p>
-        <blockquote style="margin-top:34px;font-size:26px;font-weight:500;color:#CFCEC9">Rage baiting all of us.</blockquote>
-        <p class="src mono">Free Press Journal headline on the ₹9,230 shoe · May 2026</p>
+        <div class="sub"><p>“Rage baiting all of us.”</p><span class="mono">Free Press Journal on the ₹9,230 shoe · May 2026</span></div>
       </div>
-      <div class="qt" data-in style="--d:4">
-        <div class="theme-head"><span class="d4" style="font-size:26px">Show me the shoe</span><span class="mono">Product proof</span></div>
-        <blockquote>Everything is good but the shoe.</blockquote>
-        <p class="src mono">Comment quoted by Indiatimes · Global Premiere · Jun 2026</p>
-        <blockquote style="margin-top:34px;font-size:26px;font-weight:500;color:#CFCEC9">Celebrity branding can acquire a customer once.</blockquote>
-        <p class="src mono">Mission91 sneaker teardown · Oct 2026</p>
+      <div class="th" data-in style="--d:4">
+        <div class="th-top"><i style="background:var(--navy)"></i><span class="mono"><b>Product proof</b></span></div>
+        <h3>“Show me the shoe.”</h3>
+        <blockquote>Everything is good <span class="hl">but the shoe.</span></blockquote>
+        <p class="src mono">Comment quoted by Indiatimes · Jun 2026</p>
+        <div class="sub"><p>“Celebrity branding can acquire a customer once.”</p><span class="mono">Mission91 teardown · Oct 2026</span></div>
       </div>
     </div>
-    <p class="body" data-in style="position:absolute;left:0;bottom:-6px;max-width:none;--d:5"><span style="color:var(--ink)">The bright spot:</span> a post showing Kohli shaping the design himself drew 499 reactions. Involvement is believable. Endorsement isn’t.</p>
+    <div class="bright" data-in style="--d:5"><span class="mono" style="color:var(--signal)"><b style="color:var(--signal)">The bright spot</b></span><p>A post showing Kohli shaping the design himself drew <b>499 reactions</b>. Involvement is believable. Endorsement isn’t.</p></div>
   </div>
 </section>
 
-<!-- 05 QUESTION -->
-<section class="slide" data-name="Question">
+<!-- 06 QUESTION -->
+<section class="slide" data-name="The Question">
   <div class="pad" style="display:flex;flex-direction:column;justify-content:center">
     <p class="lead" data-in style="max-width:none">The brief asks for more than awareness. Our question:</p>
-    <h2 class="d1" data-in style="--d:1;margin-top:36px;max-width:12ch">What is one8 beyond Virat?</h2>
+    <h2 class="d1" data-in style="--d:1;margin-top:36px;max-width:12ch">What is one8 <span class="hl">beyond Virat?</span></h2>
     <p class="lead" data-in style="--d:3;margin-top:60px;max-width:34ch">Our answer: a brand for <span style="color:var(--ink)">everybody who moves</span>, proven on one court first.</p>
   </div>
 </section>
 
-<!-- 06 YOU MOVE WE MOVE -->
+<!-- 07 YOU MOVE WE MOVE -->
 <section class="slide" data-name="You Move. We Move.">
-  <div style="position:absolute;left:0;top:0;bottom:0;width:50%;overflow:hidden">
-    <img src="img/alley.jpg" alt="Aarav training alone against a wall in the rain" style="width:100%;height:100%;object-fit:cover;object-position:55% 50%" data-in>
-    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.55),rgba(5,5,5,0) 30%,rgba(5,5,5,0) 55%,rgba(5,5,5,.9))"></div>
+  <div class="half" style="left:0">
+    <video class="loopv" src="media/alley.mp4" muted loop playsinline preload="auto" poster="img/alley.jpg"></video>
+    <div class="halfshade"></div>
   </div>
-  <div style="position:absolute;left:50%;top:0;bottom:0;right:0;overflow:hidden">
-    <video class="loopv" src="media/wear.mp4" muted loop playsinline preload="metadata" poster="media/wear_poster.jpg" style="width:100%;height:100%;object-fit:cover"></video><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.55),rgba(5,5,5,0) 30%,rgba(5,5,5,0) 55%,rgba(5,5,5,.9))"></div>
+  <div class="half" style="left:50%">
+    <video class="loopv" src="media/wear.mp4" muted loop playsinline preload="auto" poster="media/wear_poster.jpg"></video>
+    <div class="halfshade"></div>
   </div>
-  <div style="position:absolute;left:128px;top:112px;right:128px">
-    <h2 class="d1" data-in style="--d:1;position:absolute;left:0;top:0">You move.</h2><h2 class="d1" data-in style="--d:2;position:absolute;left:832px;top:0">We move.</h2>
-  </div>
-  <div data-in style="position:absolute;left:128px;bottom:150px;width:620px;--d:3">
-    <p class="lead" style="font-size:26px">You are the “we”. one8 is a young brand, and it grows the way you grow.</p>
-  </div>
-  <div data-in style="position:absolute;right:128px;bottom:150px;width:620px;text-align:left;--d:4">
-    <p class="lead" style="font-size:26px">Every pair you wear out comes back as the shoe for who you’ve become.</p>
-  </div>
+  <h2 class="d1 ymwm" data-in style="--d:1;left:128px">You <span class="hl">move.</span></h2>
+  <h2 class="d1 ymwm" data-in style="--d:2;left:1088px">We <span class="hl">move.</span></h2>
+  <p class="lead ymp" data-in style="--d:3;left:128px">You are the “we”. one8 is a young brand, and it grows the way you grow.</p>
+  <p class="lead ymp" data-in style="--d:4;left:1088px">Every pair you wear out comes back as the shoe for who you’ve become.</p>
+  <aside class="notes">We move with you: across your journey, across our R&amp;D, across our segments, across borders, across life. To launch this campaign we pick Training as the pillar. It stands for everyday movement with consistency and discipline, and it fits the build-up to LA28.</aside>
 </section>
 
-<!-- 07 WE MOVE THEM ALL -->
-<section class="slide" data-name="We Move Them All">
-  <img src="img/ms/team.jpg" alt="Four squash players in one8 Momentum kit: a young girl, a college player, a woman training, and a pro" style="position:absolute;left:0;right:0;top:300px;bottom:0;width:100%;height:780px;object-fit:cover;object-position:50% 22%" data-in>
-  <div style="position:absolute;left:0;right:0;top:300px;bottom:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(5,5,5,0) 14%,rgba(5,5,5,0) 62%,rgba(5,5,5,.92) 88%)"></div>
-  <div class="pad">
-    <h2 class="d2" data-in style="--d:1">We move them all.</h2>
-    <p class="lead" data-in style="--d:2;margin-top:22px;max-width:48ch">One campaign, four people. Each wears the layer they’ve earned.</p>
+<!-- 08 ICP SEGMENTS -->
+<section class="slide" data-name="Who We Move">
+  <div class="pad" style="bottom:auto">
+    <h2 class="d2" data-in>We move them <span class="hl">all.</span></h2>
+    <p class="lead" data-in style="--d:1;margin-top:24px;max-width:56ch">Three segments. We launch with <span style="color:var(--signal)">Training</span>: everyday movement, with consistency and discipline.</p>
   </div>
-  <div class="who" data-in style="left:330px;--d:3"><i style="background:var(--bone)"></i><h4>First-timer</h4><p>First racquet, first proper shoe.</p></div>
-  <div class="who" data-in style="left:690px;--d:4"><i style="background:var(--gold)"></i><h4>Everyday athlete</h4><p>Plays before class, wears it after.</p></div>
-  <div class="who" data-in style="left:1050px;--d:5"><i style="background:var(--navy)"></i><h4>Training athlete</h4><p>Competes. Needs proof it holds up.</p></div>
-  <div class="who" data-in style="left:1410px;--d:6"><i style="background:var(--core)"></i><h4>Pro</h4><p>Wins, and makes everyone believe.</p></div>
+  <div class="segs">
+    <div class="seg" data-in style="--d:2"><img src="img/elite.jpg" alt="Elite: a pro diving for the ball on a glass court" style="object-position:55% 50%"><div class="shade"></div><div class="txt"><span class="mono">Elite</span><h4>Pros and LA28 athletes</h4><p>They make the tech believable.</p></div></div>
+    <div class="seg on" data-in style="--d:3"><img src="img/train3.jpg" alt="Training: a player drilling alone on an old squash court" style="object-position:58% 50%"><div class="shade"></div><span class="pill">Launch pillar</span><div class="txt"><span class="mono" style="color:var(--signal)">Training</span><h4>Committed players</h4><p>They train most days and wear through soles.</p></div></div>
+    <div class="seg" data-in style="--d:4"><img src="img/stairs.jpg" alt="Active: a teenager taking the stairs instead of the lift" style="object-position:62% 50%"><div class="shade"></div><div class="txt"><span class="mono">Active</span><h4>Everyday movers</h4><p>They take the stairs, not the lift.</p></div></div>
+  </div>
+  <aside class="notes">Our ICPs sit across three segments: Elite, Training and Active. For launch we pick Training as the pillar. It brings everyday movement with consistency and discipline, and it is the segment that grows into the build-up to LA28. This is our segue into the go-to-market.</aside>
 </section>
 
-<!-- 08 ROAD TO LA28 -->
-<section class="slide" data-name="Road to LA28">
-  <video class="loopv" src="media/walk.mp4" muted loop playsinline preload="metadata" poster="media/walk_poster.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5"></video>
-  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.85),rgba(5,5,5,.35) 40%,rgba(5,5,5,.92) 78%)"></div>
+<!-- 09 GTM · WHERE -->
+<section class="slide" data-name="GTM · Where">
   <div class="pad">
-    <h2 class="d2" data-in style="max-width:15ch">The road to LA28 turns a campaign into an event.</h2>
-    <p class="lead" data-in style="--d:1;margin-top:30px;max-width:40ch">Squash makes its debut. Cricket returns after 128 years. one8 has 19 months to own the build-up.</p>
+    <h2 class="d2" data-in style="max-width:18ch">LA28 is a <span class="hl">global stage</span> for one8 beyond Virat.</h2>
+    <div class="sports" data-in style="--d:2">
+      <div class="sp"><span class="nm">Cricket</span><span class="st">Returns after 128 years</span><span class="mono">Already won · not our fight</span></div>
+      <div class="sp"><span class="nm">Hockey</span><span class="st">one8 is launching soon</span><span class="mono">Underway</span></div>
+      <div class="sp"><span class="nm">Badminton</span><span class="st">On the cards for one8</span><span class="mono">Underway</span></div>
+      <div class="sp hot"><span class="nm">Squash</span><span class="st">Makes its Olympic debut</span><span class="mono" style="color:var(--signal)">one8 debuts with it</span></div>
+    </div>
+    <div class="wins" data-in style="--d:3">
+      <div class="win"><span class="mono">Win 1 · Positioning</span><h4>Seen beyond Virat</h4><p>Multi-sport, multi-country, on a global stage, with one idea: “You move. We move.”</p></div>
+      <div class="win"><span class="mono">Win 2 · Product</span><h4>A squash line that debuts with the sport</h4><p>Built so an athlete can win, with Agilitas R&amp;D, Mochiko manufacturing and retail.</p></div>
+    </div>
+  </div>
+  <aside class="notes">With LA28 coming up as the next big world sporting event, and many key players from India, it is the perfect platform to build visibility for one8 beyond Virat. It is multi-sport, multi-talent and multi-country: a truly global stage. Cricket returns after 128 years, but one8 already has products and an established right to win there, so it is not a territory we need to touch. Hockey and badminton are underway. What is interesting is squash, which makes its Olympic debut. one8 can debut alongside it on the international stage, with its squash product line and the brand philosophy we are pitching: You move. We move.</aside>
+</section>
+
+<!-- 10 GTM · WHEN -->
+<section class="slide" data-name="GTM · When">
+  <video class="loopv" src="media/walk.mp4" muted loop playsinline preload="metadata" poster="media/walk_poster.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45"></video>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.88),rgba(5,5,5,.35) 40%,rgba(5,5,5,.94) 78%)"></div>
+  <div class="pad">
+    <h2 class="d2" data-in style="max-width:16ch"><span class="hl">19 months</span> to build up to the debut.</h2>
+    <p class="lead" data-in style="--d:1;margin-top:30px;max-width:42ch">From the film in early 2027 to squash’s first Olympic match in July 2028.</p>
   </div>
   <div class="tl">
     <div class="track"><div class="fill"></div></div>
     <div class="stops">
-      <div class="stop" data-in style="--d:3"><div class="dot"></div><span class="mono" style="display:block;margin-top:24px">Q1 2027</span><h4>Launch</h4><p>Film drops. First Day-1 Clubs open in one city.</p></div>
+      <div class="stop" data-in style="--d:3"><div class="dot"></div><span class="mono" style="display:block;margin-top:24px">Q1 2027</span><h4>Launch</h4><p>The film drops. First Day-1 Clubs open in one city.</p></div>
       <div class="stop" data-in style="--d:4"><div class="dot"></div><span class="mono" style="display:block;margin-top:24px">Mid 2027</span><h4>Momentum 01</h4><p>The first wear-reveal court shoe goes on sale.</p></div>
       <div class="stop" data-in style="--d:5"><div class="dot"></div><span class="mono" style="display:block;margin-top:24px">Late 2027</span><h4>Scale</h4><p>More cities. Badminton joins the line.</p></div>
-      <div class="stop" data-in style="--d:6"><div class="dot"></div><span class="mono" style="display:block;margin-top:24px">H1 2028</span><h4>Countdown</h4><p>Athlete stories. The “Layers” series goes global.</p></div>
-      <div class="stop end" data-in style="--d:7"><div class="dot"></div><span class="mono" style="display:block;margin-top:24px;color:var(--signal)">14–30 Jul 2028</span><h4>LA28</h4><p>one8 athletes on court. Their soles are the story.</p></div>
+      <div class="stop" data-in style="--d:6"><div class="dot"></div><span class="mono" style="display:block;margin-top:24px">H1 2028</span><h4>Countdown</h4><p>The film series and Sole Scan go global.</p></div>
+      <div class="stop end" data-in style="--d:7"><div class="dot"></div><span class="mono" style="display:block;margin-top:24px;color:var(--signal)">14–30 Jul 2028</span><h4>Squash debuts</h4><p>one8’s squash line debuts on the same stage.</p></div>
     </div>
     <p class="mono" style="margin-top:34px">Phasing is our proposal · to confirm with one8</p>
   </div>
 </section>
 
-<!-- 09 ROADMAP / WHY SQUASH -->
-<section class="slide" data-name="Where to Play">
-  <div class="pad" style="display:grid;grid-template-columns:1.1fr 1fr;gap:110px">
-    <div>
-      <h2 class="d2" data-in style="max-width:12ch">It’s already on one8’s roadmap.</h2>
-      <p class="lead" data-in style="--d:1;margin-top:34px">Squash and badminton are next, built so an athlete can win.</p>
-      <div data-in style="--d:2;margin-top:96px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px">
-        <div><div class="hair" style="margin-bottom:18px"></div><h5 class="d4" style="font-size:28px">Lab</h5><p class="body" style="font-size:18px;margin-top:6px">Agilitas in-house R&amp;D</p></div>
-        <div><div class="hair" style="margin-bottom:18px"></div><h5 class="d4" style="font-size:28px">Make</h5><p class="body" style="font-size:18px;margin-top:6px">Mochiko manufacturing</p></div>
-        <div><div class="hair" style="margin-bottom:18px"></div><h5 class="d4" style="font-size:28px">Sell</h5><p class="body" style="font-size:18px;margin-top:6px">Agilitas retail network</p></div>
-      </div>
-      <p class="body" data-in style="--d:3;margin-top:96px;max-width:none;font-size:24px"><span style="color:var(--ink)">Not yet:</span> running, broad lifestyle-only drops, more cricket merchandise.</p>
+<!-- 11 GTM · HOW -->
+<section class="slide" data-name="GTM · How">
+  <div class="pad" style="display:flex;flex-direction:column;justify-content:center">
+    <p class="lead" data-in style="max-width:none">How do we get people to notice us from Day One?</p>
+    <h2 class="d1" data-in style="--d:1;margin-top:30px">We get them <span class="hl">moving.</span></h2>
+    <div class="eqm" data-in style="--d:3">
+      <div><span class="w">Effort</span><span class="mono">How hard you push</span></div>
+      <span class="op">+</span>
+      <div><span class="w">Direction</span><span class="mono">Where you’re headed</span></div>
+      <span class="op">=</span>
+      <div><span class="w sig">Momentum</span><span class="mono">What gets you moving</span></div>
     </div>
-    <div class="lines" data-in style="--d:2;padding-top:12px">
-      <div class="ln lead1"><span>Squash</span><span class="mono sig">First</span></div>
-      <div class="ln lead2"><span>Badminton</span><span class="mono">Next</span></div>
-      <div class="ln lead2"><span>Cricket</span><span class="mono">Home</span></div>
-      <div class="ln"><span>Hockey</span><span class="mono">Later</span></div>
-      <div class="ln"><span>Track &amp; Field</span><span class="mono">Later</span></div>
-      <div class="ln"><span>Archery &amp; Shooting</span><span class="mono">Later</span></div>
-      <div class="ln"><span>Yoga</span><span class="mono">Later</span></div>
-    </div>
+    <p class="lead" data-in style="--d:5;margin-top:70px;max-width:none">Presenting <span style="color:var(--ink)">the Momentum Series.</span></p>
   </div>
+  <aside class="notes">How do we get people to start noticing us from Day One? We get them moving. That is our promise. Why Momentum? Because effort plus direction is what gets people moving. Presenting the Momentum Series.</aside>
 </section>
 
-<!-- 10 MOMENTUM SERIES -->
-<section class="slide" data-name="Momentum Series">
+<!-- 12 GTM · WHAT · PRODUCT -->
+<section class="slide" data-name="GTM · What · Product">
   <div class="pad" style="bottom:auto">
-    <h2 class="d2" data-in>The Momentum Series.</h2>
+    <h2 class="d2" data-in>The <span class="hl">Momentum</span> Series.</h2>
     <p class="lead" data-in style="--d:1;margin-top:22px;max-width:46ch">A sole that is very hard to wear out. Those who do, earn a new colour and texture underneath.</p>
   </div>
   <svg id="msole" viewBox="0 0 1060 440" aria-label="Momentum outsole. Drag the slider to see the layers revealed by wear." data-in style="--d:2"></svg>
@@ -416,25 +563,122 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
     <div class="layer off" data-l="2"><svg class="sw" viewBox="0 0 56 56"><rect width="56" height="56" fill="var(--navy)"/><path d="M0 18l14-10 14 10 14-10 14 10M0 38l14-10 14 10 14-10 14 10" fill="none" stroke="#FFFFFF33" stroke-width="3"/></svg><div><h5>Training</h5><p>Deep blue · chevron bite</p></div><span class="mono">400 h</span></div>
     <div class="layer off" data-l="3"><svg class="sw" viewBox="0 0 56 56"><rect width="56" height="56" fill="#061A1A"/><g fill="var(--core)"><circle cx="10" cy="10" r="3"/><circle cx="28" cy="10" r="3"/><circle cx="46" cy="10" r="3"/><circle cx="10" cy="28" r="3"/><circle cx="28" cy="28" r="3"/><circle cx="46" cy="28" r="3"/><circle cx="10" cy="46" r="3"/><circle cx="28" cy="46" r="3"/><circle cx="46" cy="46" r="3"/></g></svg><div><h5 class="sig">Core · Pro</h5><p>Signal · reached by very few</p></div><span class="mono">800 h</span></div>
   </div>
+  <aside class="notes">Trainers inspired by “Movement shapes who you become”, where the outsole stands as testimony to your momentum. You move: the motivation for the player to keep moving. We move: the R&amp;D and technology that make the sole possible.</aside>
 </section>
 
-<!-- 10b FOUR SOLES -->
-<section class="slide" data-name="Four Soles, One Shoe">
+<!-- 13 GTM · WHAT · COMMUNITY -->
+<section class="slide" data-name="GTM · What · Community">
+  <div class="pad" style="right:auto;width:900px">
+    <h2 class="d2" data-in>Your sole is your <span class="hl">stat.</span></h2>
+    <p class="lead" data-in style="--d:1;margin-top:26px;max-width:34ch">Keep moving to unlock a gradient that is unique to you. Every layer is a reason to post.</p>
+  </div>
+  <div class="phones" data-in style="--d:2">
+    <div class="ph1"><div class="scr story"><span class="mono tiny">Stories</span><svg viewBox="0 0 120 200" class="minisole"><use href="#ms-shape"/></svg><div class="stk"><b>Layer 02</b> unlocked</div><span class="tagline">#MoveWithOne8</span></div><p class="mono">Story · 24 h</p></div>
+    <div class="ph1"><div class="scr club"><span class="mono tiny">Club chat</span><div class="msg">Riya just hit gold.</div><div class="msg me">Saturday 7 am. Bring the pair.</div><div class="msg">Who’s next?</div></div><p class="mono">Day-1 Club</p></div>
+    <div class="ph1"><div class="scr board"><span class="mono tiny">Leaderboard</span><div class="row"><i style="background:var(--navy)"></i>Arjun<span>412 h</span></div><div class="row"><i style="background:var(--gold)"></i>Riya<span>188 h</span></div><div class="row"><i style="background:var(--gold)"></i>Sam<span>163 h</span></div><div class="row"><i style="background:var(--bone)"></i>You<span>96 h</span></div></div><p class="mono">City board</p></div>
+  </div>
+  <div class="loopwrap" data-in style="--d:2">
+    <svg viewBox="0 0 760 760" width="760" height="760" style="position:absolute;inset:0">
+      <circle cx="380" cy="380" r="270" fill="none" stroke="rgba(244,243,239,.14)" stroke-width="1.5"/>
+      <circle id="looparc" cx="380" cy="380" r="270" fill="none" stroke="#F4F3EF" stroke-width="2" stroke-dasharray="1696" stroke-dashoffset="1696" transform="rotate(-90 380 380)"/>
+      <text x="380" y="372" text-anchor="middle" fill="#F4F3EF" font-family="Outfit" font-weight="700" font-size="46" letter-spacing="-1">#MoveWith</text>
+      <text x="380" y="420" text-anchor="middle" fill="#00FFFF" font-family="Outfit" font-weight="700" font-size="46" letter-spacing="-1">One8</text>
+    </svg>
+    <div class="node" style="left:380px;top:110px"><h5>Play</h5><p>Day-1 Club sessions</p></div>
+    <div class="node" style="left:637px;top:297px"><h5>Reveal</h5><p>A new layer shows</p></div>
+    <div class="node" style="left:539px;top:598px"><h5>Post</h5><p>Sole shot, tagged</p></div>
+    <div class="node" style="left:221px;top:598px"><h5>Recognise</h5><p>one8 and clubs reshare</p></div>
+    <div class="node" style="left:123px;top:297px"><h5>Recruit</h5><p>Friends join. The core earns the next pair.</p></div>
+  </div>
+  <aside class="notes">We expect people to keep moving to unlock the gradient, which is unique for every trainer. That is the seed for user-generated content and community engagement. Here is how it travels: a story when a layer unlocks, a shout-out in the club chat, and a place on the city board.</aside>
+</section>
+
+<!-- 14 GTM · WHAT · SOLE SCAN -->
+<section class="slide" data-name="GTM · What · Sole Scan">
+  <div class="pad" style="right:auto;width:860px">
+    <h2 class="d2" data-in><span class="hl">#SoleScan</span></h2>
+    <p class="lead" data-in style="--d:1;margin-top:26px;max-width:32ch">Photograph your sole. The app reads the layer you have reached and unlocks the next tier of rewards.</p>
+  </div>
+  <div class="scanphone" data-in style="--d:2">
+    <div class="scr">
+      <span class="mono tiny" style="position:absolute;left:22px;top:20px">one8 · Sole Scan</span>
+      <div class="vf"><svg viewBox="0 0 120 200" class="scansole"><use href="#ms-shape"/></svg><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><div class="beam"></div></div>
+      <div class="res"><span class="mono tiny">Layer detected</span><b>02 · Everyday</b><span class="mono tiny">188 h on court · 212 h to Training</span></div>
+    </div>
+  </div>
+  <div class="tiers" data-in style="--d:3">
+    <p class="mono" style="margin-bottom:18px"><b>Rewards by layer</b> · examples</p>
+    <div class="tier"><i style="background:var(--gold)"></i><div><span class="mono">Everyday</span><h5>Early access to the next colourway</h5></div></div>
+    <div class="tier"><i style="background:var(--navy)"></i><div><span class="mono">Training</span><h5>Invites to exclusive club sessions</h5></div></div>
+    <div class="tier"><i style="background:var(--core)"></i><div><span class="mono" style="color:var(--signal)">Core · Pro</span><h5>Meet and play with pro athletes</h5></div></div>
+  </div>
+</section>
+
+<!-- 15 GTM · WHAT · CONTENT -->
+<section class="slide" data-name="GTM · What · Content">
+  <div class="pad" style="bottom:auto">
+    <h2 class="d2" data-in>The range, on film: <span class="hl">#MoveWithOne8</span></h2>
+    <p class="lead" data-in style="--d:1;margin-top:24px;max-width:58ch">A YouTube series following a handpicked cohort of real players for a season: a newcomer, a trainer and a pro. Cut down for Shorts and Reels.</p>
+  </div>
+  <div class="eps">
+    <div class="ep" data-in style="--d:2"><div class="eth"><img src="img/kid.jpg" alt=""><span class="dur mono">Ep 1</span><span class="pl"></span></div><span class="mono">Episode 1 · Active</span><h4>The Newcomer</h4><p>His first racquet, his first Day-1 Club, his first layer.</p></div>
+    <div class="ep" data-in style="--d:3"><div class="eth"><img src="img/train3.jpg" alt="" style="object-position:58% 50%"><span class="dur mono">Ep 2</span><span class="pl"></span></div><span class="mono" style="color:var(--signal)">Episode 2 · Training</span><h4>The Trainer</h4><p>Five a.m. sessions until the sole turns blue.</p></div>
+    <div class="ep" data-in style="--d:4"><div class="eth"><img src="img/elite.jpg" alt="" style="object-position:55% 50%"><span class="dur mono">Ep 3</span><span class="pl"></span></div><span class="mono">Episode 3 · Elite</span><h4>The Pro</h4><p>The road to the debut, one match at a time.</p></div>
+  </div>
+  <aside class="notes">A handpicked cohort of our ICPs, filmed through their #MoveWithOne8 journey. Inspired by Apple’s “The Underdogs” and Ather’s early-adopter series.</aside>
+</section>
+
+<!-- 16 COMMERCIAL LOGIC -->
+<section class="slide" data-name="Commercial Logic">
+  <div class="pad">
+    <h2 class="d2" data-in>Earn it on <span class="hl">court.</span> Sell it <span class="hl">everywhere.</span></h2>
+    <table class="ctab" data-in style="--d:2">
+      <thead><tr><th>Tier</th><th>Their role in the business</th><th>What they buy</th><th>How it makes money</th></tr></thead>
+      <tbody>
+        <tr><td><b>Elite</b><span>Pros, LA28 athletes</span></td><td><b>Proof.</b> They make the tech believable.</td><td>Pro court shoe (seeded, small volume)</td><td>An investment, not a profit centre. It buys credibility Virat can’t.</td></tr>
+        <tr class="pillar"><td><b>Training</b><span>The pillar</span></td><td><b>Core.</b> Committed players who wear through soles.</td><td>Court shoe + Momentum kit, replaced at each tier</td><td>Full-price repeat buying. This is where margin comes from.</td></tr>
+        <tr><td><b>Active</b><span>Everyday movers</span></td><td><b>Volume.</b> Most people, most revenue.</td><td>Everyday sneaker + apparel</td><td>Scale. They buy what the court players wear.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <aside class="notes">Squash builds credibility. The campaign range brings in the revenue. This is the model across one8’s Elite, Training and Active segments: every LA28 moment on court sells sneakers and trainers on the street.</aside>
+</section>
+
+<!-- 17 METRICS -->
+<section class="slide" data-name="Metrics">
+  <div class="pad">
+    <h2 class="d2" data-in>Are we getting people <span class="hl">moving?</span></h2>
+    <div class="ns" data-in style="--d:2">
+      <div class="nsl"><span class="mono"><b style="color:var(--signal)">North Star</b></span><h4>Players still moving in one8</h4><p class="body" style="font-size:19px;margin-top:8px">Tracked at day 7, day 30 and day 90.</p></div>
+      <div class="nsd"><div><span class="mono">Day 7</span><b>Track</b></div><div><span class="mono">Day 30</span><b>Track</b></div><div class="t"><span class="mono">Day 90 · target</span><b>60%</b></div></div>
+    </div>
+    <table class="ctab mt" data-in style="--d:3">
+      <thead><tr><th>We’re asking…</th><th>We measure</th><th>Target</th></tr></thead>
+      <tbody>
+        <tr><td><b>Is one8 more than Virat?</b><span>Brand</span></td><td>Sport or training searches among the top 25 queries related to “one8” (baseline today: 0)</td><td class="tg">Appearing in the top 25 by LA28</td></tr>
+        <tr><td><b>Are people moving with us?</b><span>Community</span></td><td>Buyers who post a sole layer with #MoveWithOne8</td><td class="tg">30%</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 18 MOMENTUM · SOLES -->
+<section class="slide" data-name="The Momentum Series · Sole">
   <img src="img/ms/soles4.jpg" alt="Four one8 Momentum outsoles at increasing wear: bone, then gold, then deep blue, then a cyan core" style="position:absolute;left:355px;top:230px;width:1209px;height:680px;object-fit:cover" data-in>
   <div class="pad" style="bottom:auto">
-    <h2 class="d3" data-in style="--d:1">One shoe. Four soles.</h2>
+    <h2 class="d3" data-in style="--d:1">One shoe. <span class="hl">Four soles.</span></h2>
     <p class="body" data-in style="--d:2;margin-top:10px;max-width:none">The same outsole at four stages. Each layer has its own colour and tread.</p>
   </div>
-  <div class="stagecap" data-in style="left:586px;--d:3"><i style="background:var(--bone)"></i><h4>Day One</h4><p>Bone · herringbone</p></div>
-  <div class="stagecap" data-in style="left:847px;--d:4"><i style="background:var(--gold)"></i><h4>Everyday</h4><p>Gold · hex traction</p></div>
-  <div class="stagecap" data-in style="left:1090px;--d:5"><i style="background:var(--navy)"></i><h4>Training</h4><p>Deep blue · chevron</p></div>
-  <div class="stagecap" data-in style="left:1349px;--d:6"><i style="background:var(--core)"></i><h4 class="sig">Pro</h4><p>Signal core</p></div>
+  <div class="stagecap" data-in style="left:586px;--d:3"><h4>Day One</h4><p>Bone · herringbone</p></div>
+  <div class="stagecap" data-in style="left:847px;--d:4"><h4>Everyday</h4><p>Gold · hex traction</p></div>
+  <div class="stagecap" data-in style="left:1090px;--d:5"><h4>Training</h4><p>Deep blue · chevron</p></div>
+  <div class="stagecap" data-in style="left:1349px;--d:6"><h4 class="sig">Pro</h4><p>Signal core</p></div>
 </section>
 
-<!-- 10c THE KIT -->
-<section class="slide" data-name="Momentum Apparel">
+<!-- 19 MOMENTUM · APPAREL -->
+<section class="slide" data-name="The Momentum Series · Kit">
   <div class="pad" style="bottom:auto">
-    <h2 class="d2" data-in>The kit wears the same layers.</h2>
+    <h2 class="d2" data-in>The kit wears <span class="hl">the same layers.</span></h2>
     <p class="lead" data-in style="--d:1;margin-top:22px;max-width:52ch">Tees, tanks, shorts, socks and caps dyed in the sole’s gradients. You dress the level you’ve reached.</p>
   </div>
   <div data-in style="position:absolute;left:128px;top:400px;width:1060px;height:596px;overflow:hidden;--d:2"><img src="img/ms/flatlay.jpg" alt="Momentum apparel flat-lay: bone tee and shorts, bone-to-gold tee, gold-to-navy tank, navy-to-cyan polo, socks and cap" style="width:100%;height:100%;object-fit:cover"></div>
@@ -442,117 +686,47 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
   <div data-in style="position:absolute;left:1502px;top:400px;width:290px;height:596px;overflow:hidden;--d:4"><img src="img/ms/pro.jpg" alt="Pro player in a navy-to-cyan tank on a glass court" style="width:100%;height:100%;object-fit:cover;object-position:50% 40%"></div>
 </section>
 
-<!-- 11 WEAR IS THE FLEX -->
-<section class="slide" data-name="#MoveWithOne8">
-  <div style="position:absolute;left:0;top:0;bottom:0;width:800px;overflow:hidden"><img src="img/ms/inspect.jpg" alt="Player photographing the worn sole of his one8 shoe on a court bench" style="width:100%;height:100%;object-fit:cover;object-position:50% 35%" data-in><div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,5,0) 70%,var(--bg))"></div></div>
-  <div style="position:absolute;left:900px;right:128px;top:112px">
-    <h2 class="d2" data-in>Your sole is your stat.</h2>
-    <p class="lead" data-in style="--d:1;margin-top:28px;max-width:32ch">The gradient on your sole shows whether you’re an everyday player or in training. Nobody has to ask you to post it.</p>
-  </div>
-  <div class="steps" data-in style="position:absolute;left:900px;right:128px;top:560px;--d:2">
-    <div class="sline"><div class="sfill"></div></div>
-    <div class="srow">
-      <div><b></b><h5>Play</h5><p>Day-1 Club sessions</p></div>
-      <div><b></b><h5>Reveal</h5><p>A new layer shows</p></div>
-      <div><b></b><h5>Post</h5><p>Sole shot, #MoveWithOne8</p></div>
-      <div><b></b><h5>Recognise</h5><p>one8 and clubs reshare</p></div>
-      <div><b class="c"></b><h5 class="sig">Recruit</h5><p>Friends join. The core earns the next pair.</p></div>
-    </div>
-  </div>
-  <div data-in style="position:absolute;left:900px;right:128px;bottom:150px;display:flex;gap:6px;height:14px;--d:4"><i style="flex:1;background:var(--bone)"></i><i style="flex:1;background:var(--gold)"></i><i style="flex:1;background:var(--navy)"></i><i style="flex:1;background:var(--core)"></i></div>
-</section>
-
-<!-- 12 GTM -->
-<section class="slide" data-name="Go-to-Market">
+<!-- 20 MOMENTUM · EVERY MOVER -->
+<section class="slide" data-name="The Momentum Series · Every Mover">
+  <img src="img/ms/team.jpg" alt="Four squash players in one8 Momentum kit: a young girl, a college player, a woman training, and a pro" style="position:absolute;left:0;right:0;top:300px;width:100%;height:780px;object-fit:cover;object-position:50% 22%" data-in>
+  <div style="position:absolute;left:0;right:0;top:300px;bottom:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(5,5,5,0) 14%,rgba(5,5,5,0) 62%,rgba(5,5,5,.92) 88%)"></div>
   <div class="pad">
-    <h2 class="d2" data-in>From first watch to next pair.</h2>
+    <h2 class="d2" data-in style="--d:1">From first-timer <span class="hl">to pro.</span></h2>
+    <p class="lead" data-in style="--d:2;margin-top:22px;max-width:48ch">One range, four people. Each wears the layer they’ve earned.</p>
   </div>
-  <div class="jour">
-    <div class="st" data-in style="--d:1"><div class="bar"><i></i></div><h4>Discover</h4><p>The film on social and at courts. Creators retell their own Day 1.</p><span class="mono">Film · creators</span></div>
-    <div class="st" data-in style="--d:2"><div class="bar"><i></i></div><h4>Trial</h4><p>Free coached session in a test pair at a partner court.</p><span class="mono">Day-1 Clubs</span></div>
-    <div class="st" data-in style="--d:3"><div class="bar"><i></i></div><h4>Buy</h4><p>Court-side, online, and drops where the pair is the ticket to a pro exhibition.</p><span class="mono">Clubs · one8.com · District</span></div>
-    <div class="st" data-in style="--d:4"><div class="bar"><i></i></div><h4>Use</h4><p>Weekly club play. The sole logs the effort. Every layer is a post.</p><span class="mono">Momentum sole</span></div>
-    <div class="st" data-in style="--d:5"><div class="bar"><i style="background:var(--signal)"></i></div><h4 class="sig">Repeat</h4><p>Reach the core, unlock the next tier. Early access, never a discount.</p><span class="mono">Start · Build · Peak</span></div>
-  </div>
-  <div class="plays">
-    <div class="play-card" data-in style="--d:5"><img src="img/l9.jpg" alt=""><div class="t"><h5>Day-1 Clubs</h5><p class="body" style="font-size:17px;margin-top:6px">What one8 does on an ordinary Tuesday evening.</p></div></div>
-    <div class="play-card" data-in style="--d:6"><img src="img/alley.jpg" alt=""><div class="t"><h5>“Layers” series</h5><p class="body" style="font-size:17px;margin-top:6px">A global series on people taking their first step.</p></div></div>
-    <div class="play-card" data-in style="--d:7"><img src="img/ms/flatlay.jpg" alt=""><div class="t"><h5>Momentum range</h5><p class="body" style="font-size:17px;margin-top:6px">Court shoes, matching apparel and an everyday sneaker.</p></div></div>
-  </div>
+  <div class="who" data-in style="left:330px;--d:3"><i style="background:var(--bone)"></i><h4>First-timer</h4><p>First racquet, first proper shoe.</p></div>
+  <div class="who" data-in style="left:690px;--d:4"><i style="background:var(--gold)"></i><h4>Everyday athlete</h4><p>Plays before class, wears it after.</p></div>
+  <div class="who" data-in style="left:1050px;--d:5"><i style="background:var(--navy)"></i><h4>Training athlete</h4><p>Competes. Needs proof it holds up.</p></div>
+  <div class="who" data-in style="left:1410px;--d:6"><i style="background:var(--core)"></i><h4>Pro</h4><p>Wins, and makes everyone believe.</p></div>
 </section>
 
-<!-- 13 COMMERCIALS -->
-<section class="slide" data-name="Commercials">
-  <div class="pad">
-    <h2 class="d2" data-in>How a club becomes revenue.</h2>
-    <p class="mono" data-in style="--d:1;margin-top:26px"><span class="tagS" style="margin:0 8px 0 0">S</span>Sourced <span class="tagA" style="margin:0 8px 0 28px">A</span>Assumption <span class="tagT" style="margin:0 8px 0 28px">T</span>Pilot target</p>
-    <div class="eq" data-in style="--d:2;margin-top:110px">
-      <div class="term"><div class="n">10</div><span class="mono">Partner courts<span class="tagA">A</span></span></div>
-      <div class="op">×</div>
-      <div class="term"><div class="n">60</div><span class="mono">Members each<span class="tagA">A</span></span></div>
-      <div class="op">×</div>
-      <div class="term"><div class="n">25%</div><span class="mono">Buy after trial<span class="tagT">T</span></span></div>
-      <div class="op">×</div>
-      <div class="term"><div class="n">₹9,999</div><span class="mono">Boom Rush price<span class="tagS">S</span></span></div>
-      <div class="op">=</div>
-      <div class="term res"><div class="n">₹15 L</div><span class="mono">≈150 pairs · 90 days</span></div>
-    </div>
-    <div class="levers" data-in style="position:absolute;left:0;right:0;bottom:0;--d:4">
-      <div><div class="hair" style="margin-bottom:22px"></div><h5>Acquisition</h5><p>A club trial does the job paid reach usually does.</p></div>
-      <div><div class="hair" style="margin-bottom:22px"></div><h5>Basket</h5><p>Matching Momentum apparel and the everyday sneaker.</p></div>
-      <div><div class="hair" style="margin-bottom:22px"></div><h5>Repeat</h5><p>Reaching the core is the replacement moment. <span class="ph" style="font-size:12px;padding:3px 7px">Cycle TBC</span></p></div>
-      <div><div class="hair" style="margin-bottom:22px"></div><h5>Margin</h5><p>Full price only. Made in-house through Agilitas.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 14 PILOT -->
-<section class="slide" data-name="90-Day Pilot">
-  <div class="pad">
-    <div style="display:flex;justify-content:space-between;align-items:flex-end">
-      <h2 class="d2" data-in>Prove it on ten courts.</h2>
-      <div data-in style="text-align:right;--d:1"><span class="ph">Pilot city · TBC</span><p class="mono" style="margin-top:12px">12–24 · new squash players · court partners</p></div>
-    </div>
-    <div class="phases" data-in style="margin-top:90px;--d:2">
-      <div><div class="hair"></div><p class="mono" style="margin-top:22px">Days 0–30</p><h4>Set up</h4><p>Sign courts. Seed test pairs. Launch the film and creators’ Day-1 stories. Open the clubs.</p></div>
-      <div><div class="hair"></div><p class="mono" style="margin-top:22px">Days 31–60</p><h4>Play</h4><p>Weekly sessions, court-side sales and one District drop. First layers revealed and posted.</p></div>
-      <div><div class="hair" style="background:var(--signal)"></div><p class="mono" style="margin-top:22px;color:var(--signal)">Days 61–90</p><h4>Decide</h4><p>Measure wear against hours played. Interview buyers. Go or no-go on badminton.</p></div>
-    </div>
-    <div class="gates" data-in style="position:absolute;left:0;right:0;bottom:0;--d:4">
-      <div><div class="n">25%</div><p class="mono" style="margin-top:12px">Trial → purchase<span class="tagT">T</span></p></div>
-      <div><div class="n">60%</div><p class="mono" style="margin-top:12px">Still playing at day 90<span class="tagT">T</span></p></div>
-      <div><div class="n">30%</div><p class="mono" style="margin-top:12px">Buyers who post a layer<span class="tagT">T</span></p></div>
-      <div><div class="n">0</div><p class="mono" style="margin-top:12px">Discounts used<span class="tagT">T</span></p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 15 CLOSE -->
+<!-- 21 CLOSE -->
 <section class="slide" data-name="Close" data-chrome="min">
   <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
     <div class="close-logo" data-in><svg viewBox="0 0 100 120.83" width="100%" aria-hidden="true"><path d="M48.95 0l-.36 11.78c-6.07.78-10.76 5.97-10.76 12.25 0 3.91 1.81 7.39 4.64 9.65C36.13 36.6 31.74 43 31.74 50.44c0 9.05 6.52 16.58 15.12 18.14l-.37 11.98h7.38l-.37-11.98c8.6-1.56 15.12-9.09 15.12-18.14 0-7.43-4.4-13.84-10.73-16.76 2.83-2.26 4.64-5.75 4.64-9.65 0-6.28-4.69-11.47-10.76-12.25L51.41 0h-2.46zm-7.13 23.64c0-4.03 2.86-7.4 6.66-8.19l-.5 16.25c-3.55-.97-6.16-4.21-6.16-8.07m-5.17 26.28c0-6.67 4.83-12.21 11.18-13.32l-.81 26.48c-5.95-1.42-10.37-6.77-10.37-13.15m27.05-.01c0 6.38-4.42 11.73-10.37 13.15l-.81-26.48c6.35 1.11 11.18 6.65 11.18 13.32m-5.16-26.26c0 3.86-2.61 7.1-6.16 8.07l-.5-16.25c3.8.79 6.66 4.15 6.66 8.19M0 109.26c0-6.96 5.27-11.52 11.52-11.52s11.57 4.56 11.57 11.52-5.32 11.57-11.57 11.57S0 116.22 0 109.26zm18.48 0c0-4.23-3.2-7.2-6.96-7.2s-6.91 2.96-6.91 7.2 3.15 7.24 6.91 7.24 6.96-2.96 6.96-7.24zM47.74 107.7v12.56h-4.61v-12.28c0-3.57-2.16-5.74-4.99-5.74s-6.35 1.65-6.35 6.21v11.81h-4.61V98.29h4.61v3.39c1.27-2.73 4.8-3.95 7.15-3.95 5.55 0 8.84 3.72 8.8 9.97zM73.85 111.14h-17.5c.61 3.57 3.25 5.41 6.77 5.41 2.59 0 4.99-1.18 6.21-3.2l3.67 1.83c-1.93 3.67-5.88 5.64-10.07 5.64-6.35 0-11.34-4.66-11.34-11.62s5.08-11.48 11.34-11.48 11.01 4.52 11.01 11.43c0 .61-.05 1.27-.09 1.98zm-4.52-3.72c-.47-3.43-2.96-5.41-6.35-5.41s-5.93 1.74-6.58 5.41h12.93zM100 111.09c0 5.74-4.89 9.74-11.57 9.74s-11.66-4-11.66-9.69c0-3.95 2.35-7.29 5.83-8.56-1.88-1.13-3.2-3.1-3.2-5.74 0-4.42 3.72-7.71 9.03-7.71s8.98 3.29 8.98 7.71c0 2.63-1.32 4.61-3.2 5.74 3.48 1.32 5.79 4.61 5.79 8.51zm-4.84-.33c0-3.48-3.06-5.93-6.73-5.93s-6.82 2.49-6.82 5.88 2.96 5.79 6.82 5.79 6.73-2.54 6.73-5.74zM84.2 97.26c0 2.16 1.83 3.81 4.23 3.81s4.23-1.65 4.23-3.81-1.83-3.95-4.23-3.95-4.23 1.79-4.23 3.95z" fill="currentColor"/></svg></div>
-    <h2 class="d2" data-in style="--d:2;margin-top:70px">one8 is for everybody who moves.</h2>
-    <h2 class="d2" data-in style="--d:3;color:var(--mute)">We move them all.</h2>
-    <p class="d4" data-in style="--d:5;margin-top:56px;color:var(--signal)">#MoveWithOne8</p>
-    <p data-in style="--d:6;margin-top:64px"><span class="ph">Team name · members</span></p>
+    <h2 class="d2" data-in style="--d:2;margin-top:64px">one8 is for everybody who moves.</h2>
+    <h2 class="d2" data-in style="--d:3;color:var(--mute)">We move them <span class="hl">all.</span></h2>
+    <p class="d4" data-in style="--d:5;margin-top:52px;color:var(--signal)">#MoveWithOne8</p>
+    <div class="team" data-in style="--d:6"><span class="mono">Team</span><b>T3</b><span class="sep"></span><span>Anusha PB</span><span>Sai Harsha Sadhu</span><span>Abhinav Bharadwaj</span></div>
   </div>
 </section>
 
-<!-- 16 SOURCES -->
+<!-- 22 SOURCES -->
 <section class="slide" data-name="Sources">
   <div class="pad">
     <h2 class="d3" data-in>Sources and open items</h2>
     <ul class="src-list" data-in style="--d:1;margin-top:48px">
-      <li>Google Trends, “one8”, India, past 12 months, web search. Pulled 1 Dec 2026. <a href="https://trends.google.com/trends/explore?date=today%2012-m&geo=IN&q=one8" target="_blank" rel="noopener">View ↗</a></li>
+      <li>Google Trends, “one8”, India and United States, past 12 months, web search. Pulled 1 Dec 2026. <a href="https://trends.google.com/trends/explore?date=today%2012-m&geo=IN&q=one8" target="_blank" rel="noopener">India ↗</a> <a href="https://trends.google.com/trends/explore?date=today%2012-m&geo=US&q=one8" target="_blank" rel="noopener">US ↗</a></li>
+      <li>Storyboard18, one8 relaunch under Agilitas: online in 50+ countries, 2 Jul 2026. <a href="https://www.storyboard18.com/brand-marketing/one8-relaunches-under-agilitas-aims-to-be-global-sportswear-challenger-ws-l-102017.htm" target="_blank" rel="noopener">Read ↗</a></li>
+      <li>Entrepreneur India, one8 debut: US, UK, Australia, Canada as early growth markets, 3 Jul 2026. <a href="https://india.entrepreneur.com/business-news/virat-kohli-agilitas-backed-one8-makes-its-debut" target="_blank" rel="noopener">Read ↗</a></li>
+      <li>Mint, one8–Agilitas merger and ₹2,000–3,000 crore target, 5 Nov 2026. <a href="https://www.livemint.com/sports/cricket-news/virat-kohli-turns-38-the-star-cricketer-you-know-the-ace-investor-you-dont-5-facts-about-one8-agilitas-sports-11793813805225.html" target="_blank" rel="noopener">Read ↗</a></li>
       <li>Indiatimes, “Everything is good but the shoe”, 22 Jun 2026. <a href="https://www.indiatimes.com/trending/everything-is-good-but-the-shoe-why-one8-global-premieres-footwear-became-the-internets-biggest-talking-point-than-the-event/articleshow/131900817.html" target="_blank" rel="noopener">Read ↗</a></li>
       <li>Free Press Journal, Seam XVIII Signature launch at ₹9,230, 29 May 2026. <a href="https://www.freepressjournal.in/sports/rage-baiting-all-of-us-virat-kohli-launches-red-ball-cricket-inspired-shoes-at-9230-same-as-his-test-runs-netizens-react" target="_blank" rel="noopener">Read ↗</a></li>
       <li>Reddit r/IndiaCricketGossips, “Are these prices really justified?” <a href="https://www.reddit.com/r/IndiaCricketGossips/comments/1uburrc/virat_kohlis_one8_brand_looks_premium_but_are/" target="_blank" rel="noopener">Read ↗</a></li>
-      <li>LinkedIn post on celebrity-led brands, Aug 2026. <a href="https://www.linkedin.com/posts/abhijit-chakraborty_ill-never-buy-one8-shoes-just-because-virat-activity-7491399829361881089-8M_A" target="_blank" rel="noopener">Read ↗</a></li>
-      <li>Mission91 One8 sneaker teardown, Oct 2026. <a href="https://www.linkedin.com/posts/mission91_d2cindia-footweardesign-manufacturing-activity-7511386571057750016-3Nsd" target="_blank" rel="noopener">Read ↗</a></li>
-      <li>LinkedIn post on Kohli’s design involvement, Aug 2026. <a href="https://www.linkedin.com/posts/raj-sanghvi-1812b0209_i-expected-virat-kohli-to-be-the-face-of-activity-7498388436182265856-jz3S" target="_blank" rel="noopener">Read ↗</a></li>
-      <li>one8 × Masters’ Union ODC brief: prices, Agilitas capabilities, District drop, market size (₹824.1 bn, 2025; Euromonitor listing).</li>
+      <li>LinkedIn posts on celebrity brands (Aug 2026) and Kohli’s design involvement (Aug 2026); Mission91 teardown (Oct 2026).</li>
+      <li>one8 × Masters’ Union ODC brief: prices, Agilitas capabilities, District drop, market size. one8.com for USD pricing.</li>
       <li>Squash debut and cricket’s return at LA28 (14–30 Jul 2028): IOC programme decision, Oct 2023.</li>
-      <li><span style="color:var(--signal)">Still to add:</span> primary research numbers · name for the sole tech · pilot city · tier prices · replacement cycle · team name.</li>
+      <li><span style="color:var(--signal)">Still to add:</span> primary research numbers · name for the sole tech · pilot city · tier prices.</li>
     </ul>
   </div>
 </section>
@@ -562,7 +736,8 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
   <div id="meta" class="mono"><span id="sname"></span> · <b id="sidx">01</b> / <span id="stot">16</span></div>
   <svg id="sole" viewBox="0 0 520 34" aria-label="Progress"></svg>
   <span id="sole-label" class="mono">Wear · <b id="spct">0%</b></span>
-  <div id="hint" class="mono">→ / click to move · F full screen</div>
+  <div id="hint" class="mono">→ / click to move · F full screen · N notes</div>
+  <div id="notesp" aria-live="polite"></div>
 </div>
 
 </div></div>
@@ -602,7 +777,10 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
     document.getElementById('sidx').textContent = String(i+1).padStart(2,'0');
     document.getElementById('stot').textContent = String(N).padStart(2,'0');
     document.getElementById('hint').style.opacity = i === 0 ? 1 : 0;
-    const min = s.dataset.chrome === 'min'; ['sole','sole-label'].forEach(id => document.getElementById(id).style.opacity = min ? 0 : 1);
+    const min = s.dataset.chrome === 'min' || s.dataset.chrome === 'none'; ['sole','sole-label'].forEach(id => document.getElementById(id).style.opacity = min ? 0 : 1);
+    const none = s.dataset.chrome === 'none'; ['brand','meta'].forEach(id => document.getElementById(id).style.opacity = none ? 0 : 1);
+    const n = s.querySelector('aside.notes'); const np = document.getElementById('notesp');
+    np.innerHTML = n ? '<span class="mono"><b>Speaker notes</b> · N to hide</span>' + n.innerHTML : '<span class="mono"><b>Speaker notes</b></span>No notes on this slide.';
     document.getElementById('hint').style.bottom = '62px';
     wearBar(i/(N-1));
   }
@@ -634,6 +812,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
     else if (e.key === 'Home') go(0);
     else if (e.key === 'End') go(N-1);
     else if (e.key.toLowerCase() === 'f'){ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+    else if (e.key.toLowerCase() === 'n'){ document.getElementById('notesp').classList.toggle('show'); }
     else if (e.key.toLowerCase() === 'k' && cur === 0){ fv.paused ? (film.classList.add('playing'), fv.play()) : fv.pause(); }
   });
   let tx = null;
@@ -670,6 +849,8 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
   document.getElementById('queries').innerHTML = queries.map(([q,v,c],i) =>
     `<div class="qrow c-${c}" style="--d:${i}"><span class="q">${q}</span><span class="bar"><i style="width:${v}%"></i></span><span class="v">${v}</span></div>`).join('');
 
+  const qUS = [['one8 shoes',100,'shoe'],['virat kohli one8',31,'vk'],['virat kohli',31,'vk'],['one8 india',25,'other'],['puma one8',21,'other'],['one8 commune',20,'other'],['one8 cricket shoes',17,'shoe'],['virat kohli shoes',17,'vk']];
+  document.getElementById('queriesUS').innerHTML = qUS.map(([q,v,c],i) => `<div class="qrow c-${c}" style="--d:${i}"><span class="q">${q}</span><span class="bar"><i style="width:${v}%"></i></span><span class="v">${v}</span></div>`).join('');
   /* ---------- Momentum sole ---------- */
   const ms = document.getElementById('msole');
   const OUT = 'M70 225 C55 140 110 80 210 78 C330 76 400 104 520 98 C650 92 720 40 850 46 C960 52 1010 130 1010 215 C1010 305 950 368 850 372 C720 378 650 330 520 326 C400 322 330 352 210 356 C110 358 82 300 70 225 Z';
@@ -711,11 +892,12 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
 
   let anim;
   const onEnter = {
-    'Search'(){ const tl = document.getElementById('tline'); tl.style.transition='none'; tl.style.strokeDashoffset = tl.dataset.len; requestAnimationFrame(()=>requestAnimationFrame(()=>{ tl.style.transition='stroke-dashoffset 2.4s cubic-bezier(.16,1,.3,1) .5s'; tl.style.strokeDashoffset = 0; })); },
-    'Momentum Series'(){ cancelAnimationFrame(anim); const t0 = performance.now()+700, D = 5200;
+    'Search · India'(){ const tl = document.getElementById('tline'); tl.style.transition='none'; tl.style.strokeDashoffset = tl.dataset.len; requestAnimationFrame(()=>requestAnimationFrame(()=>{ tl.style.transition='stroke-dashoffset 2.4s cubic-bezier(.16,1,.3,1) .5s'; tl.style.strokeDashoffset = 0; })); },
+    'GTM · What · Product'(){ cancelAnimationFrame(anim); const t0 = performance.now()+700, D = 5200;
       const step = now => { const k = Math.max(0, Math.min(1, (now-t0)/D)); const e = 1 - Math.pow(1-k, 3); wearIn.value = Math.round(e*880); setWear(+wearIn.value); if (k<1) anim = requestAnimationFrame(step); };
       setWear(0); wearIn.value = 0; anim = requestAnimationFrame(step); },
   };
+  onEnter['GTM · What · Community'] = () => { const a = document.getElementById('looparc'); a.style.transition='none'; a.style.strokeDashoffset = 1696; requestAnimationFrame(()=>requestAnimationFrame(()=>{ a.style.transition='stroke-dashoffset 2.6s cubic-bezier(.16,1,.3,1) .4s'; a.style.strokeDashoffset = 0; })); };
   wearIn.addEventListener('pointerdown', () => cancelAnimationFrame(anim));
 
   setWear(0);
