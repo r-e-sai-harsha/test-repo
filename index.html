@@ -153,7 +153,7 @@ input[type=range]::-moz-range-track{height:2px;background:var(--line)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--ink);margin-top:-10px;box-shadow:0 4px 14px rgba(0,0,0,.5)}
 input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--ink);border:0}
 input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
-.stagecap{position:absolute;top:918px;width:250px;transform:translateX(-50%);text-align:center}.stagecap i{display:none}.stagecap h4{font-size:28px;font-weight:700;letter-spacing:-.02em}.stagecap p{font-size:17px;color:#BDBCB7;margin-top:4px}
+.stagecap{position:absolute;top:918px;width:250px;margin-left:-125px;text-align:center}.stagecap i{display:none}.stagecap h4{font-size:28px;font-weight:700;letter-spacing:-.02em}.stagecap p{font-size:17px;color:#BDBCB7;margin-top:4px}
 .layers{position:absolute;right:128px;top:300px;width:560px}
 .layer{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:22px;padding:20px 0;border-top:1px solid var(--line);transition:opacity .4s}
 .layer:last-child{border-bottom:1px solid var(--line)}
@@ -245,7 +245,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
 .th .sub{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
 .th .sub p{font-size:20px;color:#9F9E99;line-height:1.4;font-style:italic}
 .th .sub .mono{font-size:11px;display:block;margin-top:8px;color:var(--dim)}
-.bright{position:absolute;left:0;right:0;bottom:-10px;display:flex;gap:28px;align-items:baseline;border-left:3px solid var(--signal);padding:14px 24px;background:rgba(0,255,255,.05)}
+.bright{position:absolute;left:0;right:0;bottom:-20px;display:flex;gap:28px;align-items:baseline;border-left:3px solid var(--signal);padding:14px 24px;background:rgba(0,255,255,.05)}
 .bright p{font-size:24px;color:#DAD9D4}.bright b{color:var(--ink)}
 .segs{position:absolute;left:128px;right:128px;top:400px;bottom:140px;display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:8px}
 .seg{position:relative;overflow:hidden;background:#111}
@@ -338,6 +338,19 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
 .team .sep{width:1px;height:26px;background:var(--line);align-self:center}
 
 .who2{position:absolute;bottom:150px;width:330px}.who2 i{display:block;width:46px;height:8px;margin-bottom:16px}.who2 h4{font-size:36px;font-weight:700;letter-spacing:-.02em}.who2 p{font-size:18px;color:#CFCEC9;margin-top:6px}
+.play::before,.play::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--signal);opacity:0;animation:pulse 2.2s cubic-bezier(.2,.6,.3,1) infinite}
+.play::after{animation-delay:1.1s}
+@keyframes pulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.7);opacity:0}}
+.play{animation:beat 2.2s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}10%{transform:scale(1.06)}20%{transform:scale(1)}}
+.playcue{position:absolute;left:calc(50% + 100px);top:calc(50% + 30px);display:flex;align-items:flex-end;gap:6px;pointer-events:none;animation:nudge 2.2s ease-in-out infinite}
+.playcue span{font-family:Outfit,sans-serif;font-weight:700;font-size:34px;line-height:1.05;letter-spacing:-.02em;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.7);margin-bottom:-14px}
+@keyframes nudge{0%,100%{transform:translate(0,0)}50%{transform:translate(-8px,-6px)}}
+@media (prefers-reduced-motion:reduce){.play,.play::before,.play::after,.playcue{animation:none}}
+.ink{color:#0B0B0B;text-shadow:0 1px 18px rgba(255,255,255,.55)}
+.who3{position:absolute;bottom:14px;width:240px;margin-left:-120px;text-align:center;color:#0B0B0B;font-weight:700;font-size:26px;letter-spacing:-.01em;text-shadow:0 1px 12px rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;gap:10px}
+.who3 i{width:28px;height:8px;display:inline-block}
+#chrome.light #brand{color:#0B0B0B}#chrome.light #meta{opacity:0 !important}
 /* click zones */
 #zones{position:absolute;inset:0;z-index:30;display:grid;grid-template-columns:1fr 2fr}
 #zones div{cursor:w-resize}
@@ -363,6 +376,10 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
       <button class="play interactive" id="playbtn" aria-label="Play the campaign film">
         <svg width="176" height="176" viewBox="0 0 176 176"><circle class="ring" cx="88" cy="88" r="86" fill="none" stroke-width="1.5"/><path class="tri" d="M74 60 L120 88 L74 116 Z"/></svg>
       </button>
+      <div class="playcue" aria-hidden="true">
+        <svg width="170" height="110" viewBox="0 0 170 110"><path d="M164 96 C110 104 52 84 18 20" fill="none" stroke="#00FFFF" stroke-width="3" stroke-linecap="round"/><path d="M44 16 L16 14 L14 42" fill="none" stroke="#00FFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Start here.<br>Play the film.</span>
+      </div>
     </div>
   </div>
 </section>
@@ -421,7 +438,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
 <section class="slide" data-name="Social Listening">
   <div class="pad">
     <h2 class="d2" data-in style="max-width:24ch;font-size:96px">The founder brings them in. The product has to <span class="hl">keep them.</span></h2>
-    <div class="themes" style="position:absolute;left:0;right:0;top:400px">
+    <div class="themes" style="position:absolute;left:0;right:0;top:300px">
       <div class="th" data-in style="--d:2">
         <div class="th-top"><i style="background:var(--bone)"></i><span class="mono"><b>Celebrity</b></span></div>
         <h3>“It’s Virat’s brand.”</h3>
@@ -481,9 +498,9 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
     <p class="lead" data-in style="--d:1;margin-top:24px;max-width:56ch">Three segments. We launch with <span style="color:var(--signal)">Training</span>: everyday movement, with consistency and discipline.</p>
   </div>
   <div class="segs">
-    <div class="seg" data-in style="--d:2"><img src="img/elite.jpg" alt="Elite: a pro diving for the ball on a glass court" style="object-position:55% 50%"><div class="shade"></div><div class="txt"><span class="mono">Elite</span><h4>Pros and LA28 athletes</h4><p>They make the tech believable.</p></div></div>
+    <div class="seg" data-in style="--d:2"><img src="img/stairs.jpg" alt="Active: a teenager taking the stairs instead of the lift" style="object-position:62% 50%"><div class="shade"></div><div class="txt"><span class="mono">Active</span><h4>Everyday movers</h4><p>They take the stairs, not the lift.</p></div></div>
     <div class="seg on" data-in style="--d:3"><img src="img/train3.jpg" alt="Training: a player drilling alone on an old squash court" style="object-position:58% 50%"><div class="shade"></div><span class="pill">Launch pillar</span><div class="txt"><span class="mono" style="color:var(--signal)">Training</span><h4>Committed players</h4><p>They train most days and wear through soles.</p></div></div>
-    <div class="seg" data-in style="--d:4"><img src="img/stairs.jpg" alt="Active: a teenager taking the stairs instead of the lift" style="object-position:62% 50%"><div class="shade"></div><div class="txt"><span class="mono">Active</span><h4>Everyday movers</h4><p>They take the stairs, not the lift.</p></div></div>
+    <div class="seg" data-in style="--d:4"><img src="img/elite.jpg" alt="Elite: a pro diving for the ball on a glass court" style="object-position:55% 50%"><div class="shade"></div><div class="txt"><span class="mono">Elite</span><h4>Pros and LA28 athletes</h4><p>They make the tech believable.</p></div></div>
   </div>
   <aside class="notes">Our ICPs sit across three segments: Elite, Training and Active. For launch we pick Training as the pillar. It brings everyday movement with consistency and discipline, and it is the segment that grows into the build-up to LA28. This is our segue into the go-to-market.</aside>
 </section>
@@ -527,23 +544,6 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
   </div>
 </section>
 
-<!-- 11 GTM · HOW -->
-<section class="slide" data-name="GTM · How">
-  <div class="pad" style="display:flex;flex-direction:column;justify-content:center">
-    <p class="lead" data-in style="max-width:none">How do we get people to notice us from Day One?</p>
-    <h2 class="d1" data-in style="--d:1;margin-top:30px">We get them <span class="hl">moving.</span></h2>
-    <div class="eqm" data-in style="--d:3">
-      <div><span class="w">Effort</span><span class="mono">How hard you push</span></div>
-      <span class="op">+</span>
-      <div><span class="w">Direction</span><span class="mono">Where you’re headed</span></div>
-      <span class="op">=</span>
-      <div><span class="w sig">Momentum</span><span class="mono">What gets you moving</span></div>
-    </div>
-    <p class="lead" data-in style="--d:5;margin-top:70px;max-width:none">Presenting <span style="color:var(--ink)">the Momentum Series.</span></p>
-  </div>
-  <aside class="notes">How do we get people to start noticing us from Day One? We get them moving. That is our promise. Why Momentum? Because effort plus direction is what gets people moving. Presenting the Momentum Series.</aside>
-</section>
-
 <!-- 12 GTM · WHAT · PRODUCT -->
 <section class="slide" data-name="GTM · What · Product">
   <div class="pad" style="bottom:auto">
@@ -575,10 +575,10 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
     <h2 class="d3" data-in style="--d:1">One shoe. <span class="hl">Four soles.</span></h2>
     <p class="body" data-in style="--d:2;margin-top:10px;max-width:none">The same outsole at four stages. Each layer has its own colour and tread.</p>
   </div>
-  <div class="stagecap" data-in style="left:586px;--d:3"><h4>Day One</h4><p>Bone · herringbone</p></div>
-  <div class="stagecap" data-in style="left:847px;--d:4"><h4>Everyday</h4><p>Gold · hex traction</p></div>
+  <div class="stagecap" data-in style="left:590px;--d:3"><h4>Day One</h4><p>Bone · herringbone</p></div>
+  <div class="stagecap" data-in style="left:842px;--d:4"><h4>Everyday</h4><p>Gold · hex traction</p></div>
   <div class="stagecap" data-in style="left:1090px;--d:5"><h4>Training</h4><p>Deep blue · chevron</p></div>
-  <div class="stagecap" data-in style="left:1349px;--d:6"><h4 class="sig">Pro</h4><p>Signal core</p></div>
+  <div class="stagecap" data-in style="left:1345px;--d:6"><h4 class="sig">Pro</h4><p>Signal core</p></div>
 </section>
 
 <!-- 19 MOMENTUM · APPAREL -->
@@ -593,17 +593,13 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
 </section>
 
 <!-- 20 MOMENTUM · EVERY MOVER -->
-<section class="slide" data-name="The Momentum Series · Every Mover">
-  <img src="img/ms/team.jpg" alt="Four squash players in one8 Momentum kit: a young girl, a college player, a woman training, and a pro" style="position:absolute;left:0;right:0;top:300px;width:100%;height:780px;object-fit:cover;object-position:50% 22%" data-in>
-  <div style="position:absolute;left:0;right:0;top:300px;bottom:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(5,5,5,0) 14%,rgba(5,5,5,0) 62%,rgba(5,5,5,.92) 88%)"></div>
-  <div class="pad">
-    <h2 class="d2" data-in style="--d:1">From first-timer <span class="hl">to pro.</span></h2>
-    <p class="lead" data-in style="--d:2;margin-top:22px;max-width:48ch">One range, four people. Each wears the layer they’ve earned.</p>
-  </div>
-  <div class="who2" data-in style="left:330px;--d:3"><i style="background:var(--bone)"></i><h4>First-timer</h4><p>First racquet, first proper shoe.</p></div>
-  <div class="who2" data-in style="left:690px;--d:4"><i style="background:var(--gold)"></i><h4>Everyday athlete</h4><p>Plays before class, wears it after.</p></div>
-  <div class="who2" data-in style="left:1050px;--d:5"><i style="background:var(--navy)"></i><h4>Training athlete</h4><p>Competes. Needs proof it holds up.</p></div>
-  <div class="who2" data-in style="left:1410px;--d:6"><i style="background:var(--core)"></i><h4>Pro</h4><p>Wins, and makes everyone believe.</p></div>
+<section class="slide lightbg" data-name="The Momentum Series · Every Mover" data-chrome="light">
+  <img src="img/ms/team.jpg" alt="Four squash players in one8 Momentum kit: a young girl, a college player, a woman training, and a pro" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" data-in>
+  <h2 class="d2 ink" data-in style="--d:1;position:absolute;left:128px;top:118px;font-size:64px;line-height:1">From first-timer<br><span class="hl">to pro.</span></h2>
+  <div class="who3" data-in style="left:490px;--d:3"><i style="background:var(--bone);outline:1px solid rgba(0,0,0,.25)"></i>First-timer</div>
+  <div class="who3" data-in style="left:770px;--d:4"><i style="background:var(--gold)"></i>Everyday</div>
+  <div class="who3" data-in style="left:1100px;--d:5"><i style="background:var(--navy)"></i>Training</div>
+  <div class="who3" data-in style="left:1400px;--d:6"><i style="background:var(--core);outline:1px solid rgba(0,0,0,.25)"></i>Pro</div>
 </section>
 
 <!-- 13 GTM · WHAT · COMMUNITY -->
@@ -706,8 +702,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
 <section class="slide" data-name="Close" data-chrome="min">
   <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
     <div class="close-logo" data-in><svg viewBox="0 0 100 120.83" width="100%" aria-hidden="true"><path d="M48.95 0l-.36 11.78c-6.07.78-10.76 5.97-10.76 12.25 0 3.91 1.81 7.39 4.64 9.65C36.13 36.6 31.74 43 31.74 50.44c0 9.05 6.52 16.58 15.12 18.14l-.37 11.98h7.38l-.37-11.98c8.6-1.56 15.12-9.09 15.12-18.14 0-7.43-4.4-13.84-10.73-16.76 2.83-2.26 4.64-5.75 4.64-9.65 0-6.28-4.69-11.47-10.76-12.25L51.41 0h-2.46zm-7.13 23.64c0-4.03 2.86-7.4 6.66-8.19l-.5 16.25c-3.55-.97-6.16-4.21-6.16-8.07m-5.17 26.28c0-6.67 4.83-12.21 11.18-13.32l-.81 26.48c-5.95-1.42-10.37-6.77-10.37-13.15m27.05-.01c0 6.38-4.42 11.73-10.37 13.15l-.81-26.48c6.35 1.11 11.18 6.65 11.18 13.32m-5.16-26.26c0 3.86-2.61 7.1-6.16 8.07l-.5-16.25c3.8.79 6.66 4.15 6.66 8.19M0 109.26c0-6.96 5.27-11.52 11.52-11.52s11.57 4.56 11.57 11.52-5.32 11.57-11.57 11.57S0 116.22 0 109.26zm18.48 0c0-4.23-3.2-7.2-6.96-7.2s-6.91 2.96-6.91 7.2 3.15 7.24 6.91 7.24 6.96-2.96 6.96-7.24zM47.74 107.7v12.56h-4.61v-12.28c0-3.57-2.16-5.74-4.99-5.74s-6.35 1.65-6.35 6.21v11.81h-4.61V98.29h4.61v3.39c1.27-2.73 4.8-3.95 7.15-3.95 5.55 0 8.84 3.72 8.8 9.97zM73.85 111.14h-17.5c.61 3.57 3.25 5.41 6.77 5.41 2.59 0 4.99-1.18 6.21-3.2l3.67 1.83c-1.93 3.67-5.88 5.64-10.07 5.64-6.35 0-11.34-4.66-11.34-11.62s5.08-11.48 11.34-11.48 11.01 4.52 11.01 11.43c0 .61-.05 1.27-.09 1.98zm-4.52-3.72c-.47-3.43-2.96-5.41-6.35-5.41s-5.93 1.74-6.58 5.41h12.93zM100 111.09c0 5.74-4.89 9.74-11.57 9.74s-11.66-4-11.66-9.69c0-3.95 2.35-7.29 5.83-8.56-1.88-1.13-3.2-3.1-3.2-5.74 0-4.42 3.72-7.71 9.03-7.71s8.98 3.29 8.98 7.71c0 2.63-1.32 4.61-3.2 5.74 3.48 1.32 5.79 4.61 5.79 8.51zm-4.84-.33c0-3.48-3.06-5.93-6.73-5.93s-6.82 2.49-6.82 5.88 2.96 5.79 6.82 5.79 6.73-2.54 6.73-5.74zM84.2 97.26c0 2.16 1.83 3.81 4.23 3.81s4.23-1.65 4.23-3.81-1.83-3.95-4.23-3.95-4.23 1.79-4.23 3.95z" fill="currentColor"/></svg></div>
-    <h2 class="d2" data-in style="--d:2;margin-top:64px">one8 is for everybody who moves.</h2>
-    <h2 class="d2" data-in style="--d:3;color:var(--mute)">We move them <span class="hl">all.</span></h2>
+    <h2 class="d2" data-in style="--d:2;margin-top:64px">Movement shapes <span class="hl">who you become.</span></h2>
     <p class="d4" data-in style="--d:5;margin-top:52px;color:var(--signal)">#MoveWithOne8</p>
     <div class="team" data-in style="--d:6"><span class="mono">Team</span><b>T3</b><span class="sep"></span><span>Anusha PB</span><span>Sai Harsha Sadhu</span><span>Abhinav Bharadwaj</span></div>
   </div>
@@ -780,7 +775,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
     document.getElementById('stot').textContent = String(N).padStart(2,'0');
     document.getElementById('hint').style.opacity = i === 0 ? 1 : 0;
     const min = s.dataset.chrome === 'min' || s.dataset.chrome === 'none'; ['sole','sole-label'].forEach(id => document.getElementById(id).style.opacity = min ? 0 : 1);
-    const none = s.dataset.chrome === 'none'; ['brand','meta'].forEach(id => document.getElementById(id).style.opacity = none ? 0 : 1);
+    const none = s.dataset.chrome === 'none'; document.getElementById('chrome').classList.toggle('light', s.dataset.chrome === 'light'); if (s.dataset.chrome === 'light') ['sole','sole-label'].forEach(id => document.getElementById(id).style.opacity = 0); ['brand','meta'].forEach(id => document.getElementById(id).style.opacity = none ? 0 : 1);
     const n = s.querySelector('aside.notes'); const np = document.getElementById('notesp');
     np.innerHTML = n ? '<span class="mono"><b>Speaker notes</b> · N to hide</span>' + n.innerHTML : '<span class="mono"><b>Speaker notes</b></span>No notes on this slide.';
     document.getElementById('hint').style.cssText = none ? 'top:60px;bottom:auto;opacity:1' : 'opacity:0';
