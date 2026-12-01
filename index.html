@@ -57,16 +57,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #chrome{position:absolute;inset:0;pointer-events:none;z-index:40}
 #brand{position:absolute;left:128px;top:48px;width:30px;color:var(--ink);pointer-events:auto}
 #meta{position:absolute;right:128px;top:56px;text-align:right}
-#hint{position:absolute;right:128px;bottom:62px;transition:opacity .6s}
+#hint{position:absolute;right:128px;bottom:62px;transition:opacity .6s;text-shadow:0 1px 8px #000}
 #brand,#meta{transition:opacity .5s}
-#sole{position:absolute;left:128px;bottom:52px;width:520px;height:34px;pointer-events:auto;cursor:pointer;transition:opacity .5s}
+#sole{position:absolute;left:128px;bottom:56px;width:260px;height:17px;pointer-events:auto;cursor:pointer;transition:opacity .5s}
 #sole-label{transition:opacity .5s}
-#sole-label{position:absolute;left:672px;bottom:62px}
+#sole-label{position:absolute;left:404px;bottom:57px;font-size:11px}
 .dark-chrome #brand{color:var(--ink)}
 
 /* film */
 .film{position:absolute;inset:0;background:#000}
-.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film img,.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .film video{opacity:0;transition:opacity .8s var(--ease)}
 .film.playing video{opacity:1}
 .film.playing .poster-ui{opacity:0;pointer-events:none}
@@ -118,7 +118,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .theme-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:26px}
 
 /* audiences */
-.who{position:absolute;bottom:150px;width:330px}.who i{display:block;width:46px;height:8px;margin-bottom:16px}.who h4{font-size:36px;font-weight:700;letter-spacing:-.02em}.who p{font-size:18px;color:#CFCEC9;margin-top:6px}
+.whorow{position:absolute;left:462px;width:996px;top:880px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}.who{text-align:left}.who i{margin:0 0 10px !important}.who i{display:block;width:46px;height:8px;margin-bottom:16px}.who h4{font-size:24px;white-space:nowrap;font-weight:700;letter-spacing:-.02em}.who p{font-size:14px;color:#CFCEC9;margin-top:6px}
 .aud{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;position:absolute;left:128px;right:128px;top:420px;bottom:140px}
 .aud .card{position:relative;overflow:hidden;background:#111}
 .aud .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.15)}
@@ -278,7 +278,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
 .ph1>p{margin-top:14px;text-align:center}
 .tiny{font-size:11px !important;letter-spacing:.12em}
 .story{background:linear-gradient(180deg,#1A1712,#0B0B0A) !important}
-.minisole{position:absolute;left:50%;top:70px;width:120px;margin-left:-60px}
+.storyimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:35% 50%}.story .tiny{position:relative;z-index:1}.story::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.4),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 60%,rgba(0,0,0,.7))}.stk,.tagline{z-index:2}
 .stk{position:absolute;left:18px;right:18px;bottom:74px;background:var(--gold);color:#000;font-size:17px;padding:10px 12px;text-align:center;border-radius:6px}
 .tagline{position:absolute;left:0;right:0;bottom:34px;text-align:center;font-weight:700;font-size:18px}
 .club .msg{background:#1C1C1B;border-radius:14px;padding:10px 12px;font-size:16px;margin-top:14px;max-width:88%;line-height:1.35}
@@ -292,7 +292,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
 .scanphone{position:absolute;left:1000px;top:140px;width:380px;height:780px}
 .scanphone .scr{position:absolute;inset:0;border:1.5px solid rgba(244,243,239,.4);border-radius:46px;background:#0B0B0A;overflow:hidden}
 .vf{position:absolute;left:40px;right:40px;top:70px;height:480px}
-.scansole{position:absolute;left:50%;top:20px;height:440px;margin-left:-132px}
+.scanimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .vf .c{position:absolute;width:40px;height:40px;border-color:var(--signal);border-style:solid;border-width:0}
 .vf .tl{left:0;top:0;border-left-width:3px;border-top-width:3px}.vf .tr{right:0;top:0;border-right-width:3px;border-top-width:3px}
 .vf .bl{left:0;bottom:0;border-left-width:3px;border-bottom-width:3px}.vf .br{right:0;bottom:0;border-right-width:3px;border-bottom-width:3px}
@@ -356,6 +356,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
 <!-- 01 FILM · HOOK -->
 <section class="slide" data-name="The Film" data-chrome="none">
   <div class="film" id="film">
+    <img src="img/thumb.jpg" alt="Campaign film poster">
     <video id="filmv" src="media/film.mp4" preload="metadata" playsinline controls></video>
     <div class="poster-ui">
       <button class="play interactive" id="playbtn" aria-label="Play the campaign film">
@@ -566,6 +567,46 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
   <aside class="notes">Trainers inspired by “Movement shapes who you become”, where the outsole stands as testimony to your momentum. You move: the motivation for the player to keep moving. We move: the R&amp;D and technology that make the sole possible.</aside>
 </section>
 
+<!-- 18 MOMENTUM · SOLES -->
+<section class="slide" data-name="The Momentum Series · Sole">
+  <img src="img/ms/soles4.jpg" alt="Four one8 Momentum outsoles at increasing wear: bone, then gold, then deep blue, then a cyan core" style="position:absolute;left:355px;top:230px;width:1209px;height:680px;object-fit:cover" data-in>
+  <div class="pad" style="bottom:auto">
+    <h2 class="d3" data-in style="--d:1">One shoe. <span class="hl">Four soles.</span></h2>
+    <p class="body" data-in style="--d:2;margin-top:10px;max-width:none">The same outsole at four stages. Each layer has its own colour and tread.</p>
+  </div>
+  <div class="stagecap" data-in style="left:586px;--d:3"><h4>Day One</h4><p>Bone · herringbone</p></div>
+  <div class="stagecap" data-in style="left:847px;--d:4"><h4>Everyday</h4><p>Gold · hex traction</p></div>
+  <div class="stagecap" data-in style="left:1090px;--d:5"><h4>Training</h4><p>Deep blue · chevron</p></div>
+  <div class="stagecap" data-in style="left:1349px;--d:6"><h4 class="sig">Pro</h4><p>Signal core</p></div>
+</section>
+
+<!-- 19 MOMENTUM · APPAREL -->
+<section class="slide" data-name="The Momentum Series · Kit">
+  <div class="pad" style="bottom:auto">
+    <h2 class="d2" data-in>The kit wears <span class="hl">the same layers.</span></h2>
+    <p class="lead" data-in style="--d:1;margin-top:22px;max-width:52ch">Tees, tanks, shorts, socks and caps dyed in the sole’s gradients. You dress the level you’ve reached.</p>
+  </div>
+  <div data-in style="position:absolute;left:128px;top:400px;width:1060px;height:596px;overflow:hidden;--d:2"><img src="img/ms/flatlay.jpg" alt="Momentum apparel flat-lay: bone tee and shorts, bone-to-gold tee, gold-to-navy tank, navy-to-cyan polo, socks and cap" style="width:100%;height:100%;object-fit:cover"></div>
+  <div data-in style="position:absolute;left:1200px;top:400px;width:290px;height:596px;overflow:hidden;--d:3"><img src="img/ms/lunge.jpg" alt="Woman lunging in a bone-to-gold top and navy leggings" style="width:100%;height:100%;object-fit:cover;object-position:45% 50%"></div>
+  <div data-in style="position:absolute;left:1502px;top:400px;width:290px;height:596px;overflow:hidden;--d:4"><img src="img/ms/pro.jpg" alt="Pro player in a navy-to-cyan tank on a glass court" style="width:100%;height:100%;object-fit:cover;object-position:50% 40%"></div>
+</section>
+
+<!-- 20 MOMENTUM · EVERY MOVER -->
+<section class="slide" data-name="The Momentum Series · Every Mover">
+  <img src="img/ms/team.jpg" alt="Four squash players in one8 Momentum kit: a young girl, a college player, a woman training, and a pro" style="position:absolute;left:462px;top:300px;width:996px;height:560px;object-fit:cover" data-in>
+  <div style="position:absolute;left:462px;top:300px;width:996px;height:560px;background:linear-gradient(180deg,rgba(5,5,5,0) 60%,rgba(5,5,5,.9) 100%)"></div>
+  <div class="pad">
+    <h2 class="d2" data-in style="--d:1">From first-timer <span class="hl">to pro.</span></h2>
+    <p class="lead" data-in style="--d:2;margin-top:22px;max-width:48ch">One range, four people. Each wears the layer they’ve earned.</p>
+  </div>
+  <div class="whorow" data-in style="--d:3">
+    <div class="who"><i style="background:var(--bone)"></i><h4>First-timer</h4><p>First racquet, first proper shoe.</p></div>
+    <div class="who"><i style="background:var(--gold)"></i><h4>Everyday athlete</h4><p>Plays before class, wears it after.</p></div>
+    <div class="who"><i style="background:var(--navy)"></i><h4>Training athlete</h4><p>Competes. Needs proof it holds up.</p></div>
+    <div class="who"><i style="background:var(--core)"></i><h4>Pro</h4><p>Wins, and makes everyone believe.</p></div>
+  </div>
+</section>
+
 <!-- 13 GTM · WHAT · COMMUNITY -->
 <section class="slide" data-name="GTM · What · Community">
   <div class="pad" style="right:auto;width:900px">
@@ -573,7 +614,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
     <p class="lead" data-in style="--d:1;margin-top:26px;max-width:34ch">Keep moving to unlock a gradient that is unique to you. Every layer is a reason to post.</p>
   </div>
   <div class="phones" data-in style="--d:2">
-    <div class="ph1"><div class="scr story"><span class="mono tiny">Stories</span><svg viewBox="0 0 120 200" class="minisole"><use href="#ms-shape"/></svg><div class="stk"><b>Layer 02</b> unlocked</div><span class="tagline">#MoveWithOne8</span></div><p class="mono">Story · 24 h</p></div>
+    <div class="ph1"><div class="scr story"><span class="mono tiny">Stories</span><img class="storyimg" src="img/ms/scan.jpg" alt="Player photographing his worn sole"><div class="stk"><b>Layer 02</b> unlocked</div><span class="tagline">#MoveWithOne8</span></div><p class="mono">Story · 24 h</p></div>
     <div class="ph1"><div class="scr club"><span class="mono tiny">Club chat</span><div class="msg">Riya just hit gold.</div><div class="msg me">Saturday 7 am. Bring the pair.</div><div class="msg">Who’s next?</div></div><p class="mono">Day-1 Club</p></div>
     <div class="ph1"><div class="scr board"><span class="mono tiny">Leaderboard</span><div class="row"><i style="background:var(--navy)"></i>Arjun<span>412 h</span></div><div class="row"><i style="background:var(--gold)"></i>Riya<span>188 h</span></div><div class="row"><i style="background:var(--gold)"></i>Sam<span>163 h</span></div><div class="row"><i style="background:var(--bone)"></i>You<span>96 h</span></div></div><p class="mono">City board</p></div>
   </div>
@@ -602,7 +643,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
   <div class="scanphone" data-in style="--d:2">
     <div class="scr">
       <span class="mono tiny" style="position:absolute;left:22px;top:20px">one8 · Sole Scan</span>
-      <div class="vf"><svg viewBox="0 0 120 200" class="scansole"><use href="#ms-shape"/></svg><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><div class="beam"></div></div>
+      <div class="vf"><img class="scanimg" src="img/ms/scan_sole.jpg" alt="A worn one8 Momentum sole showing gold under bone"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><div class="beam"></div></div>
       <div class="res"><span class="mono tiny">Layer detected</span><b>02 · Everyday</b><span class="mono tiny">188 h on court · 212 h to Training</span></div>
     </div>
   </div>
@@ -660,44 +701,6 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
       </tbody>
     </table>
   </div>
-</section>
-
-<!-- 18 MOMENTUM · SOLES -->
-<section class="slide" data-name="The Momentum Series · Sole">
-  <img src="img/ms/soles4.jpg" alt="Four one8 Momentum outsoles at increasing wear: bone, then gold, then deep blue, then a cyan core" style="position:absolute;left:355px;top:230px;width:1209px;height:680px;object-fit:cover" data-in>
-  <div class="pad" style="bottom:auto">
-    <h2 class="d3" data-in style="--d:1">One shoe. <span class="hl">Four soles.</span></h2>
-    <p class="body" data-in style="--d:2;margin-top:10px;max-width:none">The same outsole at four stages. Each layer has its own colour and tread.</p>
-  </div>
-  <div class="stagecap" data-in style="left:586px;--d:3"><h4>Day One</h4><p>Bone · herringbone</p></div>
-  <div class="stagecap" data-in style="left:847px;--d:4"><h4>Everyday</h4><p>Gold · hex traction</p></div>
-  <div class="stagecap" data-in style="left:1090px;--d:5"><h4>Training</h4><p>Deep blue · chevron</p></div>
-  <div class="stagecap" data-in style="left:1349px;--d:6"><h4 class="sig">Pro</h4><p>Signal core</p></div>
-</section>
-
-<!-- 19 MOMENTUM · APPAREL -->
-<section class="slide" data-name="The Momentum Series · Kit">
-  <div class="pad" style="bottom:auto">
-    <h2 class="d2" data-in>The kit wears <span class="hl">the same layers.</span></h2>
-    <p class="lead" data-in style="--d:1;margin-top:22px;max-width:52ch">Tees, tanks, shorts, socks and caps dyed in the sole’s gradients. You dress the level you’ve reached.</p>
-  </div>
-  <div data-in style="position:absolute;left:128px;top:400px;width:1060px;height:596px;overflow:hidden;--d:2"><img src="img/ms/flatlay.jpg" alt="Momentum apparel flat-lay: bone tee and shorts, bone-to-gold tee, gold-to-navy tank, navy-to-cyan polo, socks and cap" style="width:100%;height:100%;object-fit:cover"></div>
-  <div data-in style="position:absolute;left:1200px;top:400px;width:290px;height:596px;overflow:hidden;--d:3"><img src="img/ms/lunge.jpg" alt="Woman lunging in a bone-to-gold top and navy leggings" style="width:100%;height:100%;object-fit:cover;object-position:45% 50%"></div>
-  <div data-in style="position:absolute;left:1502px;top:400px;width:290px;height:596px;overflow:hidden;--d:4"><img src="img/ms/pro.jpg" alt="Pro player in a navy-to-cyan tank on a glass court" style="width:100%;height:100%;object-fit:cover;object-position:50% 40%"></div>
-</section>
-
-<!-- 20 MOMENTUM · EVERY MOVER -->
-<section class="slide" data-name="The Momentum Series · Every Mover">
-  <img src="img/ms/team.jpg" alt="Four squash players in one8 Momentum kit: a young girl, a college player, a woman training, and a pro" style="position:absolute;left:0;right:0;top:300px;width:100%;height:780px;object-fit:cover;object-position:50% 22%" data-in>
-  <div style="position:absolute;left:0;right:0;top:300px;bottom:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(5,5,5,0) 14%,rgba(5,5,5,0) 62%,rgba(5,5,5,.92) 88%)"></div>
-  <div class="pad">
-    <h2 class="d2" data-in style="--d:1">From first-timer <span class="hl">to pro.</span></h2>
-    <p class="lead" data-in style="--d:2;margin-top:22px;max-width:48ch">One range, four people. Each wears the layer they’ve earned.</p>
-  </div>
-  <div class="who" data-in style="left:330px;--d:3"><i style="background:var(--bone)"></i><h4>First-timer</h4><p>First racquet, first proper shoe.</p></div>
-  <div class="who" data-in style="left:690px;--d:4"><i style="background:var(--gold)"></i><h4>Everyday athlete</h4><p>Plays before class, wears it after.</p></div>
-  <div class="who" data-in style="left:1050px;--d:5"><i style="background:var(--navy)"></i><h4>Training athlete</h4><p>Competes. Needs proof it holds up.</p></div>
-  <div class="who" data-in style="left:1410px;--d:6"><i style="background:var(--core)"></i><h4>Pro</h4><p>Wins, and makes everyone believe.</p></div>
 </section>
 
 <!-- 21 CLOSE -->
@@ -781,7 +784,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
     const none = s.dataset.chrome === 'none'; ['brand','meta'].forEach(id => document.getElementById(id).style.opacity = none ? 0 : 1);
     const n = s.querySelector('aside.notes'); const np = document.getElementById('notesp');
     np.innerHTML = n ? '<span class="mono"><b>Speaker notes</b> · N to hide</span>' + n.innerHTML : '<span class="mono"><b>Speaker notes</b></span>No notes on this slide.';
-    document.getElementById('hint').style.bottom = '62px';
+    document.getElementById('hint').style.cssText = none ? 'top:60px;bottom:auto;opacity:1' : 'opacity:0';
     wearBar(i/(N-1));
   }
 
