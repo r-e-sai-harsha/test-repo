@@ -117,6 +117,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .theme-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:26px}
 
 /* audiences */
+.who{position:absolute;bottom:150px;width:330px}.who i{display:block;width:46px;height:8px;margin-bottom:16px}.who h4{font-size:36px;font-weight:700;letter-spacing:-.02em}.who p{font-size:18px;color:#CFCEC9;margin-top:6px}
 .aud{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;position:absolute;left:128px;right:128px;top:420px;bottom:140px}
 .aud .card{position:relative;overflow:hidden;background:#111}
 .aud .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.15)}
@@ -151,6 +152,7 @@ input[type=range]::-moz-range-track{height:2px;background:var(--line)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--ink);margin-top:-10px;box-shadow:0 4px 14px rgba(0,0,0,.5)}
 input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--ink);border:0}
 input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
+.stagecap{position:absolute;top:918px;width:250px;transform:translateX(-50%);text-align:center}.stagecap i{display:none}.stagecap h4{font-size:28px;font-weight:700;letter-spacing:-.02em}.stagecap p{font-size:17px;color:#BDBCB7;margin-top:4px}
 .layers{position:absolute;right:128px;top:300px;width:560px}
 .layer{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:22px;padding:20px 0;border-top:1px solid var(--line);transition:opacity .4s}
 .layer:last-child{border-bottom:1px solid var(--line)}
@@ -160,6 +162,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
 .layer.off{opacity:.35}
 
 /* loop */
+.steps .sline{position:relative;height:2px;background:var(--line)}.steps .sfill{position:absolute;inset:0 auto 0 0;width:0;background:var(--ink);transition:width 2.2s var(--ease) .6s}.slide.on .steps .sfill{width:100%}.steps .srow{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:-7px}.steps b{display:block;width:14px;height:14px;border-radius:50%;background:var(--ink)}.steps b.c{background:var(--signal)}.steps h5{font-size:28px;font-weight:700;letter-spacing:-.02em;margin-top:24px}.steps p{font-size:17px;color:#BDBCB7;line-height:1.4;margin-top:6px}
 .loopwrap{position:absolute;right:128px;top:150px;width:760px;height:760px}
 .node{position:absolute;transform:translate(-50%,-50%);text-align:center;width:230px;background:var(--bg);padding:10px 8px}
 .node h5{font-size:30px;font-weight:700;letter-spacing:-.02em}
@@ -334,16 +337,16 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
 
 <!-- 07 WE MOVE THEM ALL -->
 <section class="slide" data-name="We Move Them All">
+  <img src="img/ms/team.jpg" alt="Four squash players in one8 Momentum kit: a young girl, a college player, a woman training, and a pro" style="position:absolute;left:0;right:0;top:300px;bottom:0;width:100%;height:780px;object-fit:cover;object-position:50% 22%" data-in>
+  <div style="position:absolute;left:0;right:0;top:300px;bottom:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(5,5,5,0) 14%,rgba(5,5,5,0) 62%,rgba(5,5,5,.92) 88%)"></div>
   <div class="pad">
-    <h2 class="d2" data-in>We move them all.</h2>
-    <p class="lead" data-in style="--d:1;margin-top:28px;max-width:44ch">One campaign, four people. The film follows one life through all of them.</p>
+    <h2 class="d2" data-in style="--d:1">We move them all.</h2>
+    <p class="lead" data-in style="--d:2;margin-top:22px;max-width:48ch">One campaign, four people. Each wears the layer they’ve earned.</p>
   </div>
-  <div class="aud">
-    <div class="card" data-in style="--d:2"><img src="img/kid.jpg" alt="First-timer"><div class="shade"></div><div class="txt"><i class="chip" style="background:var(--bone)"></i><h4 class="d4">First-timer</h4><p class="body" style="font-size:18px;margin-top:8px">First racquet, first proper shoe. Needs permission to start.</p></div></div>
-    <div class="card" data-in style="--d:3"><img src="img/c2c_face.jpg" alt="Everyday athlete" style="object-position:50% 20%"><div class="shade"></div><div class="txt"><i class="chip" style="background:var(--gold)"></i><h4 class="d4">Everyday athlete</h4><p class="body" style="font-size:18px;margin-top:8px">Plays before class or after work. Wears one8 off court too.</p></div></div>
-    <div class="card" data-in style="--d:4"><img src="img/c3_face.jpg" alt="Training athlete" style="object-position:50% 20%"><div class="shade"></div><div class="txt"><i class="chip" style="background:var(--navy)"></i><h4 class="d4">Training athlete</h4><p class="body" style="font-size:18px;margin-top:8px">Competes. Wants proof the gear holds up session after session.</p></div></div>
-    <div class="card" data-in style="--d:5"><img src="img/dive.jpg" alt="Pro" style="object-position:60% 50%"><div class="shade"></div><div class="txt"><i class="chip" style="background:var(--core)"></i><h4 class="d4">Pro</h4><p class="body" style="font-size:18px;margin-top:8px">Wins on the world stage. Makes everyone else believe.</p></div></div>
-  </div>
+  <div class="who" data-in style="left:330px;--d:3"><i style="background:var(--bone)"></i><h4>First-timer</h4><p>First racquet, first proper shoe.</p></div>
+  <div class="who" data-in style="left:690px;--d:4"><i style="background:var(--gold)"></i><h4>Everyday athlete</h4><p>Plays before class, wears it after.</p></div>
+  <div class="who" data-in style="left:1050px;--d:5"><i style="background:var(--navy)"></i><h4>Training athlete</h4><p>Competes. Needs proof it holds up.</p></div>
+  <div class="who" data-in style="left:1410px;--d:6"><i style="background:var(--core)"></i><h4>Pro</h4><p>Wins, and makes everyone believe.</p></div>
 </section>
 
 <!-- 08 ROAD TO LA28 -->
@@ -415,36 +418,48 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
   </div>
 </section>
 
+<!-- 10b FOUR SOLES -->
+<section class="slide" data-name="Four Soles, One Shoe">
+  <img src="img/ms/soles4.jpg" alt="Four one8 Momentum outsoles at increasing wear: bone, then gold, then deep blue, then a cyan core" style="position:absolute;left:355px;top:230px;width:1209px;height:680px;object-fit:cover" data-in>
+  <div class="pad" style="bottom:auto">
+    <h2 class="d3" data-in style="--d:1">One shoe. Four soles.</h2>
+    <p class="body" data-in style="--d:2;margin-top:10px;max-width:none">The same outsole at four stages. Each layer has its own colour and tread.</p>
+  </div>
+  <div class="stagecap" data-in style="left:586px;--d:3"><i style="background:var(--bone)"></i><h4>Day One</h4><p>Bone · herringbone</p></div>
+  <div class="stagecap" data-in style="left:847px;--d:4"><i style="background:var(--gold)"></i><h4>Everyday</h4><p>Gold · hex traction</p></div>
+  <div class="stagecap" data-in style="left:1090px;--d:5"><i style="background:var(--navy)"></i><h4>Training</h4><p>Deep blue · chevron</p></div>
+  <div class="stagecap" data-in style="left:1349px;--d:6"><i style="background:var(--core)"></i><h4 class="sig">Pro</h4><p>Signal core</p></div>
+</section>
+
+<!-- 10c THE KIT -->
+<section class="slide" data-name="Momentum Apparel">
+  <div class="pad" style="bottom:auto">
+    <h2 class="d2" data-in>The kit wears the same layers.</h2>
+    <p class="lead" data-in style="--d:1;margin-top:22px;max-width:52ch">Tees, tanks, shorts, socks and caps dyed in the sole’s gradients. You dress the level you’ve reached.</p>
+  </div>
+  <div data-in style="position:absolute;left:128px;top:400px;width:1060px;height:596px;overflow:hidden;--d:2"><img src="img/ms/flatlay.jpg" alt="Momentum apparel flat-lay: bone tee and shorts, bone-to-gold tee, gold-to-navy tank, navy-to-cyan polo, socks and cap" style="width:100%;height:100%;object-fit:cover"></div>
+  <div data-in style="position:absolute;left:1200px;top:400px;width:290px;height:596px;overflow:hidden;--d:3"><img src="img/ms/lunge.jpg" alt="Woman lunging in a bone-to-gold top and navy leggings" style="width:100%;height:100%;object-fit:cover;object-position:45% 50%"></div>
+  <div data-in style="position:absolute;left:1502px;top:400px;width:290px;height:596px;overflow:hidden;--d:4"><img src="img/ms/pro.jpg" alt="Pro player in a navy-to-cyan tank on a glass court" style="width:100%;height:100%;object-fit:cover;object-position:50% 40%"></div>
+</section>
+
 <!-- 11 WEAR IS THE FLEX -->
 <section class="slide" data-name="#MoveWithOne8">
-  <div class="pad" style="right:auto;width:780px">
+  <div style="position:absolute;left:0;top:0;bottom:0;width:800px;overflow:hidden"><img src="img/ms/inspect.jpg" alt="Player photographing the worn sole of his one8 shoe on a court bench" style="width:100%;height:100%;object-fit:cover;object-position:50% 35%" data-in><div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,5,0) 70%,var(--bg))"></div></div>
+  <div style="position:absolute;left:900px;right:128px;top:112px">
     <h2 class="d2" data-in>Your sole is your stat.</h2>
-    <p class="lead" data-in style="--d:1;margin-top:30px">The gradient on your sole tells everyone who you are: an everyday goer or a trainer. Nobody has to ask you to post it.</p>
-    <div data-in style="--d:2;margin-top:56px">
-      <p class="mono" style="margin-bottom:18px"><b>Momentum apparel</b> · the same four layers</p>
-      <div style="display:flex;gap:6px;height:120px">
-        <div style="flex:1;background:var(--bone)"></div>
-        <div style="flex:1;background:linear-gradient(180deg,var(--bone),var(--gold))"></div>
-        <div style="flex:1;background:linear-gradient(180deg,var(--gold),var(--navy))"></div>
-        <div style="flex:1;background:linear-gradient(180deg,var(--navy),#04494A 70%,var(--core))"></div>
-      </div>
-      <p class="body" style="font-size:18px;margin-top:16px;max-width:44ch">Tees and shorts dyed in matching gradients, released at each layer so the kit matches the sole.</p>
+    <p class="lead" data-in style="--d:1;margin-top:28px;max-width:32ch">The gradient on your sole shows whether you’re an everyday player or in training. Nobody has to ask you to post it.</p>
+  </div>
+  <div class="steps" data-in style="position:absolute;left:900px;right:128px;top:560px;--d:2">
+    <div class="sline"><div class="sfill"></div></div>
+    <div class="srow">
+      <div><b></b><h5>Play</h5><p>Day-1 Club sessions</p></div>
+      <div><b></b><h5>Reveal</h5><p>A new layer shows</p></div>
+      <div><b></b><h5>Post</h5><p>Sole shot, #MoveWithOne8</p></div>
+      <div><b></b><h5>Recognise</h5><p>one8 and clubs reshare</p></div>
+      <div><b class="c"></b><h5 class="sig">Recruit</h5><p>Friends join. The core earns the next pair.</p></div>
     </div>
   </div>
-  <div class="loopwrap" data-in style="--d:2">
-    <svg viewBox="0 0 760 760" width="760" height="760" style="position:absolute;inset:0">
-      <defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#F4F3EF"/></marker></defs>
-      <circle cx="380" cy="380" r="270" fill="none" stroke="rgba(244,243,239,.14)" stroke-width="1.5"/>
-      <circle id="looparc" cx="380" cy="380" r="270" fill="none" stroke="#F4F3EF" stroke-width="2" stroke-dasharray="1696" stroke-dashoffset="1696" transform="rotate(-90 380 380)"/>
-      <text x="380" y="372" text-anchor="middle" fill="#F4F3EF" font-family="Outfit" font-weight="700" font-size="46" letter-spacing="-1">#MoveWith</text>
-      <text x="380" y="420" text-anchor="middle" fill="#00FFFF" font-family="Outfit" font-weight="700" font-size="46" letter-spacing="-1">One8</text>
-    </svg>
-    <div class="node" style="left:380px;top:110px"><h5>Play</h5><p>Day-1 Club sessions</p></div>
-    <div class="node" style="left:637px;top:297px"><h5>Reveal</h5><p>A new layer shows</p></div>
-    <div class="node" style="left:539px;top:598px"><h5>Post</h5><p>Sole shot, tagged</p></div>
-    <div class="node" style="left:221px;top:598px"><h5>Recognise</h5><p>one8 reshares, clubs shout out</p></div>
-    <div class="node" style="left:123px;top:297px"><h5>Recruit</h5><p>Friends join. The core earns the next pair.</p></div>
-  </div>
+  <div data-in style="position:absolute;left:900px;right:128px;bottom:150px;display:flex;gap:6px;height:14px;--d:4"><i style="flex:1;background:var(--bone)"></i><i style="flex:1;background:var(--gold)"></i><i style="flex:1;background:var(--navy)"></i><i style="flex:1;background:var(--core)"></i></div>
 </section>
 
 <!-- 12 GTM -->
@@ -462,7 +477,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
   <div class="plays">
     <div class="play-card" data-in style="--d:5"><img src="img/l9.jpg" alt=""><div class="t"><h5>Day-1 Clubs</h5><p class="body" style="font-size:17px;margin-top:6px">What one8 does on an ordinary Tuesday evening.</p></div></div>
     <div class="play-card" data-in style="--d:6"><img src="img/alley.jpg" alt=""><div class="t"><h5>“Layers” series</h5><p class="body" style="font-size:17px;margin-top:6px">A global series on people taking their first step.</p></div></div>
-    <div class="play-card" data-in style="--d:7"><img src="img/girlshoes.jpg" alt=""><div class="t"><h5>Momentum range</h5><p class="body" style="font-size:17px;margin-top:6px">Court shoes, matching apparel and an everyday sneaker.</p></div></div>
+    <div class="play-card" data-in style="--d:7"><img src="img/ms/flatlay.jpg" alt=""><div class="t"><h5>Momentum range</h5><p class="body" style="font-size:17px;margin-top:6px">Court shoes, matching apparel and an everyday sneaker.</p></div></div>
   </div>
 </section>
 
@@ -700,7 +715,6 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
     'Momentum Series'(){ cancelAnimationFrame(anim); const t0 = performance.now()+700, D = 5200;
       const step = now => { const k = Math.max(0, Math.min(1, (now-t0)/D)); const e = 1 - Math.pow(1-k, 3); wearIn.value = Math.round(e*880); setWear(+wearIn.value); if (k<1) anim = requestAnimationFrame(step); };
       setWear(0); wearIn.value = 0; anim = requestAnimationFrame(step); },
-    '#MoveWithOne8'(){ const a = document.getElementById('looparc'); a.style.transition='none'; a.style.strokeDashoffset = 1696; requestAnimationFrame(()=>requestAnimationFrame(()=>{ a.style.transition='stroke-dashoffset 2.6s cubic-bezier(.16,1,.3,1) .4s'; a.style.strokeDashoffset = 0; })); }
   };
   wearIn.addEventListener('pointerdown', () => cancelAnimationFrame(anim));
 
