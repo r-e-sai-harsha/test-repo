@@ -59,9 +59,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #meta{position:absolute;right:128px;top:56px;text-align:right}
 #hint{position:absolute;right:128px;bottom:62px;transition:opacity .6s;text-shadow:0 1px 8px #000}
 #brand,#meta{transition:opacity .5s}
-#sole{position:absolute;left:128px;bottom:56px;width:260px;height:17px;pointer-events:auto;cursor:pointer;transition:opacity .5s}
-#sole-label{transition:opacity .5s}
-#sole-label{position:absolute;left:404px;bottom:57px;font-size:11px}
+#prog{position:absolute;left:128px;bottom:44px;width:980px;display:flex;gap:8px;pointer-events:auto;transition:opacity .5s}
+#prog .ch{flex:var(--n) 1 0;cursor:pointer;padding-top:10px}
+#prog .bar{height:3px;background:rgba(244,243,239,.14);position:relative;overflow:hidden;border-radius:2px}
+#prog .bar i{position:absolute;inset:0;background:var(--signal);transform-origin:left;transform:scaleX(var(--p,0));transition:transform .7s var(--ease)}
+#prog .ch.done .bar i{background:rgba(244,243,239,.55)}
+#prog .nm{display:block;margin-top:10px;font-family:"Reddit Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);transition:color .4s;white-space:nowrap}
+#prog .ch.done .nm{color:var(--mute)}
+#prog .ch.on .nm{color:var(--ink)}
 .dark-chrome #brand{color:var(--ink)}
 
 /* film */
@@ -397,15 +402,15 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
 
 /* pillars */
 .pillars{position:absolute;left:128px;right:128px;top:350px;bottom:150px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.pl{position:relative;background:#0E0E0D;border:1px solid var(--line);padding:40px 40px 36px;display:flex;flex-direction:column;overflow:hidden}
+.pl{position:relative;background:#0E0E0D;border:1px solid var(--line);padding:70px 40px 40px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;overflow:hidden}
 .pl::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:var(--signal);transform:scaleX(0);transform-origin:left;transition:transform 1.2s var(--ease);transition-delay:calc(var(--d,0)*120ms + 500ms)}
 .slide.on .pl::before{transform:none}
 .pl .num{font-family:"Reddit Mono",monospace;font-size:15px;letter-spacing:.16em;color:var(--signal)}
-.pl svg{margin:30px 0 26px;height:150px;width:100%}
-.pl h3{font-size:54px;font-weight:700;letter-spacing:-.035em;line-height:1}
+.pl svg{margin:40px 0 48px;height:220px;width:100%}
+.pl h3{min-height:2.1em;display:flex;align-items:center;justify-content:center;font-size:60px;font-weight:700;letter-spacing:-.035em;line-height:1}
 .pl p{font-size:22px;line-height:1.45;color:#BDBCB7;margin-top:16px}
 .pl .ft{margin-top:auto;padding-top:22px;border-top:1px solid var(--line)}
-.pl .stk3 rect{transform-box:fill-box;transform-origin:left;transform:scaleX(0);transition:transform .9s var(--ease)}
+.pl .stk3 rect{transform-box:fill-box;transform-origin:center;transform:scaleX(0);transition:transform .9s var(--ease)}
 .slide.on .pl .stk3 rect{transform:none}
 .slide.on .pl .stk3 rect:nth-child(1){transition-delay:.7s}.slide.on .pl .stk3 rect:nth-child(2){transition-delay:.85s}.slide.on .pl .stk3 rect:nth-child(3){transition-delay:1s}.slide.on .pl .stk3 rect:nth-child(4){transition-delay:1.15s}
 .orbit{transform-box:view-box;transform-origin:50% 50%}
@@ -547,6 +552,36 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
 
 .stp .bn{position:absolute;left:22px;bottom:10px;font-weight:800;font-size:120px;letter-spacing:-.06em;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(244,243,239,.22)}
 .stp.hot .bn{-webkit-text-stroke-color:rgba(0,255,255,.7)}
+.msph{position:absolute;left:128px;top:330px;width:1060px;height:596px;overflow:hidden}
+.msph img{width:100%;height:100%;object-fit:cover;display:block}
+.msph .dim{position:absolute;top:0;bottom:0;width:20.5%;background:rgba(5,5,5,.72);opacity:0;transition:opacity .7s var(--ease)}
+.msph.focus .dim{opacity:1}.msph.focus .dim.on{opacity:0}
+.layer{cursor:pointer}
+.mv{color:var(--signal)}
+.flip{position:absolute;left:128px;top:420px;width:720px}
+.fl{display:grid;grid-template-columns:190px auto 70px auto;justify-content:start;align-items:center;gap:18px;padding:20px 0;border-top:1px solid var(--line)}
+.fl:nth-child(2){border-bottom:1px solid var(--line)}
+.pill2{padding:10px 22px;border-radius:999px;font-weight:700;font-size:28px;letter-spacing:-.02em;border:1.5px solid rgba(244,243,239,.4)}
+.pill2.f{background:var(--ink);color:#050505;border-color:var(--ink)}.pill2.c{background:var(--signal);color:#000;border-color:var(--signal)}
+#net{position:absolute;left:880px;top:150px;width:920px;height:751px}
+#net text{font-family:Outfit}
+#net .c{opacity:0;transition:opacity .8s var(--ease);transition-delay:calc(var(--i)*110ms + 600ms)}
+.slide.on #net .c{opacity:1}
+#net .lk{stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 1.1s var(--ease);transition-delay:calc(var(--i)*110ms + 700ms)}
+.slide.on #net .lk{stroke-dashoffset:0}
+#net .mn{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.7);transition:opacity .8s var(--ease) .2s,transform 1s var(--ease) .2s}
+.slide.on #net .mn{opacity:1;transform:none}
+#net .pr{opacity:0}.slide.on #net .pr{animation:pr 3s ease-out 2.2s infinite}
+@keyframes pr{0%{r:84;opacity:.5}100%{r:340;opacity:0}}
+#net .hot{stroke-dasharray:440;stroke-dashoffset:440;transition:stroke-dashoffset 1s var(--ease) 2.6s}
+.slide.on #net .hot{stroke-dashoffset:0}
+#net .trav{opacity:0}.slide.on #net .trav{animation:trav 3s var(--ease) 3.6s infinite}
+@keyframes trav{0%{opacity:0;transform:none}10%{opacity:1;transform:none}70%{opacity:1;transform:translate(370px,-220px)}100%{opacity:0;transform:translate(370px,-220px)}}
+#net .o8{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.4)}
+.slide.on #net .o8{opacity:1;transform:none;transition:opacity .6s var(--ease) 3.3s,transform .9s cubic-bezier(.34,1.56,.64,1) 3.3s}
+#net .h8{opacity:0}.slide.on #net .h8{animation:h8 2.4s ease-out 4s infinite}
+@keyframes h8{0%{r:76;opacity:.8}100%{r:150;opacity:0}}
+#net .fr{opacity:0;transition:opacity .6s}.slide.on #net .fr{opacity:1;transition-delay:3.9s}
 /* click zones */
 #zones{position:absolute;inset:0;z-index:30;display:grid;grid-template-columns:1fr 2fr}
 #zones div{cursor:w-resize}
@@ -726,64 +761,41 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
   <div class="pillars">
     <div class="pl" data-in style="--d:2">
       <span class="num">PILLAR 01</span>
-      <svg viewBox="0 0 400 150" aria-hidden="true"><g class="stk3"><rect x="0" y="6" width="380" height="26" rx="13" fill="#E8DFCB"/><rect x="0" y="42" width="320" height="26" rx="13" fill="#D9A13B"/><rect x="0" y="78" width="250" height="26" rx="13" fill="#2B3B86"/><rect x="0" y="114" width="160" height="26" rx="13" fill="#00FFFF"/></g></svg>
+      <svg viewBox="0 0 400 150" aria-hidden="true"><g class="stk3"><rect x="10" y="6" width="380" height="26" rx="13" fill="#E8DFCB"/><rect x="40" y="42" width="320" height="26" rx="13" fill="#D9A13B"/><rect x="75" y="78" width="250" height="26" rx="13" fill="#2B3B86"/><rect x="120" y="114" width="160" height="26" rx="13" fill="#00FFFF"/></g></svg>
       <h3>Product</h3>
-      <p>The shoe carries the message. Wear it in and the sole shows how far you’ve moved.</p>
-      <span class="mono ft"><b>The Momentum Series</b></span>
     </div>
     <div class="pl" data-in style="--d:3">
       <span class="num">PILLAR 02</span>
       <svg viewBox="0 0 400 150" aria-hidden="true"><circle cx="200" cy="75" r="62" fill="none" stroke="rgba(244,243,239,.25)" stroke-width="2"/><g class="orbit"><circle cx="200" cy="13" r="9" fill="#00FFFF"/><circle cx="259" cy="56" r="7" fill="#F4F3EF"/><circle cx="236" cy="125" r="7" fill="#D9A13B"/><circle cx="164" cy="125" r="7" fill="#F4F3EF"/><circle cx="141" cy="56" r="7" fill="#2B3B86"/></g><text x="200" y="84" text-anchor="middle" fill="#F4F3EF" font-family="Outfit" font-weight="700" font-size="26">you</text></svg>
       <h3>Content &amp; Community</h3>
-      <p>People live the message. Reasons to start moving, keep moving and bring others along.</p>
-      <span class="mono ft"><b>Five ideas · one loop</b></span>
     </div>
     <div class="pl" data-in style="--d:4">
       <span class="num">PILLAR 03</span>
       <svg viewBox="0 0 400 150" aria-hidden="true"><g class="beamc"><path d="M150 0 L120 150 L170 150 Z" fill="rgba(0,255,255,.10)"/><path d="M250 0 L230 150 L280 150 Z" fill="rgba(0,255,255,.10)"/></g><g class="pod"><rect x="120" y="90" width="52" height="60" fill="#5E5D59"/><rect x="176" y="50" width="52" height="100" fill="#00FFFF"/><rect x="232" y="108" width="52" height="42" fill="#5E5D59"/></g></svg>
       <h3>Stage</h3>
-      <p>The world sees the message. LA28, and sports beyond cricket.</p>
-      <span class="mono ft"><b>LA28 · squash first</b></span>
     </div>
   </div>
-  <aside class="notes">Three pillars. Product: the shoe itself embodies movement. Content and community: people live the message and pull others in. Stage: the world sees it, at LA28 and in sports beyond cricket.</aside>
+  <aside class="notes">Three pillars: product, content and community, and stage. We take them one at a time.</aside>
 </section>
 
 <section class="slide" data-name="Pillar 01 · Momentum Series">
   <div class="ptag"><i></i><span>Pillar 01 · Product</span></div>
   <div class="pad" style="bottom:auto">
     <h2 class="d2" data-in>The <span class="hl">Momentum</span> Series.</h2>
-    <p class="lead" data-in style="--d:1;margin-top:22px;max-width:46ch">A sole that is very hard to wear out. Those who do, earn a new colour and texture underneath.</p>
+    <p class="lead" data-in style="--d:1;margin-top:20px;max-width:56ch">One shoe, four soles. Very hard to wear out. Those who do earn a new colour and texture underneath.</p>
   </div>
-  <svg id="msole" viewBox="0 0 1060 440" aria-label="Momentum outsole. Drag the slider to see the layers revealed by wear." data-in style="--d:2"></svg>
-  <div class="mctl interactive" data-in style="--d:3">
-    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px">
-      <label for="wear" class="mono"><b>Hours on court</b> · drag or use ← →</label>
-      <span class="mono"><b id="hrs">0</b> h</span>
-    </div>
-    <input type="range" id="wear" min="0" max="1000" value="0" step="1" aria-valuetext="0 hours">
-    <p class="mono" style="margin-top:14px;font-size:13px">Hours are illustrative · to be set in Agilitas lab testing</p>
+  <div class="msph" data-in style="--d:2">
+    <img src="img/ms/soles4.jpg" alt="Four one8 Momentum outsoles at increasing wear: bone, then gold, then deep blue, then a cyan core">
+    <i class="dim" style="left:9.4%"></i><i class="dim" style="left:30.5%"></i><i class="dim" style="left:50.8%"></i><i class="dim" style="left:71.9%"></i>
   </div>
-  <div class="layers" data-in style="--d:3">
+  <div class="layers interactive" data-in style="--d:3;top:330px">
     <div class="layer" data-l="0"><svg class="sw" viewBox="0 0 56 56"><rect width="56" height="56" fill="var(--bone)"/><path d="M0 14h56M0 28h56M0 42h56" stroke="#00000022" stroke-width="3"/></svg><div><h5>Day One</h5><p>Bone · herringbone grip</p></div><span class="mono">0 h</span></div>
-    <div class="layer off" data-l="1"><svg class="sw" viewBox="0 0 56 56"><rect width="56" height="56" fill="var(--gold)"/><path d="M14 4l10 6v12l-10 6-10-6V10zM42 4l10 6v12l-10 6-10-6V10zM28 28l10 6v12l-10 6-10-6V34z" fill="none" stroke="#00000033" stroke-width="2"/></svg><div><h5>Everyday</h5><p>Gold · hex traction</p></div><span class="mono">150 h</span></div>
-    <div class="layer off" data-l="2"><svg class="sw" viewBox="0 0 56 56"><rect width="56" height="56" fill="var(--navy)"/><path d="M0 18l14-10 14 10 14-10 14 10M0 38l14-10 14 10 14-10 14 10" fill="none" stroke="#FFFFFF33" stroke-width="3"/></svg><div><h5>Training</h5><p>Deep blue · chevron bite</p></div><span class="mono">400 h</span></div>
-    <div class="layer off" data-l="3"><svg class="sw" viewBox="0 0 56 56"><rect width="56" height="56" fill="#061A1A"/><g fill="var(--core)"><circle cx="10" cy="10" r="3"/><circle cx="28" cy="10" r="3"/><circle cx="46" cy="10" r="3"/><circle cx="10" cy="28" r="3"/><circle cx="28" cy="28" r="3"/><circle cx="46" cy="28" r="3"/><circle cx="10" cy="46" r="3"/><circle cx="28" cy="46" r="3"/><circle cx="46" cy="46" r="3"/></g></svg><div><h5 class="sig">Core · Pro</h5><p>Signal · reached by very few</p></div><span class="mono">800 h</span></div>
+    <div class="layer" data-l="1"><svg class="sw" viewBox="0 0 56 56"><rect width="56" height="56" fill="var(--gold)"/><path d="M14 4l10 6v12l-10 6-10-6V10zM42 4l10 6v12l-10 6-10-6V10zM28 28l10 6v12l-10 6-10-6V34z" fill="none" stroke="#00000033" stroke-width="2"/></svg><div><h5>Everyday</h5><p>Gold · hex traction</p></div><span class="mono">150 h</span></div>
+    <div class="layer" data-l="2"><svg class="sw" viewBox="0 0 56 56"><rect width="56" height="56" fill="var(--navy)"/><path d="M0 18l14-10 14 10 14-10 14 10M0 38l14-10 14 10 14-10 14 10" fill="none" stroke="#FFFFFF33" stroke-width="3"/></svg><div><h5>Training</h5><p>Deep blue · chevron bite</p></div><span class="mono">400 h</span></div>
+    <div class="layer" data-l="3"><svg class="sw" viewBox="0 0 56 56"><rect width="56" height="56" fill="#061A1A"/><g fill="var(--core)"><circle cx="10" cy="10" r="3"/><circle cx="28" cy="10" r="3"/><circle cx="46" cy="10" r="3"/><circle cx="10" cy="28" r="3"/><circle cx="28" cy="28" r="3"/><circle cx="46" cy="28" r="3"/><circle cx="10" cy="46" r="3"/><circle cx="28" cy="46" r="3"/><circle cx="46" cy="46" r="3"/></g></svg><div><h5 class="sig">Core · Pro</h5><p>Signal · reached by very few</p></div><span class="mono">800 h</span></div>
+    <p class="mono" style="margin-top:22px;font-size:12px">Tap a layer · hours illustrative, to be set in Agilitas lab testing</p>
   </div>
-  <aside class="notes">Trainers inspired by “Movement shapes who you become”, where the outsole stands as testimony to your momentum. You move: the motivation for the player to keep moving. We move: the R&amp;D and technology that make the sole possible.</aside>
-</section>
-
-<section class="slide" data-name="Pillar 01 · Four Soles">
-  <div class="ptag"><i></i><span>Pillar 01 · Product</span></div>
-  <img src="img/ms/soles4.jpg" alt="Four one8 Momentum outsoles at increasing wear: bone, then gold, then deep blue, then a cyan core" style="position:absolute;left:355px;top:230px;width:1209px;height:680px;object-fit:cover" data-in>
-  <div class="pad" style="bottom:auto">
-    <h2 class="d3" data-in style="--d:1">One shoe. <span class="hl">Four soles.</span></h2>
-    <p class="body" data-in style="--d:2;margin-top:10px;max-width:none">The same outsole at four stages. Each layer has its own colour and tread.</p>
-  </div>
-  <div class="stagecap" data-in style="left:590px;--d:3"><h4>Day One</h4><p>Bone · herringbone</p></div>
-  <div class="stagecap" data-in style="left:842px;--d:4"><h4>Everyday</h4><p>Gold · hex traction</p></div>
-  <div class="stagecap" data-in style="left:1090px;--d:5"><h4>Training</h4><p>Deep blue · chevron</p></div>
-  <div class="stagecap" data-in style="left:1345px;--d:6"><h4 class="sig">Pro</h4><p>Signal core</p></div>
+  <aside class="notes">Trainers inspired by “Movement shapes who you become”, where the outsole stands as testimony to your momentum. It is one shoe with four soles: Day One, Everyday, Training and a Pro core that very few reach. You move: the motivation for the player to keep moving. We move: the R&amp;D and technology that make the sole possible.</aside>
 </section>
 
 <section class="slide" data-name="Pillar 01 · The Kit">
@@ -958,28 +970,31 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
 </section>
 
 <section class="slide" data-name="The One Metric">
-  <div class="pad" style="right:auto;width:1020px;bottom:auto">
+  <div class="pad" style="right:auto;width:800px;bottom:auto">
     <p class="mono" data-in><b style="color:var(--signal)">The one measure of a win</b></p>
-    <h2 class="d1" data-in style="--d:1;font-size:132px;margin-top:28px">Think <span class="hl">movement.</span><br>Think one8.</h2>
-    <p class="lead" data-in style="--d:4;margin-top:40px;max-width:36ch">When someone thinks of movement or an active lifestyle, one8 is the first brand that comes to mind.</p>
+    <h2 class="d1" data-in style="--d:1;font-size:100px;margin-top:26px">Think <span class="hl">movement.</span><br>Think one8.</h2>
   </div>
-  <div class="evk" data-in style="--d:3">
-    <p class="mono">Unaided recall · <b>“Name a brand for movement and an active lifestyle”</b></p>
-    <div class="slots">
-      <div class="slotr"><span>1ST</span><i style="--g:0px"></i></div>
-      <div class="slotr"><span>2ND</span><i style="--g:60px"></i></div>
-      <div class="slotr"><span>3RD</span><i style="--g:120px"></i></div>
-      <div class="slotr"><span>4TH</span><i style="--g:170px"></i></div>
-      <div class="slotr"><span>5TH</span><i style="--g:210px"></i></div>
-      <div class="chip8">one8<span class="mono">first thought</span></div>
-    </div>
+  <div class="flip">
+    <div class="fl" data-in style="--d:4"><span class="mono">Today</span><span class="pill2 f">one8</span><svg class="arw" width="70" height="20" viewBox="0 0 70 20"><path d="M2 10h62M54 3l10 7-10 7" fill="none" stroke="#9B9A95" stroke-width="2"/></svg><span class="pill2">Virat</span></div>
+    <div class="fl" data-in style="--d:6"><span class="mono" style="color:var(--signal)">The win · 1–3 yrs</span><span class="pill2">Movement</span><svg class="arw" width="70" height="20" viewBox="0 0 70 20"><path d="M2 10h62M54 3l10 7-10 7" fill="none" stroke="#00FFFF" stroke-width="2.5"/></svg><span class="pill2 c">one8</span></div>
+    <p class="body" data-in style="--d:7;margin-top:22px;max-width:44ch;font-size:20px">Flip the trigger. Today the brand brings up a person. We win when the category brings up the brand, first.</p>
   </div>
-  <div class="mrow">
-    <div data-in style="--d:5"><span class="mono">Measure</span><h5>Unaided first mention</h5><p>Share of people who name one8 first.</p></div>
-    <div data-in style="--d:6"><span class="mono">Horizon</span><h5>1–3 years</h5><p>Baseline at launch, read every quarter.</p></div>
-    <div data-in style="--d:7"><span class="mono">Where</span><h5>India, then abroad</h5><p>Plus the US, UK, Canada and Australia.</p></div>
+  <svg id="net" viewBox="0 0 980 800" aria-label="A mental map: the word Movement sits among related ideas, and the first node it lights up is one8">
+    <g><line x1="250" y1="170" x2="520" y2="120" stroke="rgba(244,243,239,.07)" stroke-width="1"/><line x1="250" y1="170" x2="190" y2="320" stroke="rgba(244,243,239,.07)" stroke-width="1"/><line x1="190" y1="320" x2="120" y2="560" stroke="rgba(244,243,239,.07)" stroke-width="1"/><line x1="120" y1="560" x2="300" y2="700" stroke="rgba(244,243,239,.07)" stroke-width="1"/><line x1="300" y1="700" x2="560" y2="730" stroke="rgba(244,243,239,.07)" stroke-width="1"/><line x1="560" y1="730" x2="780" y2="620" stroke="rgba(244,243,239,.07)" stroke-width="1"/><line x1="780" y1="620" x2="760" y2="470" stroke="rgba(244,243,239,.07)" stroke-width="1"/><line x1="520" y1="120" x2="760" y2="470" stroke="rgba(244,243,239,.07)" stroke-width="1"/></g><g><line class="lk" style="--i:0" x1="430" y1="420" x2="250" y2="170" stroke="rgba(244,243,239,.22)" stroke-width="1.5"/><line class="lk" style="--i:1" x1="430" y1="420" x2="520" y2="120" stroke="rgba(244,243,239,.22)" stroke-width="1.5"/><line class="lk" style="--i:2" x1="430" y1="420" x2="190" y2="320" stroke="rgba(244,243,239,.22)" stroke-width="1.5"/><line class="lk" style="--i:3" x1="430" y1="420" x2="120" y2="560" stroke="rgba(244,243,239,.22)" stroke-width="1.5"/><line class="lk" style="--i:4" x1="430" y1="420" x2="300" y2="700" stroke="rgba(244,243,239,.22)" stroke-width="1.5"/><line class="lk" style="--i:5" x1="430" y1="420" x2="560" y2="730" stroke="rgba(244,243,239,.22)" stroke-width="1.5"/><line class="lk" style="--i:6" x1="430" y1="420" x2="780" y2="620" stroke="rgba(244,243,239,.22)" stroke-width="1.5"/><line class="lk" style="--i:7" x1="430" y1="420" x2="760" y2="470" stroke="rgba(244,243,239,.22)" stroke-width="1.5"/></g><g class="c" style="--i:0"><circle cx="250" cy="170" r="8" fill="#5E5D59"/><text x="232" y="177" text-anchor="end" font-size="24" fill="#9B9A95">Running</text></g><g class="c" style="--i:1"><circle cx="520" cy="120" r="8" fill="#5E5D59"/><text x="520" y="100" text-anchor="middle" font-size="24" fill="#9B9A95">Training</text></g><g class="c" style="--i:2"><circle cx="190" cy="320" r="8" fill="#5E5D59"/><text x="172" y="327" text-anchor="end" font-size="24" fill="#9B9A95">Discipline</text></g><g class="c" style="--i:3"><circle cx="120" cy="560" r="8" fill="#5E5D59"/><text x="102" y="567" text-anchor="end" font-size="24" fill="#9B9A95">Stairs</text></g><g class="c" style="--i:4"><circle cx="300" cy="700" r="8" fill="#5E5D59"/><text x="282" y="707" text-anchor="end" font-size="24" fill="#9B9A95">Sport</text></g><g class="c" style="--i:5"><circle cx="560" cy="730" r="8" fill="#5E5D59"/><text x="560" y="766" text-anchor="middle" font-size="24" fill="#9B9A95">Energy</text></g><g class="c" style="--i:6"><circle cx="780" cy="620" r="8" fill="#5E5D59"/><text x="798" y="627" text-anchor="start" font-size="24" fill="#9B9A95">Court</text></g><g class="c" style="--i:7"><circle cx="760" cy="470" r="8" fill="#5E5D59"/><text x="760" y="506" text-anchor="middle" font-size="24" fill="#9B9A95">Active lifestyle</text></g>
+    <line class="hot" x1="430" y1="420" x2="800" y2="200" stroke="#00FFFF" stroke-width="5" stroke-linecap="round"/>
+    <circle class="pr" cx="430" cy="420" r="84" fill="none" stroke="#F4F3EF" stroke-width="1.5"/>
+    <g class="mn"><circle cx="430" cy="420" r="84" fill="#F4F3EF"/><text x="430" y="431" text-anchor="middle" font-size="29" font-weight="700" fill="#050505">Movement</text></g>
+    <circle class="trav" cx="430" cy="420" r="10" fill="#00FFFF"/>
+    <circle class="h8" cx="800" cy="200" r="76" fill="none" stroke="#00FFFF" stroke-width="2"/>
+    <g class="o8"><circle cx="800" cy="200" r="76" fill="#00FFFF"/><text x="800" y="214" text-anchor="middle" font-size="44" font-weight="800" fill="#050505">one8</text></g>
+    <text class="fr" x="800" y="100" text-anchor="middle" font-family="Reddit Mono" font-size="15" letter-spacing="3" fill="#00FFFF">FIRST RECALL</text>
+  </svg>
+  <div class="mrow" style="width:700px">
+    <div data-in style="--d:8"><span class="mono">Measure</span><h5>Unaided first mention</h5><p>Share who name one8 first.</p></div>
+    <div data-in style="--d:9"><span class="mono">Horizon</span><h5>1–3 years</h5><p>Baseline at launch, read quarterly.</p></div>
+    <div data-in style="--d:10"><span class="mono">Where</span><h5>India, then abroad</h5><p>Plus the US, UK, Canada, Australia.</p></div>
   </div>
-  <aside class="notes">If we measure one thing, it is this. When people think of movement or an active lifestyle, the first brand that comes to mind is one8. We track unaided first mention, starting with a baseline at launch and reading it every quarter. It can take one to three years, and that is the bar for a win.</aside>
+  <aside class="notes">If we measure one thing, it is this. In people’s minds, brands sit as nodes linked to ideas. Today, the node one8 lights up Virat. We win when the idea of movement lights up one8 first: when someone thinks of movement or an active lifestyle, one8 is the first brand that comes to mind. We track unaided first mention, from a baseline at launch, every quarter. It can take one to three years.</aside>
 </section>
 
 <section class="slide" data-name="Recap" data-chrome="none">
@@ -1047,8 +1062,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
 <div id="chrome">
   <a id="brand" href="#1" aria-label="one8, first slide"><svg viewBox="0 0 100 120.83" width="100%" aria-hidden="true"><path d="M48.95 0l-.36 11.78c-6.07.78-10.76 5.97-10.76 12.25 0 3.91 1.81 7.39 4.64 9.65C36.13 36.6 31.74 43 31.74 50.44c0 9.05 6.52 16.58 15.12 18.14l-.37 11.98h7.38l-.37-11.98c8.6-1.56 15.12-9.09 15.12-18.14 0-7.43-4.4-13.84-10.73-16.76 2.83-2.26 4.64-5.75 4.64-9.65 0-6.28-4.69-11.47-10.76-12.25L51.41 0h-2.46zm-7.13 23.64c0-4.03 2.86-7.4 6.66-8.19l-.5 16.25c-3.55-.97-6.16-4.21-6.16-8.07m-5.17 26.28c0-6.67 4.83-12.21 11.18-13.32l-.81 26.48c-5.95-1.42-10.37-6.77-10.37-13.15m27.05-.01c0 6.38-4.42 11.73-10.37 13.15l-.81-26.48c6.35 1.11 11.18 6.65 11.18 13.32m-5.16-26.26c0 3.86-2.61 7.1-6.16 8.07l-.5-16.25c3.8.79 6.66 4.15 6.66 8.19M0 109.26c0-6.96 5.27-11.52 11.52-11.52s11.57 4.56 11.57 11.52-5.32 11.57-11.57 11.57S0 116.22 0 109.26zm18.48 0c0-4.23-3.2-7.2-6.96-7.2s-6.91 2.96-6.91 7.2 3.15 7.24 6.91 7.24 6.96-2.96 6.96-7.24zM47.74 107.7v12.56h-4.61v-12.28c0-3.57-2.16-5.74-4.99-5.74s-6.35 1.65-6.35 6.21v11.81h-4.61V98.29h4.61v3.39c1.27-2.73 4.8-3.95 7.15-3.95 5.55 0 8.84 3.72 8.8 9.97zM73.85 111.14h-17.5c.61 3.57 3.25 5.41 6.77 5.41 2.59 0 4.99-1.18 6.21-3.2l3.67 1.83c-1.93 3.67-5.88 5.64-10.07 5.64-6.35 0-11.34-4.66-11.34-11.62s5.08-11.48 11.34-11.48 11.01 4.52 11.01 11.43c0 .61-.05 1.27-.09 1.98zm-4.52-3.72c-.47-3.43-2.96-5.41-6.35-5.41s-5.93 1.74-6.58 5.41h12.93zM100 111.09c0 5.74-4.89 9.74-11.57 9.74s-11.66-4-11.66-9.69c0-3.95 2.35-7.29 5.83-8.56-1.88-1.13-3.2-3.1-3.2-5.74 0-4.42 3.72-7.71 9.03-7.71s8.98 3.29 8.98 7.71c0 2.63-1.32 4.61-3.2 5.74 3.48 1.32 5.79 4.61 5.79 8.51zm-4.84-.33c0-3.48-3.06-5.93-6.73-5.93s-6.82 2.49-6.82 5.88 2.96 5.79 6.82 5.79 6.73-2.54 6.73-5.74zM84.2 97.26c0 2.16 1.83 3.81 4.23 3.81s4.23-1.65 4.23-3.81-1.83-3.95-4.23-3.95-4.23 1.79-4.23 3.95z" fill="currentColor"/></svg></a>
   <div id="meta" class="mono"><span id="sname"></span> · <b id="sidx">01</b> / <span id="stot">16</span></div>
-  <svg id="sole" viewBox="0 0 520 34" aria-label="Progress"></svg>
-  <span id="sole-label" class="mono">Wear · <b id="spct">0%</b></span>
+  <nav id="prog" aria-label="Chapters"></nav>
   <div id="hint" class="mono">→ / click to move · F full screen · N notes</div>
   <div id="notesp" aria-live="polite"></div>
 </div>
@@ -1066,23 +1080,13 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
   function fit(){ const s = Math.min(innerWidth/1920, innerHeight/1080); stage.style.transform = `translate(-50%,-50%) scale(${s})`; }
   addEventListener('resize', fit); fit();
 
-  /* progress sole: 4 layers worn away as the deck advances */
-  const soleEl = document.getElementById('sole');
-  const SOLE = 'M8 17 C8 7 20 3 44 4 C120 6 180 9 260 8 C340 7 420 2 480 3 C506 4 514 10 514 17 C514 25 506 31 480 31 C420 32 340 27 260 26 C180 25 120 28 44 30 C20 31 8 27 8 17 Z';
-  soleEl.innerHTML = `<defs><clipPath id="sc"><path d="${SOLE}"/></clipPath></defs>
-    <g clip-path="url(#sc)">
-      <rect width="520" height="34" fill="#00FFFF"/>
-      <rect id="pl2" width="520" height="34" fill="#2B3B86"/>
-      <rect id="pl1" width="520" height="34" fill="#D9A13B"/>
-      <rect id="pl0" width="520" height="34" fill="#E8DFCB"/>
-    </g>
-    <path d="${SOLE}" fill="none" stroke="rgba(244,243,239,.35)" stroke-width="1"/>`;
-  const pl = [0,1,2].map(i => document.getElementById('pl'+i));
-  function wearBar(p){ // p 0..1 ; each layer peels from the left in sequence
-    pl.forEach((r,i) => { const local = Math.min(1, Math.max(0, p*3.2 - i*0.9)); r.setAttribute('x', (local*520).toFixed(1)); });
-    document.getElementById('spct').textContent = Math.round(p*100) + '%';
-  }
-  soleEl.addEventListener('click', e => { const b = soleEl.getBoundingClientRect(); go(Math.round(((e.clientX-b.left)/b.width)*(N-1))); });
+  /* chapter progress */
+  const CH = [['The problem',5],['The idea',4],['How',2],['Product',2],['Community',4],['Stage',2],['The win',4]];
+  const prog = document.getElementById('prog'); let acc = 0;
+  prog.innerHTML = CH.map(([nm,n]) => { const st = acc; acc += n; return `<div class="ch" style="--n:${n}" data-s="${st}" data-n="${n}"><div class="bar"><i></i></div><span class="nm">${nm}</span></div>`; }).join('');
+  prog.querySelectorAll('.ch').forEach(c => c.addEventListener('click', e => { e.stopPropagation(); go(+c.dataset.s); }));
+  function wearBar(i){ prog.querySelectorAll('.ch').forEach(c => { const st = +c.dataset.s, n = +c.dataset.n; const p = i < st ? 0 : i >= st + n ? 1 : (i - st + 1)/n;
+      c.querySelector('i').style.setProperty('--p', p); c.classList.toggle('on', i >= st && i < st + n); c.classList.toggle('done', i >= st + n); }); }
 
   function setChrome(i){
     const s = slides[i];
@@ -1090,12 +1094,12 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
     document.getElementById('sidx').textContent = String(i+1).padStart(2,'0');
     document.getElementById('stot').textContent = String(N).padStart(2,'0');
     document.getElementById('hint').style.opacity = i === 0 ? 1 : 0;
-    const min = s.dataset.chrome === 'min' || s.dataset.chrome === 'none'; ['sole','sole-label'].forEach(id => document.getElementById(id).style.opacity = min ? 0 : 1);
-    const none = s.dataset.chrome === 'none'; document.getElementById('chrome').classList.toggle('light', s.dataset.chrome === 'light'); if (s.dataset.chrome === 'light') ['sole','sole-label'].forEach(id => document.getElementById(id).style.opacity = 0); ['brand','meta'].forEach(id => document.getElementById(id).style.opacity = none ? 0 : 1);
+    const min = s.dataset.chrome === 'min' || s.dataset.chrome === 'none'; document.getElementById('prog').style.opacity = min ? 0 : 1;
+    const none = s.dataset.chrome === 'none'; document.getElementById('chrome').classList.toggle('light', s.dataset.chrome === 'light'); if (s.dataset.chrome === 'light') document.getElementById('prog').style.opacity = 0; ['brand','meta'].forEach(id => document.getElementById(id).style.opacity = none ? 0 : 1);
     const n = s.querySelector('aside.notes'); const np = document.getElementById('notesp');
     np.innerHTML = n ? '<span class="mono"><b>Speaker notes</b> · N to hide</span>' + n.innerHTML : '<span class="mono"><b>Speaker notes</b></span>No notes on this slide.';
     document.getElementById('hint').style.cssText = i === 0 ? 'opacity:1' : 'opacity:0';
-    wearBar(i/(N-1));
+    wearBar(i);
   }
 
   const film = document.getElementById('film'), fv = document.getElementById('filmv');
@@ -1166,53 +1170,13 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
 
   const qUS = [['one8 shoes',100,'shoe'],['virat kohli one8',31,'vk'],['virat kohli',31,'vk'],['one8 india',25,'other'],['puma one8',21,'other'],['one8 commune',20,'other'],['one8 cricket shoes',17,'shoe'],['virat kohli shoes',17,'vk']];
   document.getElementById('queriesUS').innerHTML = qUS.map(([q,v,c],i) => `<div class="qrow c-${c}" style="--d:${i}"><span class="q">${q}</span><span class="bar"><i style="width:${v}%"></i></span><span class="v">${v}</span></div>`).join('');
-  /* ---------- Momentum sole ---------- */
-  const ms = document.getElementById('msole');
-  const OUT = 'M70 225 C55 140 110 80 210 78 C330 76 400 104 520 98 C650 92 720 40 850 46 C960 52 1010 130 1010 215 C1010 305 950 368 850 372 C720 378 650 330 520 326 C400 322 330 352 210 356 C110 358 82 300 70 225 Z';
-  const pivots = [[860,210,1],[960,205,.7],[180,230,.8],[560,215,.45]]; // forefoot pivot, toe drag, heel strike, midfoot
-  ms.innerHTML = `
-  <defs>
-    <clipPath id="oc"><path d="${OUT}"/></clipPath>
-    <pattern id="pHerr" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(90)"><path d="M0 14 L14 0 M14 28 L28 14 M0 0 L14 14 M14 14 L28 28" stroke="rgba(0,0,0,.16)" stroke-width="4" fill="none"/></pattern>
-    <pattern id="pHex" width="36" height="31.2" patternUnits="userSpaceOnUse"><path d="M9 0 L27 0 L36 15.6 L27 31.2 L9 31.2 L0 15.6 Z" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="3"/></pattern>
-    <pattern id="pChev" width="40" height="26" patternUnits="userSpaceOnUse"><path d="M0 20 L20 6 L40 20" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="4"/></pattern>
-    <pattern id="pDot" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="3" fill="#00FFFF"/></pattern>
-    <filter id="rough" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="8"/><feDisplacementMap in="SourceGraphic" scale="46"/></filter>
-    ${[0,1,2].map(l => `<mask id="m${l}" maskUnits="userSpaceOnUse" x="0" y="0" width="1060" height="440"><rect width="1060" height="440" fill="#fff"/><g filter="url(#rough)">${pivots.map((p,k)=>`<ellipse id="w${l}_${k}" cx="${p[0]}" cy="${p[1]}" rx="0" ry="0" fill="#000"/>`).join('')}</g></mask>`).join('')}
-  </defs>
-  <g clip-path="url(#oc)">
-    <rect width="1060" height="440" fill="#061A1A"/><rect width="1060" height="440" fill="url(#pDot)"/>
-    <g mask="url(#m2)"><rect width="1060" height="440" fill="#2B3B86"/><rect width="1060" height="440" fill="url(#pChev)"/></g>
-    <g mask="url(#m1)"><rect width="1060" height="440" fill="#D9A13B"/><rect width="1060" height="440" fill="url(#pHex)"/></g>
-    <g mask="url(#m0)"><rect width="1060" height="440" fill="#E8DFCB"/><rect width="1060" height="440" fill="url(#pHerr)"/></g>
-  </g>
-  <path d="${OUT}" fill="none" stroke="rgba(244,243,239,.5)" stroke-width="2"/>
-  <g transform="translate(520 212)" opacity=".9"><path transform="scale(.55) translate(-50 -60)" d="${document.querySelector('#brand path')?.getAttribute('d') || ''}" fill="rgba(0,0,0,.28)"/></g>`;
-  const thr = [0, .15, .40, .80];   // hours/1000 at which each layer starts to break through
-  const wearIn = document.getElementById('wear'), hrs = document.getElementById('hrs');
-  const layerRows = [...document.querySelectorAll('.layer')];
-  function setWear(v){ // v 0..1000
-    const t = v/1000;
-    [0,1,2].forEach(l => {
-      const start = thr[l+1] - 0.12, span = 0.55;
-      const k = Math.max(0, Math.min(1, (t - start)/span));
-      pivots.forEach((p,j) => { const e = document.getElementById(`w${l}_${j}`); const r = k*p[2]*(l===0?330:l===1?260:200); e.setAttribute('rx', r.toFixed(1)); e.setAttribute('ry', (r*0.62).toFixed(1)); });
-    });
-    layerRows.forEach((row,i) => row.classList.toggle('off', t < thr[i] - 0.02 && i>0));
-    hrs.textContent = Math.round(v); wearIn.setAttribute('aria-valuetext', Math.round(v) + ' hours');
-  }
-  wearIn.addEventListener('input', () => setWear(+wearIn.value));
-  wearIn.addEventListener('keydown', e => e.stopPropagation());
   ['click','pointerdown'].forEach(ev => document.querySelectorAll('.interactive').forEach(el => el.addEventListener(ev, e => e.stopPropagation())));
 
   let anim;
   const onEnter = {
     'Search · India'(){ const tl = document.getElementById('tline'); tl.style.transition='none'; tl.style.strokeDashoffset = tl.dataset.len; requestAnimationFrame(()=>requestAnimationFrame(()=>{ tl.style.transition='stroke-dashoffset 2.4s cubic-bezier(.16,1,.3,1) .5s'; tl.style.strokeDashoffset = 0; })); },
-    'Pillar 01 · Momentum Series'(){ cancelAnimationFrame(anim); const t0 = performance.now()+700, D = 5200;
-      const step = now => { const k = Math.max(0, Math.min(1, (now-t0)/D)); const e = 1 - Math.pow(1-k, 3); wearIn.value = Math.round(e*880); setWear(+wearIn.value); if (k<1) anim = requestAnimationFrame(step); };
-      setWear(0); wearIn.value = 0; anim = requestAnimationFrame(step); },
+    'Pillar 01 · Momentum Series'(){ msSeq(); },
   };
-  wearIn.addEventListener('pointerdown', () => cancelAnimationFrame(anim));
 
 
   /* word reveal on headlines */
@@ -1223,6 +1187,12 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
         c.replaceWith(frag);
       } else if (c.nodeType === 1 && c.tagName !== 'BR' && c.tagName !== 'svg') walk(c); }); }; walk(el); }
   document.querySelectorAll('.slide .d1, .slide .d2, .slide .d3, .ty h1').forEach(h => { h.removeAttribute('data-in'); splitWords(h); });
+  /* colour every 'move' / 'moves' in the signal colour */
+  (function(){ const re = /\b(moves?)\b/gi; const skip = el => el.closest('svg, script, aside, .mono, .sig, #chrome, .notes');
+    const tw = document.createTreeWalker(document.getElementById('stage'), NodeFilter.SHOW_TEXT); const hits = [];
+    while (tw.nextNode()){ const n = tw.currentNode; if (re.test(n.textContent) && !skip(n.parentElement)) hits.push(n); re.lastIndex = 0; }
+    hits.forEach(n => { const f = document.createDocumentFragment(); let last = 0; n.textContent.replace(re, (m, g, off) => { f.appendChild(document.createTextNode(n.textContent.slice(last, off))); const sp = document.createElement('span'); sp.className = 'mv'; sp.textContent = m; f.appendChild(sp); last = off + m.length; });
+      f.appendChild(document.createTextNode(n.textContent.slice(last))); n.replaceWith(f); }); })();
   /* count-ups */
   function countUp(s){ s.querySelectorAll('[data-count]').forEach(el => { const t = +el.dataset.count, t0 = performance.now() + 600, D = 1500;
       el.textContent = '0'; const f = now => { const k = Math.max(0, Math.min(1, (now - t0)/D)); el.textContent = Math.round(t*(1 - Math.pow(1-k, 3))); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }); }
@@ -1230,7 +1200,12 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
   (function(){ const b = document.querySelector('.bento'); if (!b) return; const sl = b.closest('.slide'); const was = sl.style.visibility; sl.style.visibility = 'hidden'; sl.style.display = 'block';
     const cx = 1848/2, cy = 1008/2; b.querySelectorAll('.bt').forEach(t => { const x = t.offsetLeft + t.offsetWidth/2, y = t.offsetTop + t.offsetHeight/2; t.style.setProperty('--r', Math.round(Math.hypot(x-cx, (y-cy)*1.4) * 0.9)); }); sl.style.visibility = was; })();
 
-  setWear(0);
+  /* Momentum: focus each sole in turn */
+  const msph = document.querySelector('.msph'), mrows = [...document.querySelectorAll('.layers .layer')], mdims = [...document.querySelectorAll('.msph .dim')];
+  let msT = [];
+  function msFocus(k){ msph.classList.toggle('focus', k >= 0); mdims.forEach((d,j) => d.classList.toggle('on', j === k)); mrows.forEach((r,j) => r.classList.toggle('off', k >= 0 && j !== k)); }
+  function msSeq(){ msT.forEach(clearTimeout); msFocus(-1); [0,1,2,3].forEach(k => msT.push(setTimeout(() => msFocus(k), 1400 + k*1500))); msT.push(setTimeout(() => msFocus(-1), 1400 + 4*1500 + 400)); }
+  mrows.forEach((r,j) => r.addEventListener('click', e => { e.stopPropagation(); msT.forEach(clearTimeout); msFocus(msph.classList.contains('focus') && mdims[j].classList.contains('on') ? -1 : j); }));
   const start = parseInt(location.hash.slice(1)) - 1;
   go(isNaN(start) ? 0 : start);
   addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1)) - 1; if (!isNaN(n)) go(n); });
