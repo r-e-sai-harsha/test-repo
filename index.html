@@ -582,6 +582,13 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
 #net .h8{opacity:0}.slide.on #net .h8{animation:h8 2.4s ease-out 4s infinite}
 @keyframes h8{0%{r:76;opacity:.8}100%{r:150;opacity:0}}
 #net .fr{opacity:0;transition:opacity .6s}.slide.on #net .fr{opacity:1;transition-delay:3.9s}
+.wcloud{position:absolute;left:128px;top:330px;width:1664px;height:520px}
+.wd{position:absolute;white-space:nowrap;font-weight:700;letter-spacing:-.025em;line-height:1.05;opacity:0;transform:scale(.6);filter:blur(10px);transition:opacity .8s var(--ease),transform 1s var(--ease),filter .8s var(--ease);transition-delay:calc(var(--i)*90ms + 350ms)}
+.slide.on .wd{opacity:1;transform:none;filter:none;animation:wfl 6s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-0.7s)}
+@keyframes wfl{from{translate:0 -4px}to{translate:0 5px}}
+.wd.n{color:#FF5A4E}.wd.p{color:var(--signal)}.wd.u{color:#8E8D88}
+.wleg{position:absolute;left:128px;right:128px;bottom:130px;display:flex;align-items:center;gap:34px;border-top:1px solid var(--line);padding-top:20px;font-size:18px;color:#CFCEC9}
+.wleg span{display:flex;align-items:center;gap:10px}.wleg i{width:12px;height:12px;border-radius:50%;display:block}
 /* click zones */
 #zones{position:absolute;inset:0;z-index:30;display:grid;grid-template-columns:1fr 2fr}
 #zones div{cursor:w-resize}
@@ -645,41 +652,22 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
 </section>
 
 <section class="slide" data-name="Social Listening">
-  <div class="pad">
+  <div class="pad" style="bottom:auto">
     <h2 class="d2" data-in style="max-width:24ch;font-size:96px">The founder brings them in. The product has to <span class="hl">keep them.</span></h2>
-    <div class="themes" style="position:absolute;left:0;right:0;top:300px">
-      <div class="th" data-in style="--d:2">
-        <div class="th-top"><i style="background:var(--bone)"></i><span class="mono"><b>Celebrity</b></span></div>
-        <h3>“It’s Virat’s brand.”</h3>
-        <blockquote>Virat Kohli is <span class="hl">not a footwear designer.</span></blockquote>
-        <p class="src mono">LinkedIn post · Aug 2026 · 75 reactions</p>
-        <div class="sub"><p>“Would the product survive if the celebrity’s name was removed?”</p><span class="mono">Comment, same thread</span></div>
-      </div>
-      <div class="th" data-in style="--d:3">
-        <div class="th-top"><i style="background:var(--gold)"></i><span class="mono"><b>Price</b></span></div>
-        <h3>“Is it worth it?”</h3>
-        <blockquote>Are these prices <span class="hl">really justified?</span></blockquote>
-        <p class="src mono">r/IndiaCricketGossips · 2026</p>
-        <div class="sub"><p>“Rage baiting all of us.”</p><span class="mono">Free Press Journal on the ₹9,230 shoe · May 2026</span></div>
-      </div>
-      <div class="th" data-in style="--d:4">
-        <div class="th-top"><i style="background:var(--navy)"></i><span class="mono"><b>Product proof</b></span></div>
-        <h3>“Show me the shoe.”</h3>
-        <blockquote>Everything is good <span class="hl">but the shoe.</span></blockquote>
-        <p class="src mono">Comment quoted by Indiatimes · Jun 2026</p>
-        <div class="sub"><p>“Celebrity branding can acquire a customer once.”</p><span class="mono">Mission91 teardown · Oct 2026</span></div>
-      </div>
-    </div>
-    <div class="bright" data-in style="--d:5"><span class="mono" style="color:var(--signal)"><b style="color:var(--signal)">The bright spot</b></span><p>A post showing Kohli shaping the design himself drew <b>499 reactions</b>. Involvement is believable. Endorsement isn’t.</p></div>
   </div>
+  <div class="wcloud"><span class="wd n" style="left:561px;top:206px;font-size:88px;--i:0">Virat’s brand</span><span class="wd n" style="left:638px;top:298px;font-size:73px;--i:1">Is it worth it?</span><span class="wd n" style="left:402px;top:131px;font-size:70px;--i:2">Show me the shoe</span><span class="wd p" style="left:454px;top:61px;font-size:66px;--i:3">Kohli shaped the design</span><span class="wd n" style="left:1014px;top:132px;font-size:63px;--i:4">price</span><span class="wd u" style="left:142px;top:229px;font-size:58px;--i:5">celebrity name</span><span class="wd n" style="left:712px;top:377px;font-size:55px;--i:6">not a footwear designer</span><span class="wd p" style="left:1124px;top:201px;font-size:55px;--i:7">involvement</span><span class="wd n" style="left:439px;top:311px;font-size:54px;--i:8">₹9,230</span><span class="wd n" style="left:1096px;top:299px;font-size:51px;--i:9">everything but the shoe</span><span class="wd p" style="left:1188px;top:142px;font-size:51px;--i:10">499 reactions</span><span class="wd n" style="left:486px;top:398px;font-size:48px;--i:11">rage bait</span><span class="wd u" style="left:117px;top:302px;font-size:48px;--i:12">endorsement</span><span class="wd p" style="left:119px;top:174px;font-size:47px;--i:13">believable</span><span class="wd n" style="left:77px;top:125px;font-size:44px;--i:14">one-time buyers</span><span class="wd u" style="left:1195px;top:87px;font-size:43px;--i:15">premium</span><span class="wd p" style="left:576px;top:14px;font-size:43px;--i:16">everything is good</span><span class="wd u" style="left:243px;top:376px;font-size:42px;--i:17">one8 shoes</span></div>
+  <div class="wleg" data-in style="--d:6">
+    <span><i style="background:#FF5A4E"></i>Negative</span><span><i style="background:var(--signal)"></i>Positive</span><span><i style="background:#8E8D88"></i>Neutral</span>
+    <span class="mono" style="margin-left:auto">LinkedIn · Reddit · press comments, 2026 · bigger = came up more strongly</span>
+  </div>
+  <aside class="notes">What people say about one8 online. Most of the noise is negative: it is Virat’s brand, is it worth the price, show me the shoe. The bright spot is design involvement: a post of Kohli shaping the design himself drew 499 reactions. Involvement is believable; endorsement isn’t.</aside>
 </section>
 
 <section class="slide" data-name="The Question">
   <div class="pad" style="display:flex;flex-direction:column;justify-content:center">
-    <p class="lead" data-in style="max-width:none">The brief asks for more than awareness. Our question:</p>
-    <h2 class="d1" data-in style="--d:1;margin-top:36px;max-width:12ch">What is one8 <span class="hl">beyond Virat?</span></h2>
-    <p class="lead" data-in style="--d:3;margin-top:60px;max-width:34ch">Our answer: a brand for <span style="color:var(--ink)">everybody who moves</span>, proven on one court first.</p>
+    <h2 class="d1" data-in style="font-size:180px;max-width:12ch">What is one8 <span class="hl">beyond Virat?</span></h2>
   </div>
+  <aside class="notes">That leaves one question: what is one8 beyond Virat?</aside>
 </section>
 
 <section class="slide" data-name="The Film" data-chrome="none">
