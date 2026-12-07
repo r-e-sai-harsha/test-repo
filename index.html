@@ -761,22 +761,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
   <div class="pillars">
     <div class="pl" data-in style="--d:2">
       <span class="num">PILLAR 01</span>
-      <svg class="pico" viewBox="0 0 400 170" aria-hidden="true">
-        <defs><linearGradient id="teeg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8DFCB"/><stop offset=".5" stop-color="#D9A13B"/><stop offset="1" stop-color="#2B3B86"/></linearGradient></defs>
-        <g class="shoew"><g transform="translate(0 -14) scale(.42)" stroke="#0A0A0A" stroke-width="13" stroke-linejoin="round" stroke-linecap="round">
-  <path d="M44 236 Q30 196 58 154 L148 80 Q172 62 192 88 Q204 142 252 186 L300 160 Q332 156 352 188 L424 296 Q470 314 478 330 L252 302 Z" fill="#00C8D7"/>
-  <path d="M44 236 Q30 196 58 154 L100 118 Q124 196 112 268 Z" fill="#2B3B86"/>
-  <path d="M148 80 Q172 62 192 88 Q166 112 168 150 L122 106 Z" fill="#E8DFCB"/>
-  <path d="M300 160 Q324 128 350 154 L366 190 Z" fill="#E8DFCB"/>
-  <path d="M376 282 Q424 290 478 330 Q490 348 474 362 L324 344 Q336 300 376 282 Z" fill="#D9A13B"/>
-  <path d="M196 150 Q214 236 236 300" fill="none"/>
-  <path d="M44 236 L252 302 L478 330 Q500 350 486 382 Q468 402 428 396 L232 372 Q118 352 60 302 Q32 276 44 236 Z" fill="#E8DFCB"/>
-  <path d="M74 300 Q138 338 236 354 L456 380" fill="none" stroke="#D9A13B" stroke-width="9"/>
-  <path d="M296 196 L334 180 M310 216 L348 200 M324 236 L362 220 M338 256 L376 240" fill="none" stroke-width="10"/>
-</g></g>
-        <g transform="translate(62 22) scale(.8)"><g class="tee" stroke="#0A0A0A" stroke-width="5" stroke-linejoin="round"><path d="M286 46 L314 30 Q330 46 346 30 L374 46 L392 80 L368 90 L366 150 L294 150 L292 90 L268 80 Z" fill="url(#teeg)"/><path d="M314 30 Q330 52 346 30" fill="none" stroke-width="4"/></g></g>
-        <g class="spk"><path d="M256 40 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#D9A13B"/><path d="M20 30 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#00FFFF"/><circle cx="246" cy="98" r="5" fill="#F4F3EF"/><circle cx="250" cy="130" r="0" fill="none"/><path d="M190 22 h14 M197 15 v14" stroke="#00FFFF" stroke-width="5" stroke-linecap="round"/><circle cx="14" cy="96" r="4" fill="#D9A13B"/></g>
-      </svg>
+      <svg viewBox="0 0 400 150" aria-hidden="true"><g class="stk3"><rect x="10" y="6" width="380" height="26" rx="13" fill="#E8DFCB"/><rect x="40" y="42" width="320" height="26" rx="13" fill="#D9A13B"/><rect x="75" y="78" width="250" height="26" rx="13" fill="#2B3B86"/><rect x="120" y="114" width="160" height="26" rx="13" fill="#00FFFF"/></g></svg>
       <h3>Product</h3>
     </div>
     <div class="pl" data-in style="--d:3">
@@ -1082,6 +1067,8 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
     cur = i; slides[i].classList.add('on');
     slides[i].querySelectorAll('video.loopv').forEach(v => { v.currentTime = 0; v.play().catch(()=>{}); });
     if (i !== FILM){ film.classList.remove('playing'); fv.pause(); }
+    else { film.classList.add('playing'); try { fv.currentTime = 0; } catch(e){}
+      fv.muted = false; const p = fv.play(); if (p && p.catch) p.catch(() => { fv.muted = true; fv.play().catch(() => {}); }); }
     countUp(slides[i]);
     setChrome(i);
     history.replaceState(null, '', '#' + (i+1));
