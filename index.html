@@ -589,6 +589,14 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
 .wd.n{color:#FF5A4E}.wd.p{color:var(--signal)}.wd.u{color:#8E8D88}
 .wleg{position:absolute;left:128px;right:128px;bottom:130px;display:flex;align-items:center;gap:34px;border-top:1px solid var(--line);padding-top:20px;font-size:18px;color:#CFCEC9}
 .wleg span{display:flex;align-items:center;gap:10px}.wleg i{width:12px;height:12px;border-radius:50%;display:block}
+.pico .dr{stroke-dasharray:700;stroke-dashoffset:700;transition:stroke-dashoffset 1.8s var(--ease) .5s}
+.pico .tee{fill-opacity:0;transition:stroke-dashoffset 1.8s var(--ease) .7s,fill-opacity 1s var(--ease) 1.6s}
+.slide.on .pico .dr{stroke-dashoffset:0}.slide.on .pico .tee{fill-opacity:1}
+.ideas.v2{grid-template-columns:1.45fr 1fr 1fr 1fr;grid-template-areas:"h b b w" "h s t o"}
+.ideas.v2 .idea h4{font-size:30px}.ideas.v2 .idea p{font-size:17px}
+.solebars rect{transform-box:fill-box;transform-origin:left;transform:scaleX(0);transition:transform .9s var(--ease)}
+.slide.on .solebars rect{transform:none}.slide.on .solebars rect:nth-child(2){transition-delay:.15s}.slide.on .solebars rect:nth-child(3){transition-delay:.3s}.slide.on .solebars rect:nth-child(4){transition-delay:.45s}
+.slide.on .rnet .rh{animation:rh 2.4s ease-out 1.5s infinite}@keyframes rh{0%{r:34;opacity:.8}100%{r:62;opacity:0}}
 /* click zones */
 #zones{position:absolute;inset:0;z-index:30;display:grid;grid-template-columns:1fr 2fr}
 #zones div{cursor:w-resize}
@@ -688,7 +696,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
 
 <section class="slide" data-name="Insight">
   <div class="pad">
-    <h1 class="d1" data-in style="max-width:19ch;font-size:132px">Every move you make shapes <span class="hl">who you become.</span></h1>
+    <h1 class="d1" data-in style="max-width:19ch;font-size:132px">Movement shapes <span class="hl">who you become.</span></h1>
   </div>
   <div class="strip">
     <div class="frame" data-in style="--d:2"><img src="img/kid.jpg" alt="Aarav at 12, watching a world final"><span class="age">12</span><span class="tag mono">The first look</span></div>
@@ -749,12 +757,18 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
   <div class="pillars">
     <div class="pl" data-in style="--d:2">
       <span class="num">PILLAR 01</span>
-      <svg viewBox="0 0 400 150" aria-hidden="true"><g class="stk3"><rect x="10" y="6" width="380" height="26" rx="13" fill="#E8DFCB"/><rect x="40" y="42" width="320" height="26" rx="13" fill="#D9A13B"/><rect x="75" y="78" width="250" height="26" rx="13" fill="#2B3B86"/><rect x="120" y="114" width="160" height="26" rx="13" fill="#00FFFF"/></g></svg>
+      <svg class="pico" viewBox="0 0 400 150" aria-hidden="true">
+        <defs><linearGradient id="teeg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8DFCB"/><stop offset=".45" stop-color="#D9A13B"/><stop offset="1" stop-color="#2B3B86"/></linearGradient></defs>
+        <path class="dr" d="M30 104 L30 80 Q32 64 50 60 L98 52 Q118 32 140 30 L160 32 Q166 56 190 70 L218 82 Q234 90 232 104 Z" fill="none" stroke="#F4F3EF" stroke-width="3" stroke-linejoin="round"/>
+        <path class="dr" d="M112 50 L124 62 M124 44 L136 56 M138 38 L148 50" stroke="#F4F3EF" stroke-width="2.5" stroke-linecap="round"/>
+        <g class="stk3"><rect x="30" y="107" width="202" height="7" rx="3.5" fill="#E8DFCB"/><rect x="34" y="116" width="190" height="7" rx="3.5" fill="#D9A13B"/><rect x="40" y="125" width="170" height="7" rx="3.5" fill="#2B3B86"/><rect x="50" y="134" width="130" height="7" rx="3.5" fill="#00FFFF"/></g>
+        <path class="dr tee" d="M282 40 L310 26 Q326 40 342 26 L370 40 L388 72 L364 82 L362 138 L290 138 L288 82 L264 72 Z" fill="url(#teeg)" stroke="#F4F3EF" stroke-width="3" stroke-linejoin="round"/>
+      </svg>
       <h3>Product</h3>
     </div>
     <div class="pl" data-in style="--d:3">
       <span class="num">PILLAR 02</span>
-      <svg viewBox="0 0 400 150" aria-hidden="true"><circle cx="200" cy="75" r="62" fill="none" stroke="rgba(244,243,239,.25)" stroke-width="2"/><g class="orbit"><circle cx="200" cy="13" r="9" fill="#00FFFF"/><circle cx="259" cy="56" r="7" fill="#F4F3EF"/><circle cx="236" cy="125" r="7" fill="#D9A13B"/><circle cx="164" cy="125" r="7" fill="#F4F3EF"/><circle cx="141" cy="56" r="7" fill="#2B3B86"/></g><text x="200" y="84" text-anchor="middle" fill="#F4F3EF" font-family="Outfit" font-weight="700" font-size="26">you</text></svg>
+      <svg viewBox="0 0 400 150" aria-hidden="true"><circle cx="200" cy="75" r="62" fill="none" stroke="rgba(244,243,239,.25)" stroke-width="2"/><g class="orbit"><circle cx="200" cy="13" r="9" fill="#00FFFF"/><circle cx="259" cy="56" r="7" fill="#F4F3EF"/><circle cx="236" cy="125" r="7" fill="#D9A13B"/><circle cx="164" cy="125" r="7" fill="#F4F3EF"/><circle cx="141" cy="56" r="7" fill="#2B3B86"/></g><text x="200" y="84" text-anchor="middle" fill="#00FFFF" font-family="Outfit" font-weight="700" font-size="26">move</text></svg>
       <h3>Content &amp; Community</h3>
     </div>
     <div class="pl" data-in style="--d:4">
@@ -797,82 +811,57 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
   <div data-in style="position:absolute;left:1502px;top:400px;width:290px;height:596px;overflow:hidden;--d:4"><img src="img/ms/pro.jpg" alt="Pro player in a navy-to-cyan tank on a glass court" style="width:100%;height:100%;object-fit:cover;object-position:50% 40%"></div>
 </section>
 
-<section class="slide" data-name="Pillar 02 · Five Ideas">
+<section class="slide" data-name="Pillar 02 · The Ideas">
   <div class="ptag"><i></i><span>Pillar 02 · Content &amp; Community</span></div>
   <div class="pad" style="bottom:auto">
-    <h2 class="d2" data-in style="font-size:88px">Five ideas. All about <span class="hl">the move.</span></h2>
+    <h2 class="d2" data-in style="font-size:88px">Every idea is about <span class="hl">the move.</span></h2>
   </div>
-  <div class="ideas">
-    <div class="idea hero" data-in style="--d:2">
-      <img src="img/walk32.jpg" alt="An athlete walking towards a lit court">
-      <div class="sh"></div>
+  <div class="ideas v2">
+    <div class="idea hero" data-in style="--d:2;grid-area:h">
+      <img src="img/ms/passport.jpg" alt="An open one8 World Passport with city stamps on a court, beside the painted 01 line" style="object-position:28% 30%">
+      <div class="sh" style="background:linear-gradient(180deg,rgba(5,5,5,0) 5%,rgba(5,5,5,.88) 36%,rgba(5,5,5,.97) 55%)"></div>
       <div class="tx">
-        <span class="k">01 · Hero idea · Content</span>
-        <h4>Become One</h4>
-        <p>A global conversation series about the moves that made them: athletes, coaches, ground crews and community builders.</p>
-        <div class="chips"><span>Season 1 · 6 episodes</span><span>YouTube + audio</span><span>Host travels the world</span><span>Viewers nominate guests</span></div>
+        <span class="k">01 · Hero idea · Community</span>
+        <h4 style="font-size:66px">The 01 Line +<br>World Passport</h4>
+        <p>Every first move starts at a painted line. 12 cities, a stamp for every finish.</p>
+        <div class="chips"><span>12 cities</span><span>Every finish, stamped</span><span>Day-1 Clubs</span></div>
       </div>
     </div>
-    <div class="idea" data-in style="--d:3">
-      <span class="k">02 · Community</span>
-      <h4>The 01 Line +<br>World Passport</h4>
-      <p>Every first move starts at a painted line. 12 cities, a stamp for every finish.</p>
-      <svg class="gfx cities" style="top:auto;bottom:22px" width="150" height="62" viewBox="0 0 150 62" aria-hidden="true">
-        <circle style="--i:0" cx="11" cy="14" r="9" fill="#5E5D59"/><circle style="--i:1" cx="36" cy="14" r="9" fill="#5E5D59"/><circle style="--i:2" cx="61" cy="14" r="9" fill="#5E5D59"/><circle style="--i:3" cx="86" cy="14" r="9" fill="#5E5D59"/><circle style="--i:4" cx="111" cy="14" r="9" fill="#5E5D59"/><circle style="--i:5" cx="136" cy="14" r="9" fill="#5E5D59"/>
-        <circle style="--i:6" cx="11" cy="46" r="9" fill="#5E5D59"/><circle style="--i:7" cx="36" cy="46" r="9" fill="#5E5D59"/><circle style="--i:8" cx="61" cy="46" r="9" fill="#5E5D59"/><circle style="--i:9" cx="86" cy="46" r="9" fill="#5E5D59"/><circle style="--i:10" cx="111" cy="46" r="9" fill="#5E5D59"/><circle style="--i:11" cx="136" cy="46" r="9" fill="#5E5D59"/>
-      </svg>
+    <div class="idea hero b" data-in style="--d:3;grid-area:b;border-color:var(--line)">
+      <img src="img/walk32.jpg" alt="An athlete walking towards a lit squash court" style="object-position:50% 45%">
+      <div class="sh" style="background:linear-gradient(90deg,rgba(5,5,5,.92) 30%,rgba(5,5,5,.2))"></div>
+      <div class="tx" style="right:auto;width:62%;bottom:28px">
+        <span class="k" style="color:var(--mute)">02 · Content</span>
+        <h4 style="font-size:56px;margin-top:10px">Become One</h4>
+        <p style="font-size:19px;margin-top:10px">A global conversation series about the moves that made them. 6 episodes, YouTube and audio; viewers nominate guests.</p>
+      </div>
     </div>
-    <div class="idea img" data-in style="--d:4">
+    <div class="idea img" data-in style="--d:4;grid-area:w">
       <img class="bgimg" src="img/ms/worn_floor.jpg" alt="">
       <span class="k" style="position:relative">03 · Retail</span>
       <h4>Worn Into<br>the Story</h4>
-      <p>Athlete-worn pairs on show in our stores. Every scuff is a move that mattered.</p>
+      <p>Athlete-worn pairs in our stores. Every scuff is a move.</p>
     </div>
-    <div class="idea" data-in style="--d:5">
-      <span class="k">04 · Culture</span>
+    <div class="idea" data-in style="--d:5;grid-area:s;border-color:rgba(0,255,255,.45)">
+      <span class="k" style="color:var(--signal)">04 · The engine · #SoleScan</span>
+      <h4>Your sole is<br>your stat</h4>
+      <p>Play, reveal a layer, scan it, post it. Every layer unlocks a reward.</p>
+      <svg class="gfx solebars" style="top:auto;bottom:24px" width="120" height="56" viewBox="0 0 120 56" aria-hidden="true"><rect x="0" y="0" width="120" height="11" rx="5.5" fill="#E8DFCB"/><rect x="0" y="15" width="96" height="11" rx="5.5" fill="#D9A13B"/><rect x="0" y="30" width="70" height="11" rx="5.5" fill="#2B3B86"/><rect x="0" y="45" width="40" height="11" rx="5.5" fill="#00FFFF"/></svg>
+    </div>
+    <div class="idea" data-in style="--d:6;grid-area:t">
+      <span class="k">05 · Culture</span>
       <h4>One8 On Tour</h4>
-      <p>Move to the music. A tour jersey, a stage moment and a city edition at every stop.</p>
+      <p>Move to the music. A tour jersey and a stage moment, city by city.</p>
       <div class="gfx eqz" style="top:auto;bottom:24px"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i></div>
     </div>
-    <div class="idea" data-in style="--d:6">
-      <span class="k">05 · Belonging</span>
+    <div class="idea" data-in style="--d:7;grid-area:o">
+      <span class="k">06 · Belonging</span>
       <h4>One Table</h4>
       <p>A dinner for people moving things forward. 18 seats, every quarter.</p>
       <svg class="gfx table18" style="top:auto;bottom:16px" width="116" height="116" viewBox="0 0 116 116" aria-hidden="true"><circle cx="58" cy="58" r="30" fill="#1E1E1D" stroke="rgba(244,243,239,.3)"/><circle class="s" style="--i:0" cx="58.0" cy="12.0" r="6" fill="#00FFFF"/><circle class="s" style="--i:1" cx="73.7" cy="14.8" r="6" fill="#F4F3EF"/><circle class="s" style="--i:2" cx="87.6" cy="22.8" r="6" fill="#F4F3EF"/><circle class="s" style="--i:3" cx="97.8" cy="35.0" r="6" fill="#F4F3EF"/><circle class="s" style="--i:4" cx="103.3" cy="50.0" r="6" fill="#F4F3EF"/><circle class="s" style="--i:5" cx="103.3" cy="66.0" r="6" fill="#F4F3EF"/><circle class="s" style="--i:6" cx="97.8" cy="81.0" r="6" fill="#F4F3EF"/><circle class="s" style="--i:7" cx="87.6" cy="93.2" r="6" fill="#F4F3EF"/><circle class="s" style="--i:8" cx="73.7" cy="101.2" r="6" fill="#F4F3EF"/><circle class="s" style="--i:9" cx="58.0" cy="104.0" r="6" fill="#F4F3EF"/><circle class="s" style="--i:10" cx="42.3" cy="101.2" r="6" fill="#F4F3EF"/><circle class="s" style="--i:11" cx="28.4" cy="93.2" r="6" fill="#F4F3EF"/><circle class="s" style="--i:12" cx="18.2" cy="81.0" r="6" fill="#F4F3EF"/><circle class="s" style="--i:13" cx="12.7" cy="66.0" r="6" fill="#F4F3EF"/><circle class="s" style="--i:14" cx="12.7" cy="50.0" r="6" fill="#F4F3EF"/><circle class="s" style="--i:15" cx="18.2" cy="35.0" r="6" fill="#F4F3EF"/><circle class="s" style="--i:16" cx="28.4" cy="22.8" r="6" fill="#F4F3EF"/><circle class="s" style="--i:17" cx="42.3" cy="14.8" r="6" fill="#F4F3EF"/></svg>
     </div>
   </div>
-  <aside class="notes">Five content and community ideas, each built around the move. The hero is Become One: a global conversation series, hosted across countries, about the effort and people behind meaningful moves in sport. Six episodes on YouTube and audio to start, and viewers nominate future guests. Then: the 01 Line, a painted starting line and World Passport across 12 cities; Worn Into the Story, athlete-worn one8 pairs on display in stores; One8 On Tour, a music partnership where movement meets the stage; and One Table, an 18-seat dinner for people moving things forward.</aside>
-</section>
-
-<section class="slide" data-name="Pillar 02 · Your Sole Is Your Stat">
-  <div class="ptag"><i></i><span>Pillar 02 · Content &amp; Community</span></div>
-  <div class="pad" style="right:auto;width:700px;bottom:auto">
-    <h2 class="d2" data-in>Your sole is your <span class="hl">stat.</span></h2>
-    <p class="lead" data-in style="--d:1;margin-top:24px;max-width:28ch;font-size:27px">Keep moving to unlock a gradient that’s yours alone. Scan it, post it, earn the next tier.</p>
-  </div>
-  <div class="vsteps" data-in style="--d:2">
-    <div class="vl"><i></i></div>
-    <div class="vs"><b></b><h5>Play</h5><p>Day-1 Club sessions</p></div>
-    <div class="vs"><b></b><h5>Reveal</h5><p>A new layer shows through</p></div>
-    <div class="vs"><b class="c"></b><h5 class="sig">#SoleScan</h5><p>The app reads your layer</p></div>
-    <div class="vs"><b></b><h5>Post</h5><p>Sole shot, #MoveWithOne8</p></div>
-    <div class="vs"><b></b><h5>Recruit</h5><p>Friends join. The core earns the next pair.</p></div>
-  </div>
-  <div class="scanphone" data-in="scale" style="--d:3;left:860px;top:150px">
-    <div class="scr">
-      <div class="toast"><i>✓</i><span><b>Layer 02</b> unlocked · post it?</span></div>
-      <span class="mono tiny" style="position:absolute;left:22px;top:20px">one8 · Sole Scan</span>
-      <div class="vf"><img class="scanimg" src="img/ms/scan_sole.jpg" alt="A worn one8 Momentum sole showing gold under bone"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><div class="beam"></div></div>
-      <div class="res"><span class="mono tiny">Layer detected</span><b>02 · Everyday</b><span class="mono tiny">188 h on court · 212 h to Training</span></div>
-    </div>
-  </div>
-  <div class="tiers" data-in style="--d:4;left:1330px;top:330px">
-    <p class="mono" style="margin-bottom:18px"><b>Rewards by layer</b> · examples</p>
-    <div class="tier"><i style="background:var(--gold)"></i><div><span class="mono">Everyday</span><h5>Early access to the next colourway</h5></div></div>
-    <div class="tier"><i style="background:var(--navy)"></i><div><span class="mono">Training</span><h5>Invites to exclusive club sessions</h5></div></div>
-    <div class="tier"><i style="background:var(--core)"></i><div><span class="mono" style="color:var(--signal)">Core · Pro</span><h5>Meet and play with pro athletes</h5></div></div>
-  </div>
-  <aside class="notes">Your sole is your stat. People keep moving to unlock a gradient unique to them. Sole Scan reads the layer they’ve reached and unlocks the next tier of rewards, and every layer is a reason to post. That is the seed for user-generated content: play, reveal, scan, post, recruit.</aside>
+  <aside class="notes">Every content and community idea is built around the move. The hero is the 01 Line and World Passport: a painted starting line in 12 cities, and a passport stamped at every finish. Then Become One, a global conversation series about the moves that made people. Worn Into the Story puts athlete-worn pairs in our stores. The engine is Sole Scan: your sole is your stat, every layer you reveal unlocks a reward and a reason to post. One8 On Tour brings movement to music, and One Table seats 18 people moving things forward.</aside>
 </section>
 
 <section class="slide" data-name="Pillar 02 · #MoveWithOne8 Series">
@@ -887,29 +876,6 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
     <div class="ep" data-in style="--d:4"><div class="eth"><img src="img/elite.jpg" alt="" style="object-position:55% 50%"><span class="dur mono">Ep 3</span><span class="pl"></span></div><span class="mono">Episode 3 · Elite</span><h4>The Pro</h4><p>The road to the debut, one match at a time.</p></div>
   </div>
   <aside class="notes">A handpicked cohort of our ICPs, filmed through their #MoveWithOne8 journey. Inspired by Apple’s “The Underdogs” and Ather’s early-adopter series.</aside>
-</section>
-
-<section class="slide" data-name="Pillar 02 · One Loop">
-  <div class="ptag"><i></i><span>Pillar 02 · Content &amp; Community</span></div>
-  <div class="pad" style="bottom:auto;right:auto;width:860px">
-    <h2 class="d2" data-in style="font-size:88px">One loop. Every touchpoint <span class="hl">moves</span> you.</h2>
-  </div>
-  <p class="lead" data-in style="--d:2;position:absolute;left:128px;top:470px;width:500px;font-size:26px">The Momentum sole is the proof. The ideas give people a reason to <span style="color:var(--ink)">see it, join in, wear it in and belong</span>, and every story feeds the next person in.</p>
-  <svg id="sys" viewBox="0 0 560 560" style="left:970px;top:320px;width:560px;height:560px" aria-hidden="true">
-    <circle cx="280" cy="280" r="250" fill="none" stroke="rgba(244,243,239,.12)" stroke-width="2"/>
-    <circle class="ring" cx="280" cy="280" r="250" fill="none" stroke="#F4F3EF" stroke-width="2" transform="rotate(-90 280 280)"/>
-    <g class="rot2" style="transform-origin:280px 280px"><circle cx="280" cy="280" r="196" fill="none" stroke="rgba(0,255,255,.25)" stroke-width="1.5" stroke-dasharray="3 9"/></g>
-    <g class="rot" style="transform-origin:280px 280px"><circle cx="280" cy="30" r="8" fill="#00FFFF"/></g>
-    <g fill="#050505" stroke="#F4F3EF" stroke-width="2"><circle cx="280" cy="30" r="13"/><circle cx="530" cy="280" r="13"/><circle cx="280" cy="530" r="13"/><circle cx="30" cy="280" r="13"/></g>
-    <text x="280" y="270" text-anchor="middle" fill="#F4F3EF" font-family="Outfit" font-weight="700" font-size="46" letter-spacing="-1">#MoveWith</text>
-    <text x="280" y="318" text-anchor="middle" fill="#00FFFF" font-family="Outfit" font-weight="700" font-size="46" letter-spacing="-1">One8</text>
-    <text x="280" y="356" text-anchor="middle" fill="#9B9A95" font-family="Reddit Mono" font-size="13" letter-spacing="2">MOMENTUM AT THE CORE</text>
-  </svg>
-  <div class="snode" data-in style="--d:3;left:990px;top:200px;width:520px;text-align:center"><h5 style="justify-content:center"><em>01</em>See</h5><ul style="display:flex;justify-content:center;gap:18px"><li>The film</li><li>Become One</li><li>One8 On Tour</li></ul></div>
-  <div class="snode" data-in style="--d:4;left:1560px;top:520px;width:240px"><h5><em>02</em>Join</h5><ul><li>The 01 Line</li><li>Day-1 Clubs</li><li>World Passport</li></ul></div>
-  <div class="snode" data-in style="--d:5;left:990px;top:900px;width:520px;text-align:center"><h5 style="justify-content:center"><em>03</em>Wear it in</h5><ul style="display:flex;justify-content:center;gap:18px"><li>Momentum Series</li><li>#SoleScan</li><li>#MoveWithOne8 series</li></ul></div>
-  <div class="snode" data-in style="--d:6;left:690px;top:520px;width:250px;text-align:right"><h5 style="justify-content:flex-end"><em>04</em>Belong</h5><ul><li>Worn Into the Story</li><li>One Table</li><li>City leaderboards</li></ul></div>
-  <aside class="notes">This is how it all fits together. People see one8 through the film, Become One and the music tour. They join at the 01 Line and Day-1 Clubs. They wear it in with the Momentum Series, Sole Scan and the #MoveWithOne8 series. And they belong through Worn Into the Story, One Table and the city boards. Every story they post brings the next person in.</aside>
 </section>
 
 <section class="slide" data-name="Pillar 03 · The Stage">
@@ -989,7 +955,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
   <div class="bento">
     <div class="bt" style="grid-area:a"><div class="cen"><div class="big" style="font-size:66px;white-space:nowrap">one8 <span class="sig">=</span> <span style="color:var(--gold)">Virat.</span></div></div><span class="lb">The elephant in the room</span></div>
     <div class="bt" style="grid-area:b"><div class="cen"><div class="big" style="font-size:120px"><span data-count="0">0</span><span style="font-size:44px;color:var(--mute)">/25</span></div></div><span class="lb">Top searches about sport</span></div>
-    <div class="bt" style="grid-area:c"><img src="img/girl.jpg" alt="" style="object-position:50% 40%"><div class="shd"></div><span class="lb">The film · Every move shapes who you become</span></div>
+    <div class="bt" style="grid-area:c"><img src="img/girl.jpg" alt="" style="object-position:50% 40%"><div class="shd"></div><span class="lb">The film · Movement shapes who you become</span></div>
     <div class="bt" style="grid-area:d"><div class="cen"><div class="big" style="font-size:42px;line-height:1.02">You move.<br><span class="sig">We move.</span></div></div><span class="lb">The idea</span></div>
     <div class="bt" style="grid-area:e"><div class="cen" style="flex-direction:row;gap:12px;padding:0 26px 30px">
       <div style="flex:1;text-align:left"><i style="display:block;height:10px;background:var(--bone);margin-bottom:10px"></i><b style="font-size:24px">Active</b></div>
@@ -998,9 +964,16 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
     <div class="bt" style="grid-area:s"><div class="cen"><div class="big" style="font-size:84px">How?</div><div style="margin-top:26px;text-align:left;display:grid;gap:10px"><span class="mono"><b class="sig">01</b> Product</span><span class="mono"><b class="sig">02</b> Community</span><span class="mono"><b class="sig">03</b> Stage</span></div></div><span class="lb">Three pillars</span></div>
     <div class="bt" style="grid-area:g"><img src="img/ms/soles4.jpg" alt=""><div class="shd"></div><span class="lb">Momentum Series · one shoe, four soles</span></div>
     <div class="bt" style="grid-area:f"><img src="img/walk32.jpg" alt=""><div class="shd"></div><div class="cen"><div class="big" style="font-size:72px">Become One</div></div><span class="lb">Hero content series</span></div>
-    <div class="bt" style="grid-area:h"><img src="img/ms/scan_sole.jpg" alt=""><div class="beam"></div><div class="shd"></div><span class="lb">#SoleScan</span></div>
-    <div class="bt" style="grid-area:i;background:#1B1A17"><div class="cen"><div class="big" style="font-size:120px;color:var(--gold)">01</div><i style="display:block;width:120px;height:8px;background:var(--ink);margin:14px 0 24px;border-radius:4px"></i><span class="big" style="font-size:44px">12</span><span class="mono" style="font-size:12px;margin-top:6px">cities</span></div><span class="lb">The 01 Line · World Passport</span></div>
-    <div class="bt" style="grid-area:j"><img src="img/ms/worn_floor.jpg" alt=""><div class="shd"></div><span class="lb">Worn Into the Story</span></div>
+    <div class="bt" style="grid-area:h;background:#0B1414"><svg class="rnet" viewBox="0 0 200 330" style="position:absolute;left:0;top:0;width:100%;height:100%" aria-hidden="true">
+      <g stroke="rgba(244,243,239,.22)" stroke-width="1.2"><line x1="100" y1="200" x2="34" y2="150"/><line x1="100" y1="200" x2="40" y2="262"/><line x1="100" y1="200" x2="166" y2="250"/><line x1="100" y1="200" x2="70" y2="290"/><line x1="100" y1="200" x2="170" y2="170"/></g>
+      <g fill="#5E5D59"><circle cx="34" cy="150" r="5"/><circle cx="40" cy="262" r="5"/><circle cx="166" cy="250" r="5"/><circle cx="70" cy="290" r="5"/><circle cx="170" cy="170" r="5"/></g>
+      <line x1="100" y1="200" x2="132" y2="92" stroke="#00FFFF" stroke-width="3.5" stroke-linecap="round"/>
+      <circle class="rh" cx="132" cy="84" r="34" fill="none" stroke="#00FFFF" stroke-width="1.5"/>
+      <circle cx="132" cy="84" r="34" fill="#00FFFF"/><text x="132" y="92" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="21" fill="#050505">one8</text>
+      <circle cx="100" cy="200" r="38" fill="#F4F3EF"/><text x="100" y="206" text-anchor="middle" font-family="Outfit" font-weight="700" font-size="15" fill="#050505">Movement</text>
+    </svg><span class="lb">Movement → one8, first</span></div>
+    <div class="bt" style="grid-area:i;background:#1B1A17"><div class="cen" style="padding:0 20px 40px"><div style="width:100%;display:grid;gap:9px"><i style="display:block;height:14px;border-radius:7px;background:var(--bone)"></i><i style="display:block;height:14px;border-radius:7px;width:80%;background:var(--gold)"></i><i style="display:block;height:14px;border-radius:7px;width:58%;background:var(--navy)"></i><i style="display:block;height:14px;border-radius:7px;width:34%;background:var(--signal)"></i></div><div class="big" style="font-size:34px;margin-top:30px;text-align:left;width:100%">Your sole is your stat.</div></div><span class="lb">#SoleScan</span></div>
+    <div class="bt" style="grid-area:j"><img src="img/ms/passport.jpg" alt="" style="object-position:30% 50%"><div class="shd"></div><span class="lb">The 01 Line · World Passport</span></div>
     <div class="bt" style="grid-area:m"><img src="img/dive.jpg" alt="" style="object-position:60% 50%"><div class="shd"></div><span class="lb">Squash · Olympic debut</span></div>
     <div class="bt" style="grid-area:n"><img src="img/ms/flatlay.jpg" alt=""><div class="shd"></div><span class="lb">Momentum kit</span></div>
     <div class="bt" style="grid-area:o"><div class="cen"><svg class="table18" width="96" height="96" viewBox="0 0 116 116" aria-hidden="true"><circle cx="58" cy="58" r="30" fill="#262625"/><circle class="s" style="--i:0" cx="58.0" cy="12.0" r="6" fill="#00FFFF"/><circle class="s" style="--i:1" cx="73.7" cy="14.8" r="6" fill="#F4F3EF"/><circle class="s" style="--i:2" cx="87.6" cy="22.8" r="6" fill="#F4F3EF"/><circle class="s" style="--i:3" cx="97.8" cy="35.0" r="6" fill="#F4F3EF"/><circle class="s" style="--i:4" cx="103.3" cy="50.0" r="6" fill="#F4F3EF"/><circle class="s" style="--i:5" cx="103.3" cy="66.0" r="6" fill="#F4F3EF"/><circle class="s" style="--i:6" cx="97.8" cy="81.0" r="6" fill="#F4F3EF"/><circle class="s" style="--i:7" cx="87.6" cy="93.2" r="6" fill="#F4F3EF"/><circle class="s" style="--i:8" cx="73.7" cy="101.2" r="6" fill="#F4F3EF"/><circle class="s" style="--i:9" cx="58.0" cy="104.0" r="6" fill="#F4F3EF"/><circle class="s" style="--i:10" cx="42.3" cy="101.2" r="6" fill="#F4F3EF"/><circle class="s" style="--i:11" cx="28.4" cy="93.2" r="6" fill="#F4F3EF"/><circle class="s" style="--i:12" cx="18.2" cy="81.0" r="6" fill="#F4F3EF"/><circle class="s" style="--i:13" cx="12.7" cy="66.0" r="6" fill="#F4F3EF"/><circle class="s" style="--i:14" cx="12.7" cy="50.0" r="6" fill="#F4F3EF"/><circle class="s" style="--i:15" cx="18.2" cy="35.0" r="6" fill="#F4F3EF"/><circle class="s" style="--i:16" cx="28.4" cy="22.8" r="6" fill="#F4F3EF"/><circle class="s" style="--i:17" cx="42.3" cy="14.8" r="6" fill="#F4F3EF"/></svg></div><span class="lb">One Table</span></div>
@@ -1069,7 +1042,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
   addEventListener('resize', fit); fit();
 
   /* chapter progress */
-  const CH = [['The problem',5],['The idea',4],['How',2],['Product',2],['Community',4],['Stage',2],['The win',4]];
+  const CH = [['The problem',5],['The idea',4],['How',2],['Product',2],['Community',2],['Stage',2],['The win',4]];
   const prog = document.getElementById('prog'); let acc = 0;
   prog.innerHTML = CH.map(([nm,n]) => { const st = acc; acc += n; return `<div class="ch" style="--n:${n}" data-s="${st}" data-n="${n}"><div class="bar"><i></i></div><span class="nm">${nm}</span></div>`; }).join('');
   prog.querySelectorAll('.ch').forEach(c => c.addEventListener('click', e => { e.stopPropagation(); go(+c.dataset.s); }));
