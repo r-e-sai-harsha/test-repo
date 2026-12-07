@@ -315,8 +315,8 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
 .ep .eth{position:relative;height:300px;overflow:hidden;background:#111}
 .ep .eth img{width:100%;height:100%;object-fit:cover}
 .ep .dur{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.8);color:var(--ink);padding:3px 8px;font-size:13px}
-.ep .pl{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;border:1.5px solid var(--ink);background:rgba(0,0,0,.35)}
-.ep .pl::after{content:"";position:absolute;left:30px;top:23px;border-left:22px solid var(--ink);border-top:15px solid transparent;border-bottom:15px solid transparent}
+.ep .eplay{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;border:1.5px solid var(--ink);background:rgba(0,0,0,.35)}
+.ep .eplay::after{content:"";position:absolute;left:30px;top:23px;border-left:22px solid var(--ink);border-top:15px solid transparent;border-bottom:15px solid transparent}
 .ep>.mono{display:block;margin-top:22px}
 .ep h4{font-size:36px;font-weight:700;letter-spacing:-.025em;margin-top:8px}
 .ep p{font-size:19px;color:#BDBCB7;margin-top:8px}
@@ -589,14 +589,18 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
 .wd.n{color:#FF5A4E}.wd.p{color:var(--signal)}.wd.u{color:#8E8D88}
 .wleg{position:absolute;left:128px;right:128px;bottom:130px;display:flex;align-items:center;gap:34px;border-top:1px solid var(--line);padding-top:20px;font-size:18px;color:#CFCEC9}
 .wleg span{display:flex;align-items:center;gap:10px}.wleg i{width:12px;height:12px;border-radius:50%;display:block}
-.pico .dr{stroke-dasharray:700;stroke-dashoffset:700;transition:stroke-dashoffset 1.8s var(--ease) .5s}
-.pico .tee{fill-opacity:0;transition:stroke-dashoffset 1.8s var(--ease) .7s,fill-opacity 1s var(--ease) 1.6s}
-.slide.on .pico .dr{stroke-dashoffset:0}.slide.on .pico .tee{fill-opacity:1}
-.ideas.v2{grid-template-columns:1.45fr 1fr 1fr 1fr;grid-template-areas:"h b b w" "h s t o"}
+.ideas.v2{grid-template-columns:1.45fr 1fr 1fr 1fr;grid-template-areas:"h b b w" "h t o w"}
 .ideas.v2 .idea h4{font-size:30px}.ideas.v2 .idea p{font-size:17px}
 .solebars rect{transform-box:fill-box;transform-origin:left;transform:scaleX(0);transition:transform .9s var(--ease)}
 .slide.on .solebars rect{transform:none}.slide.on .solebars rect:nth-child(2){transition-delay:.15s}.slide.on .solebars rect:nth-child(3){transition-delay:.3s}.slide.on .solebars rect:nth-child(4){transition-delay:.45s}
 .slide.on .rnet .rh{animation:rh 2.4s ease-out 1.5s infinite}@keyframes rh{0%{r:34;opacity:.8}100%{r:62;opacity:0}}
+.pico .shoew,.pico .tee{transform-box:fill-box;transform-origin:50% 100%;opacity:0;transform:translateY(24px) rotate(-6deg) scale(.9);transition:opacity .8s var(--ease),transform 1.1s cubic-bezier(.34,1.4,.64,1)}
+.pico .tee{transition-delay:.25s}
+.slide.on .pico .shoew{opacity:1;transform:none;transition-delay:.5s}.slide.on .pico .tee{opacity:1;transform:none;transition-delay:.75s}
+.pico .spk>*{opacity:0;transform-box:fill-box;transform-origin:center}
+.slide.on .pico .spk>*{animation:twk 2.2s ease-in-out infinite}
+.slide.on .pico .spk>*:nth-child(2){animation-delay:.5s}.slide.on .pico .spk>*:nth-child(3){animation-delay:1s}.slide.on .pico .spk>*:nth-child(5){animation-delay:1.4s}.slide.on .pico .spk>*:nth-child(6){animation-delay:.8s}
+@keyframes twk{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
 /* click zones */
 #zones{position:absolute;inset:0;z-index:30;display:grid;grid-template-columns:1fr 2fr}
 #zones div{cursor:w-resize}
@@ -757,12 +761,21 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
   <div class="pillars">
     <div class="pl" data-in style="--d:2">
       <span class="num">PILLAR 01</span>
-      <svg class="pico" viewBox="0 0 400 150" aria-hidden="true">
-        <defs><linearGradient id="teeg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8DFCB"/><stop offset=".45" stop-color="#D9A13B"/><stop offset="1" stop-color="#2B3B86"/></linearGradient></defs>
-        <path class="dr" d="M30 104 L30 80 Q32 64 50 60 L98 52 Q118 32 140 30 L160 32 Q166 56 190 70 L218 82 Q234 90 232 104 Z" fill="none" stroke="#F4F3EF" stroke-width="3" stroke-linejoin="round"/>
-        <path class="dr" d="M112 50 L124 62 M124 44 L136 56 M138 38 L148 50" stroke="#F4F3EF" stroke-width="2.5" stroke-linecap="round"/>
-        <g class="stk3"><rect x="30" y="107" width="202" height="7" rx="3.5" fill="#E8DFCB"/><rect x="34" y="116" width="190" height="7" rx="3.5" fill="#D9A13B"/><rect x="40" y="125" width="170" height="7" rx="3.5" fill="#2B3B86"/><rect x="50" y="134" width="130" height="7" rx="3.5" fill="#00FFFF"/></g>
-        <path class="dr tee" d="M282 40 L310 26 Q326 40 342 26 L370 40 L388 72 L364 82 L362 138 L290 138 L288 82 L264 72 Z" fill="url(#teeg)" stroke="#F4F3EF" stroke-width="3" stroke-linejoin="round"/>
+      <svg class="pico" viewBox="0 0 400 170" aria-hidden="true">
+        <defs><linearGradient id="teeg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8DFCB"/><stop offset=".5" stop-color="#D9A13B"/><stop offset="1" stop-color="#2B3B86"/></linearGradient></defs>
+        <g class="shoew"><g transform="translate(0 -14) scale(.42)" stroke="#0A0A0A" stroke-width="13" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M44 236 Q30 196 58 154 L148 80 Q172 62 192 88 Q204 142 252 186 L300 160 Q332 156 352 188 L424 296 Q470 314 478 330 L252 302 Z" fill="#00C8D7"/>
+  <path d="M44 236 Q30 196 58 154 L100 118 Q124 196 112 268 Z" fill="#2B3B86"/>
+  <path d="M148 80 Q172 62 192 88 Q166 112 168 150 L122 106 Z" fill="#E8DFCB"/>
+  <path d="M300 160 Q324 128 350 154 L366 190 Z" fill="#E8DFCB"/>
+  <path d="M376 282 Q424 290 478 330 Q490 348 474 362 L324 344 Q336 300 376 282 Z" fill="#D9A13B"/>
+  <path d="M196 150 Q214 236 236 300" fill="none"/>
+  <path d="M44 236 L252 302 L478 330 Q500 350 486 382 Q468 402 428 396 L232 372 Q118 352 60 302 Q32 276 44 236 Z" fill="#E8DFCB"/>
+  <path d="M74 300 Q138 338 236 354 L456 380" fill="none" stroke="#D9A13B" stroke-width="9"/>
+  <path d="M296 196 L334 180 M310 216 L348 200 M324 236 L362 220 M338 256 L376 240" fill="none" stroke-width="10"/>
+</g></g>
+        <g transform="translate(62 22) scale(.8)"><g class="tee" stroke="#0A0A0A" stroke-width="5" stroke-linejoin="round"><path d="M286 46 L314 30 Q330 46 346 30 L374 46 L392 80 L368 90 L366 150 L294 150 L292 90 L268 80 Z" fill="url(#teeg)"/><path d="M314 30 Q330 52 346 30" fill="none" stroke-width="4"/></g></g>
+        <g class="spk"><path d="M256 40 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#D9A13B"/><path d="M20 30 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#00FFFF"/><circle cx="246" cy="98" r="5" fill="#F4F3EF"/><circle cx="250" cy="130" r="0" fill="none"/><path d="M190 22 h14 M197 15 v14" stroke="#00FFFF" stroke-width="5" stroke-linecap="round"/><circle cx="14" cy="96" r="4" fill="#D9A13B"/></g>
       </svg>
       <h3>Product</h3>
     </div>
@@ -836,32 +849,29 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
         <p style="font-size:19px;margin-top:10px">A global conversation series about the moves that made them. 6 episodes, YouTube and audio; viewers nominate guests.</p>
       </div>
     </div>
-    <div class="idea img" data-in style="--d:4;grid-area:w">
-      <img class="bgimg" src="img/ms/worn_floor.jpg" alt="">
-      <span class="k" style="position:relative">03 · Retail</span>
-      <h4>Worn Into<br>the Story</h4>
-      <p>Athlete-worn pairs in our stores. Every scuff is a move.</p>
+    <div class="idea" data-in style="--d:4;grid-area:w;padding:0;border-color:rgba(0,255,255,.45)">
+      <img src="img/ms/worn_floor.jpg" alt="A worn one8 sole with gold showing through" style="position:absolute;left:0;right:0;bottom:0;width:100%;height:46%;object-fit:cover;opacity:.9">
+      <div style="position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(180deg,#0E0E0D,rgba(14,14,13,0) 45%)"></div>
+      <div style="position:relative;padding:26px 28px">
+        <span class="k" style="color:var(--signal)">03 · Retail + #SoleScan</span>
+        <h4>Worn Into the Story. Your sole is your stat.</h4>
+        <p>Athlete-worn pairs in our stores. Scan your own sole, reveal a layer, unlock a reward.</p>
+      </div>
     </div>
-    <div class="idea" data-in style="--d:5;grid-area:s;border-color:rgba(0,255,255,.45)">
-      <span class="k" style="color:var(--signal)">04 · The engine · #SoleScan</span>
-      <h4>Your sole is<br>your stat</h4>
-      <p>Play, reveal a layer, scan it, post it. Every layer unlocks a reward.</p>
-      <svg class="gfx solebars" style="top:auto;bottom:24px" width="120" height="56" viewBox="0 0 120 56" aria-hidden="true"><rect x="0" y="0" width="120" height="11" rx="5.5" fill="#E8DFCB"/><rect x="0" y="15" width="96" height="11" rx="5.5" fill="#D9A13B"/><rect x="0" y="30" width="70" height="11" rx="5.5" fill="#2B3B86"/><rect x="0" y="45" width="40" height="11" rx="5.5" fill="#00FFFF"/></svg>
-    </div>
-    <div class="idea" data-in style="--d:6;grid-area:t">
-      <span class="k">05 · Culture</span>
-      <h4>One8 On Tour</h4>
+    <div class="idea" data-in style="--d:5;grid-area:t">
+      <span class="k">04 · Culture</span>
+      <h4>Move with One8 Tour</h4>
       <p>Move to the music. A tour jersey and a stage moment, city by city.</p>
       <div class="gfx eqz" style="top:auto;bottom:24px"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i></div>
     </div>
-    <div class="idea" data-in style="--d:7;grid-area:o">
-      <span class="k">06 · Belonging</span>
+    <div class="idea" data-in style="--d:6;grid-area:o">
+      <span class="k">05 · Belonging</span>
       <h4>One Table</h4>
       <p>A dinner for people moving things forward. 18 seats, every quarter.</p>
       <svg class="gfx table18" style="top:auto;bottom:16px" width="116" height="116" viewBox="0 0 116 116" aria-hidden="true"><circle cx="58" cy="58" r="30" fill="#1E1E1D" stroke="rgba(244,243,239,.3)"/><circle class="s" style="--i:0" cx="58.0" cy="12.0" r="6" fill="#00FFFF"/><circle class="s" style="--i:1" cx="73.7" cy="14.8" r="6" fill="#F4F3EF"/><circle class="s" style="--i:2" cx="87.6" cy="22.8" r="6" fill="#F4F3EF"/><circle class="s" style="--i:3" cx="97.8" cy="35.0" r="6" fill="#F4F3EF"/><circle class="s" style="--i:4" cx="103.3" cy="50.0" r="6" fill="#F4F3EF"/><circle class="s" style="--i:5" cx="103.3" cy="66.0" r="6" fill="#F4F3EF"/><circle class="s" style="--i:6" cx="97.8" cy="81.0" r="6" fill="#F4F3EF"/><circle class="s" style="--i:7" cx="87.6" cy="93.2" r="6" fill="#F4F3EF"/><circle class="s" style="--i:8" cx="73.7" cy="101.2" r="6" fill="#F4F3EF"/><circle class="s" style="--i:9" cx="58.0" cy="104.0" r="6" fill="#F4F3EF"/><circle class="s" style="--i:10" cx="42.3" cy="101.2" r="6" fill="#F4F3EF"/><circle class="s" style="--i:11" cx="28.4" cy="93.2" r="6" fill="#F4F3EF"/><circle class="s" style="--i:12" cx="18.2" cy="81.0" r="6" fill="#F4F3EF"/><circle class="s" style="--i:13" cx="12.7" cy="66.0" r="6" fill="#F4F3EF"/><circle class="s" style="--i:14" cx="12.7" cy="50.0" r="6" fill="#F4F3EF"/><circle class="s" style="--i:15" cx="18.2" cy="35.0" r="6" fill="#F4F3EF"/><circle class="s" style="--i:16" cx="28.4" cy="22.8" r="6" fill="#F4F3EF"/><circle class="s" style="--i:17" cx="42.3" cy="14.8" r="6" fill="#F4F3EF"/></svg>
     </div>
   </div>
-  <aside class="notes">Every content and community idea is built around the move. The hero is the 01 Line and World Passport: a painted starting line in 12 cities, and a passport stamped at every finish. Then Become One, a global conversation series about the moves that made people. Worn Into the Story puts athlete-worn pairs in our stores. The engine is Sole Scan: your sole is your stat, every layer you reveal unlocks a reward and a reason to post. One8 On Tour brings movement to music, and One Table seats 18 people moving things forward.</aside>
+  <aside class="notes">Every content and community idea is built around the move. The hero is the 01 Line and World Passport: a painted starting line in 12 cities, and a passport stamped at every finish. Then Become One, a global conversation series about the moves that made people. Worn Into the Story puts athlete-worn pairs in our stores, and Sole Scan turns your own sole into your stat: every layer you reveal unlocks a reward and a reason to post. The Move with One8 Tour brings movement to music, and One Table seats 18 people moving things forward.</aside>
 </section>
 
 <section class="slide" data-name="Pillar 02 · #MoveWithOne8 Series">
@@ -871,9 +881,9 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
     <p class="lead" data-in style="--d:1;margin-top:24px;max-width:58ch">A YouTube series following a handpicked cohort of real players for a season: a newcomer, a trainer and a pro. Cut down for Shorts and Reels.</p>
   </div>
   <div class="eps">
-    <div class="ep" data-in style="--d:2"><div class="eth"><img src="img/kid.jpg" alt=""><span class="dur mono">Ep 1</span><span class="pl"></span></div><span class="mono">Episode 1 · Active</span><h4>The Newcomer</h4><p>His first racquet, his first Day-1 Club, his first layer.</p></div>
-    <div class="ep" data-in style="--d:3"><div class="eth"><img src="img/train3.jpg" alt="" style="object-position:58% 50%"><span class="dur mono">Ep 2</span><span class="pl"></span></div><span class="mono" style="color:var(--signal)">Episode 2 · Training</span><h4>The Trainer</h4><p>Five a.m. sessions until the sole turns blue.</p></div>
-    <div class="ep" data-in style="--d:4"><div class="eth"><img src="img/elite.jpg" alt="" style="object-position:55% 50%"><span class="dur mono">Ep 3</span><span class="pl"></span></div><span class="mono">Episode 3 · Elite</span><h4>The Pro</h4><p>The road to the debut, one match at a time.</p></div>
+    <div class="ep" data-in style="--d:2"><div class="eth"><img src="img/kid.jpg" alt=""><span class="dur mono">Ep 1</span><span class="eplay"></span></div><span class="mono">Episode 1 · Active</span><h4>The Newcomer</h4><p>His first racquet, his first Day-1 Club, his first layer.</p></div>
+    <div class="ep" data-in style="--d:3"><div class="eth"><img src="img/train3.jpg" alt="" style="object-position:58% 50%"><span class="dur mono">Ep 2</span><span class="eplay"></span></div><span class="mono" style="color:var(--signal)">Episode 2 · Training</span><h4>The Trainer</h4><p>Five a.m. sessions until the sole turns blue.</p></div>
+    <div class="ep" data-in style="--d:4"><div class="eth"><img src="img/elite.jpg" alt="" style="object-position:55% 50%"><span class="dur mono">Ep 3</span><span class="eplay"></span></div><span class="mono">Episode 3 · Elite</span><h4>The Pro</h4><p>The road to the debut, one match at a time.</p></div>
   </div>
   <aside class="notes">A handpicked cohort of our ICPs, filmed through their #MoveWithOne8 journey. Inspired by Apple’s “The Underdogs” and Ather’s early-adopter series.</aside>
 </section>
@@ -981,7 +991,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
     <div class="bt" style="grid-area:q"><div class="cen" style="flex-direction:row;gap:10px;padding:0 20px 34px"><img src="img/kid.jpg" alt="" style="position:relative;width:32%;height:58%;border-radius:10px"><img src="img/train3.jpg" alt="" style="position:relative;width:32%;height:58%;border-radius:10px"><img src="img/elite.jpg" alt="" style="position:relative;width:32%;height:58%;border-radius:10px"></div><span class="lb">#MoveWithOne8 series</span></div>
     <div class="bt" style="grid-area:r;background:#06201F"><div class="cen" style="flex-direction:row;gap:28px"><div style="width:44px;color:var(--signal)"><svg viewBox="0 0 100 120.83" width="100%" aria-hidden="true"><path d="M48.95 0l-.36 11.78c-6.07.78-10.76 5.97-10.76 12.25 0 3.91 1.81 7.39 4.64 9.65C36.13 36.6 31.74 43 31.74 50.44c0 9.05 6.52 16.58 15.12 18.14l-.37 11.98h7.38l-.37-11.98c8.6-1.56 15.12-9.09 15.12-18.14 0-7.43-4.4-13.84-10.73-16.76 2.83-2.26 4.64-5.75 4.64-9.65 0-6.28-4.69-11.47-10.76-12.25L51.41 0h-2.46zm-7.13 23.64c0-4.03 2.86-7.4 6.66-8.19l-.5 16.25c-3.55-.97-6.16-4.21-6.16-8.07m-5.17 26.28c0-6.67 4.83-12.21 11.18-13.32l-.81 26.48c-5.95-1.42-10.37-6.77-10.37-13.15m27.05-.01c0 6.38-4.42 11.73-10.37 13.15l-.81-26.48c6.35 1.11 11.18 6.65 11.18 13.32m-5.16-26.26c0 3.86-2.61 7.1-6.16 8.07l-.5-16.25c3.8.79 6.66 4.15 6.66 8.19M0 109.26c0-6.96 5.27-11.52 11.52-11.52s11.57 4.56 11.57 11.52-5.32 11.57-11.57 11.57S0 116.22 0 109.26zm18.48 0c0-4.23-3.2-7.2-6.96-7.2s-6.91 2.96-6.91 7.2 3.15 7.24 6.91 7.24 6.96-2.96 6.96-7.24zM47.74 107.7v12.56h-4.61v-12.28c0-3.57-2.16-5.74-4.99-5.74s-6.35 1.65-6.35 6.21v11.81h-4.61V98.29h4.61v3.39c1.27-2.73 4.8-3.95 7.15-3.95 5.55 0 8.84 3.72 8.8 9.97zM73.85 111.14h-17.5c.61 3.57 3.25 5.41 6.77 5.41 2.59 0 4.99-1.18 6.21-3.2l3.67 1.83c-1.93 3.67-5.88 5.64-10.07 5.64-6.35 0-11.34-4.66-11.34-11.62s5.08-11.48 11.34-11.48 11.01 4.52 11.01 11.43c0 .61-.05 1.27-.09 1.98zm-4.52-3.72c-.47-3.43-2.96-5.41-6.35-5.41s-5.93 1.74-6.58 5.41h12.93zM100 111.09c0 5.74-4.89 9.74-11.57 9.74s-11.66-4-11.66-9.69c0-3.95 2.35-7.29 5.83-8.56-1.88-1.13-3.2-3.1-3.2-5.74 0-4.42 3.72-7.71 9.03-7.71s8.98 3.29 8.98 7.71c0 2.63-1.32 4.61-3.2 5.74 3.48 1.32 5.79 4.61 5.79 8.51zm-4.84-.33c0-3.48-3.06-5.93-6.73-5.93s-6.82 2.49-6.82 5.88 2.96 5.79 6.82 5.79 6.73-2.54 6.73-5.74zM84.2 97.26c0 2.16 1.83 3.81 4.23 3.81s4.23-1.65 4.23-3.81-1.83-3.95-4.23-3.95-4.23 1.79-4.23 3.95z" fill="currentColor"/></svg></div><div class="big" style="font-size:46px;white-space:nowrap">Think movement. <span class="sig">Think one8.</span></div></div><span class="lb">North Star · first brand that comes to mind · 1–3 years</span></div>
     <div class="bt" style="grid-area:l"><div class="cen"><div class="big" style="font-size:34px">Badminton</div><div class="big" style="font-size:34px;color:var(--mute);margin-top:6px">Hockey</div></div><span class="lb">Bets 02 · 03</span></div>
-    <div class="bt" style="grid-area:k"><div class="cen" style="flex-direction:row;gap:30px"><div class="eqz"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i></div><div class="big" style="font-size:44px;white-space:nowrap">One8 On Tour</div></div><span class="lb">Move to the music</span></div>
+    <div class="bt" style="grid-area:k"><div class="cen" style="flex-direction:row;gap:30px"><div class="eqz"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i></div><div class="big" style="font-size:38px;white-space:nowrap">Move with One8 Tour</div></div><span class="lb">Move to the music</span></div>
   </div>
   <aside class="notes">Everything in one view: the elephant, what the data says, the film and the idea, the Momentum Series, five community and content ideas, Sole Scan, the LA28 stage and our bets, and the one number that tells us we won.</aside>
 </section>
@@ -1014,7 +1024,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--signal)}
       <li>LinkedIn posts on celebrity brands (Aug 2026) and Kohli’s design involvement (Aug 2026); Mission91 teardown (Oct 2026).</li>
       <li>one8 × Masters’ Union ODC brief: prices, Agilitas capabilities, District drop, market size. one8.com for USD pricing.</li>
       <li>Squash debut and cricket’s return at LA28 (14–30 Jul 2028): IOC programme decision, Oct 2023.</li>
-      <li>Content and community concepts: team document “One8 Five Campaign Ideas” (Become One, The 01 Line and World Passport, Worn Into the Story, One8 On Tour, One Table).</li>
+      <li>Content and community concepts: team document “One8 Five Campaign Ideas” (Become One, The 01 Line and World Passport, Worn Into the Story, Move with One8 Tour, One Table).</li>
       <li><span style="color:var(--signal)">Still to add:</span> brand-tracker baseline for unaided recall · squash brand landscape check · primary research numbers · name for the sole tech · pilot city · tier prices.</li>
     </ul>
   </div>
